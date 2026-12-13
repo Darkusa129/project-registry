@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Р РµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ вЂ” Р»РёС‡РЅС‹Р№ Р°СЂС…РёРІ</title>
-<meta name="description" content="Р›РёС‡РЅС‹Р№ СЂРµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ: СѓС‡С‘С‚ Р·Р°РїРёСЃРµР№, С…СЂР°РЅРµРЅРёРµ РѕР±Р»РѕР¶РµРє Рё СЂР°Р±РѕС‡РёС… РјР°С‚РµСЂРёР°Р»РѕРІ, РІС‹РіСЂСѓР·РєР° РѕРїРёСЃРё.">
+<title>Реестр проектов — личный архив</title>
+<meta name="description" content="Личный реестр проектов: учёт записей, хранение обложек и рабочих материалов, выгрузка описи.">
 <style>
   :root{
     --ink:#0f1a24;
@@ -46,7 +46,7 @@
   .mono{font-family:var(--mono)}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-  /* ---------- Р‘РѕРєРѕРІР°СЏ СЂРµР№РєР° ---------- */
+  /* ---------- Боковая рейка ---------- */
   .rail{
     position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:60;
     background:var(--ink);color:#ded8c8;
@@ -66,7 +66,7 @@
   .rail-year{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:rgba(222,216,200,.64)}
   .page{position:relative;z-index:1;margin-left:var(--rail)}
 
-  /* ---------- РЎР»СѓР¶РµР±РЅР°СЏ РїРѕР»РѕСЃР° ---------- */
+  /* ---------- Служебная полоса ---------- */
   .topbar{border-bottom:1px solid var(--line);color:var(--muted)}
   .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
   .topbar span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
@@ -84,7 +84,7 @@
   }
   .topbar-admin:hover{color:var(--seal);border-color:var(--seal)}
 
-  /* ---------- РЁР°РїРєР° ---------- */
+  /* ---------- Шапка ---------- */
   .masthead{padding:34px 0 0}
   .masthead .wrap{
     display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:center;
@@ -110,7 +110,7 @@
   .masthead-side{display:flex;flex-direction:column;gap:14px;align-items:stretch}
   .side-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);max-width:34ch}
 
-  /* ---------- РљСЂСѓРі-РїРµС‡Р°С‚СЊ ---------- */
+  /* ---------- Круг-печать ---------- */
   .hero-seal{
     position:relative;width:100%;max-width:320px;aspect-ratio:1;margin-left:auto;
     color:var(--ink);animation:sealIn 1s cubic-bezier(.2,.8,.3,1) both
@@ -154,7 +154,7 @@
     100%{transform:scale(1)}
   }
 
-  /* ---------- РљРЅРѕРїРєРё ---------- */
+  /* ---------- Кнопки ---------- */
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);
@@ -180,7 +180,7 @@
   }
   .icon-btn:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.07)}
 
-  /* ---------- РЎРІРѕРґРєР° ---------- */
+  /* ---------- Сводка ---------- */
   .stats{border-bottom:1px solid var(--line)}
   .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
   .stat{position:relative;padding:16px 24px 14px;border-left:1px solid var(--line)}
@@ -192,7 +192,7 @@
   .stat-label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .stat-value{display:block;font-family:var(--serif);font-size:36px;line-height:1;letter-spacing:-.025em;margin-top:5px}
 
-  /* ---------- Р¤РёР»СЊС‚СЂС‹ ---------- */
+  /* ---------- Фильтры ---------- */
   .toolbar{padding:22px 0 0}
   .toolbar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .search{position:relative;flex:1 1 300px;min-width:220px;display:flex;align-items:center}
@@ -235,7 +235,7 @@
   .status-tab[aria-pressed="true"]{color:var(--ink);border-color:var(--seal);font-weight:600}
   .status-tab[aria-pressed="true"] .count{color:var(--seal)}
 
-  /* ---------- Р РµРµСЃС‚СЂ ---------- */
+  /* ---------- Реестр ---------- */
   .registry-section{padding:0 0 10px}
   .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:18px;padding-bottom:9px;border-bottom:1px solid var(--line)}
   .section-head h2{margin:0;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
@@ -271,7 +271,7 @@
   .st-concept{color:var(--brass);border-color:#cdbb95;background:#f7f1e1}
   .st-paused{color:#6a6f77;border-color:#c6c8c5;background:#f1f0ec}
 
-  /* ---------- РљР°СЂС‚РѕС‡РєРё ---------- */
+  /* ---------- Карточки ---------- */
   .cards-grid{
     display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0;padding:0;
     border-left:1px solid var(--line-2);border-bottom:1px solid var(--line-2)
@@ -290,7 +290,7 @@
   .card-meta{margin:0;font-size:12.5px;color:var(--muted)}
   .card-body .chip{align-self:flex-start;margin-top:auto}
 
-  /* ---------- РџСѓСЃС‚РѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ ---------- */
+  /* ---------- Пустое состояние ---------- */
   .empty{
     position:relative;overflow:hidden;border:1px solid var(--line-2);background:var(--paper-card);
     padding:64px 28px 58px;text-align:center;margin:0
@@ -302,12 +302,12 @@
   .empty h3{margin:0 0 8px;font-family:var(--serif);font-size:clamp(24px,3vw,32px);letter-spacing:-.015em}
   .empty p{margin:0 auto 22px;max-width:48ch;color:var(--muted);font-size:14px;position:relative}
 
-  /* ---------- РџРѕРґРІР°Р» ---------- */
+  /* ---------- Подвал ---------- */
   .site-footer{margin-top:44px;border-top:1px solid var(--line-2);padding:22px 0 40px;font-size:12px;color:var(--muted)}
   .site-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .site-footer strong{color:var(--ink-2);font-weight:600}
 
-  /* ---------- РњРѕРґР°Р»СЊРЅС‹Рµ РѕРєРЅР° ---------- */
+  /* ---------- Модальные окна ---------- */
   .modal-backdrop{
     position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;
     background:rgba(13,24,40,.6);backdrop-filter:blur(2px);overflow-y:auto;
@@ -335,7 +335,7 @@
   }
   .modal-foot .hint{margin-right:auto;font-size:12px;color:var(--muted)}
 
-  /* ---------- РљР°СЂС‚РѕС‡РєР° РґРµР»Р° ---------- */
+  /* ---------- Карточка дела ---------- */
   .case-top{display:grid;grid-template-columns:1fr 210px;gap:26px;align-items:start}
   .case-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--seal);margin-bottom:6px}
   .case-title{margin:0 0 10px;font-family:var(--serif);font-size:clamp(23px,3vw,30px);line-height:1.16;letter-spacing:-.01em}
@@ -375,7 +375,7 @@
   .confirm-bar button.quiet{background:transparent;color:var(--seal)}
   .confirm-bar button:hover{filter:brightness(.94)}
 
-  /* ---------- Р¤РѕСЂРјР° ---------- */
+  /* ---------- Форма ---------- */
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
   .field{display:flex;flex-direction:column;gap:6px;min-width:0}
   .field.full{grid-column:1/-1}
@@ -414,7 +414,7 @@
   .remove-file:hover{background:var(--seal-soft)}
   .form-error{margin:0 0 16px;padding:10px 14px;border:1px solid rgba(124,32,43,.4);background:var(--seal-soft);color:var(--seal);font-size:13px}
 
-  /* ---------- РўРѕСЃС‚С‹ Рё Р±Р°РЅРЅРµСЂ ---------- */
+  /* ---------- Тосты и баннер ---------- */
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:200;
     background:var(--ink);color:#f7f2e6;border:1px solid #0b1525;padding:12px 20px;border-radius:2px;
@@ -427,7 +427,7 @@
     font-size:12.5px;padding:8px 0
   }
 
-  /* ---------- РЈРїСЂР°РІР»РµРЅРёРµ СЃР°Р№С‚РѕРј ---------- */
+  /* ---------- Управление сайтом ---------- */
   .admin-modal{width:min(980px,100%)}
   .admin-tabs{display:flex;gap:24px;padding:0 30px;border-bottom:1px solid var(--line);background:var(--paper-card)}
   .admin-tab{
@@ -471,7 +471,7 @@
   .code-note{margin:0 0 16px;font-size:13px;line-height:1.55;color:var(--ink-2)}
   .code-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 
-  /* ---------- Р’С…РѕРґ Рё СЂРµРіРёСЃС‚СЂР°С†РёСЏ ---------- */
+  /* ---------- Вход и регистрация ---------- */
   body.auth-locked .page,body.auth-locked .toast{display:none!important}
   .auth{
     position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;overflow-y:auto;
@@ -544,7 +544,7 @@
   }
   .cloud-setup summary::-webkit-details-marker{display:none}
   .cloud-setup summary::before{content:"+ ";font-weight:700}
-  .cloud-setup[open] summary::before{content:"в€’ "}
+  .cloud-setup[open] summary::before{content:"− "}
   .cloud-setup summary:hover{text-decoration:underline}
   .cloud-fields{display:flex;flex-direction:column;gap:10px;margin-top:12px}
   .cloud-fields .auth-field input{height:38px;font-size:13px}
@@ -553,7 +553,7 @@
   .cloud-note{margin:0;font-size:10.5px;line-height:1.45;color:var(--muted)}
   @keyframes authIn{from{opacity:.7;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
 
-  /* ---------- РџРµС‡Р°С‚СЊ ---------- */
+  /* ---------- Печать ---------- */
   @media print{
     body{background:#fff;color:#000}
     .rail,.topbar,.toolbar,.status-tabs,.view-toggle,.site-footer,.masthead-side .btn,.side-note,.modal-head .icon-btn,.case-actions,.confirm-bar,.toast,.storage-banner{display:none!important}
@@ -569,14 +569,14 @@
     body.print-card .modal-head{display:none}
   }
 
-  /* ---------- РђРЅРёРјР°С†РёСЏ ---------- */
+  /* ---------- Анимация ---------- */
   @keyframes rise{
     from{opacity:0;transform:translateY(9px)}
     to{opacity:1;transform:none}
   }
   .registry-row,.card{animation:rise .42s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 28ms)}
 
-  /* ---------- РђРґР°РїС‚РёРІ ---------- */
+  /* ---------- Адаптив ---------- */
   @media (max-width:1020px){
     .masthead .wrap{grid-template-columns:1fr;gap:28px;align-items:start}
     .masthead-side{max-width:380px}
@@ -648,17 +648,17 @@
   <div class="auth-shell">
     <aside class="auth-side">
       <div>
-        <div class="auth-mark">Р Рџ</div>
-        <p class="auth-kicker">Р›РёС‡РЅС‹Р№ Р°СЂС…РёРІ В· 2026</p>
-        <h2 class="auth-title" id="authTitle">Р РµРµСЃС‚СЂ<br>РїСЂРѕРµРєС‚РѕРІ</h2>
-        <p class="auth-copy">Р’РѕР№РґРёС‚Рµ, С‡С‚РѕР±С‹ РѕС‚РєСЂС‹С‚СЊ СЃРІРѕСЋ РѕРїРёСЃСЊ РїСЂРѕРµРєС‚РѕРІ, РєР°СЂС‚РѕС‡РєРё Рё РјР°С‚РµСЂРёР°Р»С‹.</p>
+        <div class="auth-mark">РП</div>
+        <p class="auth-kicker">Личный архив · 2026</p>
+        <h2 class="auth-title" id="authTitle">Реестр<br>проектов</h2>
+        <p class="auth-copy">Войдите, чтобы открыть свою опись проектов, карточки и материалы.</p>
       </div>
-      <p class="auth-foot" id="authSideNote">РџСЂРѕС„РёР»СЊ С…СЂР°РЅРёС‚СЃСЏ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ. Р”Р°РЅРЅС‹Рµ РЅРµ РїРµСЂРµРґР°СЋС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂ.</p>
+      <p class="auth-foot" id="authSideNote">Профиль хранится в этом браузере. Данные не передаются на сервер.</p>
     </aside>
     <section class="auth-panel">
-      <div class="auth-tabs" role="tablist" aria-label="Р’С…РѕРґ РёР»Рё СЂРµРіРёСЃС‚СЂР°С†РёСЏ">
-        <button class="auth-tab" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Р’С…РѕРґ</button>
-        <button class="auth-tab" id="tabRegister" type="button" role="tab" aria-selected="false" aria-controls="registerForm">Р РµРіРёСЃС‚СЂР°С†РёСЏ</button>
+      <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+        <button class="auth-tab" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Вход</button>
+        <button class="auth-tab" id="tabRegister" type="button" role="tab" aria-selected="false" aria-controls="registerForm">Регистрация</button>
       </div>
       <p class="auth-error" id="authError" role="alert" hidden></p>
 
@@ -668,44 +668,44 @@
           <input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.ru">
         </div>
         <div class="auth-field">
-          <label for="loginPassword">РџР°СЂРѕР»СЊ</label>
+          <label for="loginPassword">Пароль</label>
           <div class="password-wrap">
-            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="РќРµ РјРµРЅРµРµ 6 СЃРёРјРІРѕР»РѕРІ">
-            <button class="password-toggle" type="button" data-toggle="loginPassword" aria-label="РџРѕРєР°Р·Р°С‚СЊ РїР°СЂРѕР»СЊ">РџРѕРєР°Р·Р°С‚СЊ</button>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов">
+            <button class="password-toggle" type="button" data-toggle="loginPassword" aria-label="Показать пароль">Показать</button>
           </div>
         </div>
-        <button class="btn btn-primary auth-submit" id="loginSubmit" type="submit">Р’РѕР№С‚Рё РІ СЂРµРµСЃС‚СЂ</button>
-        <p class="auth-note">РќРµС‚ РїСЂРѕС„РёР»СЏ? <button class="auth-link" type="button" data-auth-switch="register">Р—Р°СЂРµРіРёСЃС‚СЂРёСЂСѓР№С‚РµСЃСЊ</button></p>
+        <button class="btn btn-primary auth-submit" id="loginSubmit" type="submit">Войти в реестр</button>
+        <p class="auth-note">Нет профиля? <button class="auth-link" type="button" data-auth-switch="register">Зарегистрируйтесь</button></p>
       </form>
 
       <form class="auth-form" id="registerForm" hidden novalidate>
         <div class="auth-field">
-          <label for="regName">РРјСЏ</label>
-          <input id="regName" type="text" autocomplete="name" maxlength="60" placeholder="РљР°Рє Рє РІР°Рј РѕР±СЂР°С‰Р°С‚СЊСЃСЏ">
+          <label for="regName">Имя</label>
+          <input id="regName" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться">
         </div>
         <div class="auth-field">
           <label for="regEmail">E-mail</label>
           <input id="regEmail" type="email" autocomplete="email" placeholder="name@example.ru">
         </div>
         <div class="auth-field">
-          <label for="regPassword">РџР°СЂРѕР»СЊ</label>
+          <label for="regPassword">Пароль</label>
           <div class="password-wrap">
-            <input id="regPassword" type="password" autocomplete="new-password" placeholder="РќРµ РјРµРЅРµРµ 6 СЃРёРјРІРѕР»РѕРІ">
-            <button class="password-toggle" type="button" data-toggle="regPassword" aria-label="РџРѕРєР°Р·Р°С‚СЊ РїР°СЂРѕР»СЊ">РџРѕРєР°Р·Р°С‚СЊ</button>
+            <input id="regPassword" type="password" autocomplete="new-password" placeholder="Не менее 6 символов">
+            <button class="password-toggle" type="button" data-toggle="regPassword" aria-label="Показать пароль">Показать</button>
           </div>
         </div>
         <div class="auth-field">
-          <label for="regPassword2">РџРѕРІС‚РѕСЂ РїР°СЂРѕР»СЏ</label>
-          <input id="regPassword2" type="password" autocomplete="new-password" placeholder="Р•С‰С‘ СЂР°Р·">
+          <label for="regPassword2">Повтор пароля</label>
+          <input id="regPassword2" type="password" autocomplete="new-password" placeholder="Ещё раз">
         </div>
-        <button class="btn btn-primary auth-submit" id="registerSubmit" type="submit">РЎРѕР·РґР°С‚СЊ РїСЂРѕС„РёР»СЊ</button>
-        <p class="auth-note">РЈР¶Рµ РµСЃС‚СЊ РїСЂРѕС„РёР»СЊ? <button class="auth-link" type="button" data-auth-switch="login">Р’РѕР№РґРёС‚Рµ</button></p>
+        <button class="btn btn-primary auth-submit" id="registerSubmit" type="submit">Создать профиль</button>
+        <p class="auth-note">Уже есть профиль? <button class="auth-link" type="button" data-auth-switch="login">Войдите</button></p>
       </form>
 
-      <p class="auth-disclaimer" id="authNote">Р›РѕРєР°Р»СЊРЅР°СЏ Р°РІС‚РѕСЂРёР·Р°С†РёСЏ: РїР°СЂРѕР»СЊ Р·Р°С‰РёС‰Р°РµС‚ РїСЂРѕС„РёР»СЊ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ, РЅРѕ РЅРµ Р·Р°РјРµРЅСЏРµС‚ СЃРµСЂРІРµСЂРЅСѓСЋ Р·Р°С‰РёС‚Сѓ. Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РїР°СЂРѕР»СЊ РЅРµРІРѕР·РјРѕР¶РЅРѕ.</p>
+      <p class="auth-disclaimer" id="authNote">Локальная авторизация: пароль защищает профиль в этом браузере, но не заменяет серверную защиту. Восстановить пароль невозможно.</p>
 
       <details class="cloud-setup" id="cloudSetup">
-        <summary>РџРѕРґРєР»СЋС‡РёС‚СЊ Supabase</summary>
+        <summary>Подключить Supabase</summary>
         <div class="cloud-fields">
           <div class="auth-field">
             <label for="cloudUrl">Project URL</label>
@@ -716,10 +716,10 @@
             <input id="cloudKey" type="password" placeholder="eyJhbGciOi..." autocomplete="off">
           </div>
           <div class="cloud-actions">
-            <button class="btn btn-primary" id="cloudConnect" type="button">РџРѕРґРєР»СЋС‡РёС‚СЊ</button>
-            <button class="link-btn" id="cloudDisconnect" type="button" hidden>РћС‚РєР»СЋС‡РёС‚СЊ РѕР±Р»Р°РєРѕ</button>
+            <button class="btn btn-primary" id="cloudConnect" type="button">Подключить</button>
+            <button class="link-btn" id="cloudDisconnect" type="button" hidden>Отключить облако</button>
           </div>
-          <p class="cloud-note">Anon key РїСѓР±Р»РёС‡РЅС‹Р№ Рё Р·Р°С‰РёС‰С‘РЅ RLS. РќРµ РІСЃС‚Р°РІР»СЏР№С‚Рµ service_role key.</p>
+          <p class="cloud-note">Anon key публичный и защищён RLS. Не вставляйте service_role key.</p>
         </div>
       </details>
     </section>
@@ -727,37 +727,37 @@
 </div>
 
 <aside class="rail" aria-hidden="true">
-  <span class="rail-mark">Р Рџ</span>
-  <span class="rail-text">Р›РёС‡РЅС‹Р№ Р°СЂС…РёРІ В· СЂРµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ</span>
+  <span class="rail-mark">РП</span>
+  <span class="rail-text">Личный архив · реестр проектов</span>
   <span class="rail-year">2026</span>
 </aside>
 
 <div class="page">
 <div class="topbar">
   <div class="wrap">
-    <span>Р§Р°СЃС‚РЅС‹Р№ Р°СЂС…РёРІ В· Р»РёС‡РЅС‹Р№ СЂРµРµСЃС‚СЂ</span>
+    <span>Частный архив · личный реестр</span>
     <div class="topbar-right">
-      <span id="todayLabel">13 РґРµРєР°Р±СЂСЏ 2026 Рі.</span>
+      <span id="todayLabel">13 декабря 2026 г.</span>
       <span class="topbar-user" id="topbarUser" hidden>
         <span class="topbar-name" id="userName"></span>
-        <button class="topbar-admin" id="redeemBtn" type="button" hidden>Р’РІРµСЃС‚Рё РєРѕРґ</button>
-        <button class="topbar-admin" id="adminBtn" type="button" hidden>РЈРїСЂР°РІР»РµРЅРёРµ</button>
-        <button class="topbar-logout" id="logoutBtn" type="button">Р’С‹Р№С‚Рё</button>
+        <button class="topbar-admin" id="redeemBtn" type="button" hidden>Ввести код</button>
+        <button class="topbar-admin" id="adminBtn" type="button" hidden>Управление</button>
+        <button class="topbar-logout" id="logoutBtn" type="button">Выйти</button>
       </span>
     </div>
   </div>
 </div>
 
 <div class="storage-banner" id="storageBanner" hidden>
-  <div class="wrap">РҐСЂР°РЅРёР»РёС‰Рµ Р±СЂР°СѓР·РµСЂР° РЅРµРґРѕСЃС‚СѓРїРЅРѕ. РР·РјРµРЅРµРЅРёСЏ СЃРѕС…СЂР°РЅСЏС‚СЃСЏ С‚РѕР»СЊРєРѕ РґРѕ Р·Р°РєСЂС‹С‚РёСЏ СЃС‚СЂР°РЅРёС†С‹.</div>
+  <div class="wrap">Хранилище браузера недоступно. Изменения сохранятся только до закрытия страницы.</div>
 </div>
 
 <header class="masthead">
   <div class="wrap">
     <div class="masthead-main">
-      <p class="kicker" id="siteKicker">РЈС‡СЂРµР¶РґС‘РЅ РІ 2026 РіРѕРґСѓ В· РѕРїРёСЃСЊ Рё РєР°СЂС‚РѕС‚РµРєР°</p>
-      <h1><span id="titleLine1">Р РµРµСЃС‚СЂ</span><span class="h1-shift" id="titleLine2">РїСЂРѕРµРєС‚РѕРІ</span></h1>
-      <p class="subtitle" id="siteSubtitle">РЈС‡С‘С‚, С…СЂР°РЅРµРЅРёРµ Рё РїСЂРµРґСЉСЏРІР»РµРЅРёРµ СЂР°Р±РѕС‡РёС… РјР°С‚РµСЂРёР°Р»РѕРІ. РљР°Р¶РґР°СЏ Р·Р°РїРёСЃСЊ РїРѕР»СѓС‡Р°РµС‚ СЂРµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ Рё РјРµСЃС‚Рѕ РІ РѕРїРёСЃРё.</p>
+      <p class="kicker" id="siteKicker">Учреждён в 2026 году · опись и картотека</p>
+      <h1><span id="titleLine1">Реестр</span><span class="h1-shift" id="titleLine2">проектов</span></h1>
+      <p class="subtitle" id="siteSubtitle">Учёт, хранение и предъявление рабочих материалов. Каждая запись получает регистрационный номер и место в описи.</p>
     </div>
     <div class="masthead-side">
       <div class="hero-seal" id="heroSeal">
@@ -771,82 +771,82 @@
             <path id="sealArc" d="M34,150 A116,116 0 0 1 266,150"/>
           </defs>
           <text class="seal-arc-text">
-            <textPath href="#sealArc" startOffset="50%" text-anchor="middle">Р Р•Р•РЎРўР  РџР РћР•РљРўРћР’ В· Р›РР§РќР«Р™ РђР РҐРР’</textPath>
+            <textPath href="#sealArc" startOffset="50%" text-anchor="middle">РЕЕСТР ПРОЕКТОВ · ЛИЧНЫЙ АРХИВ</textPath>
           </text>
         </svg>
         <div class="seal-center">
           <span class="seal-count" id="heroCount">0</span>
-          <span class="seal-caption" id="heroCountLabel">Р·Р°РїРёСЃРµР№</span>
+          <span class="seal-caption" id="heroCountLabel">записей</span>
         </div>
       </div>
-      <button class="btn btn-primary" id="openCreate" type="button">Р’РЅРµСЃС‚Рё РїСЂРѕРµРєС‚</button>
-      <p class="side-note" id="dataNote">Р—Р°РїРёСЃРё С…СЂР°РЅСЏС‚СЃСЏ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ Рё РЅРµ РїРµСЂРµРґР°СЋС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂ.</p>
+      <button class="btn btn-primary" id="openCreate" type="button">Внести проект</button>
+      <p class="side-note" id="dataNote">Записи хранятся в этом браузере и не передаются на сервер.</p>
     </div>
   </div>
 </header>
 
-<section class="stats" aria-label="РЎРІРѕРґРЅС‹Рµ РїРѕРєР°Р·Р°С‚РµР»Рё СЂРµРµСЃС‚СЂР°">
+<section class="stats" aria-label="Сводные показатели реестра">
   <div class="wrap">
-    <div class="stat"><span class="stat-no">01</span><span class="stat-label">Р’ СЂРµРµСЃС‚СЂРµ</span><span class="stat-value" id="statTotal">0</span></div>
-    <div class="stat"><span class="stat-no">02</span><span class="stat-label">Р’ СЂР°Р±РѕС‚Рµ</span><span class="stat-value" id="statWork">0</span></div>
-    <div class="stat"><span class="stat-no">03</span><span class="stat-label">Р—Р°РІРµСЂС€РµРЅРѕ</span><span class="stat-value" id="statDone">0</span></div>
-    <div class="stat"><span class="stat-no">04</span><span class="stat-label">РњР°С‚РµСЂРёР°Р»РѕРІ</span><span class="stat-value" id="statFiles">0</span></div>
+    <div class="stat"><span class="stat-no">01</span><span class="stat-label">В реестре</span><span class="stat-value" id="statTotal">0</span></div>
+    <div class="stat"><span class="stat-no">02</span><span class="stat-label">В работе</span><span class="stat-value" id="statWork">0</span></div>
+    <div class="stat"><span class="stat-no">03</span><span class="stat-label">Завершено</span><span class="stat-value" id="statDone">0</span></div>
+    <div class="stat"><span class="stat-no">04</span><span class="stat-label">Материалов</span><span class="stat-value" id="statFiles">0</span></div>
   </div>
 </section>
 
 <main class="wrap">
-  <section class="toolbar" aria-label="РџРѕРёСЃРє Рё РѕС‚Р±РѕСЂ Р·Р°РїРёСЃРµР№">
+  <section class="toolbar" aria-label="Поиск и отбор записей">
     <div class="toolbar-row">
       <div class="search">
         <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <label class="sr-only" for="searchInput">РџРѕРёСЃРє РїРѕ СЂРµРµСЃС‚СЂСѓ</label>
-        <input id="searchInput" type="text" placeholder="РџРѕРёСЃРє РїРѕ РЅР°РёРјРµРЅРѕРІР°РЅРёСЋ, РЅРѕРјРµСЂСѓ, РєР°С‚РµРіРѕСЂРёРё" autocomplete="off">
+        <label class="sr-only" for="searchInput">Поиск по реестру</label>
+        <input id="searchInput" type="text" placeholder="Поиск по наименованию, номеру, категории" autocomplete="off">
       </div>
-      <label class="sr-only" for="sortSelect">РџРѕСЂСЏРґРѕРє Р·Р°РїРёСЃРµР№</label>
+      <label class="sr-only" for="sortSelect">Порядок записей</label>
       <select class="select" id="sortSelect">
-        <option value="new">РЎРЅР°С‡Р°Р»Р° РЅРѕРІС‹Рµ</option>
-        <option value="old">РЎРЅР°С‡Р°Р»Р° СЂР°РЅРЅРёРµ</option>
-        <option value="title">РџРѕ РЅР°РёРјРµРЅРѕРІР°РЅРёСЋ</option>
-        <option value="year">РџРѕ РіРѕРґСѓ</option>
+        <option value="new">Сначала новые</option>
+        <option value="old">Сначала ранние</option>
+        <option value="title">По наименованию</option>
+        <option value="year">По году</option>
       </select>
-      <div class="view-toggle" role="group" aria-label="Р’РёРґ СЂРµРµСЃС‚СЂР°">
-        <button id="viewRegistry" type="button" aria-pressed="true" aria-label="РџРѕРєР°Р·Р°С‚СЊ РѕРїРёСЃСЊСЋ" title="РћРїРёСЃСЊСЋ">
+      <div class="view-toggle" role="group" aria-label="Вид реестра">
+        <button id="viewRegistry" type="button" aria-pressed="true" aria-label="Показать описью" title="Описью">
           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.7"/></svg>
         </button>
-        <button id="viewCards" type="button" aria-pressed="false" aria-label="РџРѕРєР°Р·Р°С‚СЊ РєР°СЂС‚РѕС‡РєР°РјРё" title="РљР°СЂС‚РѕС‡РєР°РјРё">
+        <button id="viewCards" type="button" aria-pressed="false" aria-label="Показать карточками" title="Карточками">
           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2" y="2" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="2" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="11" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         </button>
       </div>
       <div class="toolbar-links">
-        <button class="link-btn" id="printRegistry" type="button">РџРµС‡Р°С‚СЊ СЂРµРµСЃС‚СЂР°</button>
-        <button class="link-btn" id="exportRegistry" type="button">Р’С‹РіСЂСѓР·РёС‚СЊ JSON</button>
+        <button class="link-btn" id="printRegistry" type="button">Печать реестра</button>
+        <button class="link-btn" id="exportRegistry" type="button">Выгрузить JSON</button>
       </div>
     </div>
-    <div class="status-tabs" id="statusTabs" role="group" aria-label="РћС‚Р±РѕСЂ РїРѕ СЃС‚Р°С‚СѓСЃСѓ">
-      <button class="status-tab" type="button" data-status="all" aria-pressed="true">Р’СЃРµ <span class="count" data-count="all">0</span></button>
-      <button class="status-tab" type="button" data-status="work" aria-pressed="false">Р’ СЂР°Р±РѕС‚Рµ <span class="count" data-count="work">0</span></button>
-      <button class="status-tab" type="button" data-status="done" aria-pressed="false">Р—Р°РІРµСЂС€С‘РЅ <span class="count" data-count="done">0</span></button>
-      <button class="status-tab" type="button" data-status="concept" aria-pressed="false">РљРѕРЅС†РµРїС†РёСЏ <span class="count" data-count="concept">0</span></button>
-      <button class="status-tab" type="button" data-status="paused" aria-pressed="false">РџСЂРёРѕСЃС‚Р°РЅРѕРІР»РµРЅ <span class="count" data-count="paused">0</span></button>
+    <div class="status-tabs" id="statusTabs" role="group" aria-label="Отбор по статусу">
+      <button class="status-tab" type="button" data-status="all" aria-pressed="true">Все <span class="count" data-count="all">0</span></button>
+      <button class="status-tab" type="button" data-status="work" aria-pressed="false">В работе <span class="count" data-count="work">0</span></button>
+      <button class="status-tab" type="button" data-status="done" aria-pressed="false">Завершён <span class="count" data-count="done">0</span></button>
+      <button class="status-tab" type="button" data-status="concept" aria-pressed="false">Концепция <span class="count" data-count="concept">0</span></button>
+      <button class="status-tab" type="button" data-status="paused" aria-pressed="false">Приостановлен <span class="count" data-count="paused">0</span></button>
     </div>
   </section>
 
-  <section class="registry-section" aria-label="РћРїРёСЃСЊ РїСЂРѕРµРєС‚РѕРІ">
+  <section class="registry-section" aria-label="Опись проектов">
     <div class="section-head">
-      <h2>РћРїРёСЃСЊ РїСЂРѕРµРєС‚РѕРІ</h2>
-      <span class="section-count" id="listCount">0 Р·Р°РїРёСЃРµР№</span>
+      <h2>Опись проектов</h2>
+      <span class="section-count" id="listCount">0 записей</span>
     </div>
     <div id="registryView">
       <div class="table-scroll">
         <table class="registry">
           <thead>
             <tr>
-              <th scope="col">в„–</th>
-              <th scope="col">РќР°РёРјРµРЅРѕРІР°РЅРёРµ</th>
-              <th scope="col">РљР°С‚РµРіРѕСЂРёСЏ</th>
-              <th scope="col">Р“РѕРґ</th>
-              <th scope="col">РЎС‚Р°С‚СѓСЃ</th>
-              <th scope="col">Р’РЅРµСЃС‘РЅ</th>
+              <th scope="col">№</th>
+              <th scope="col">Наименование</th>
+              <th scope="col">Категория</th>
+              <th scope="col">Год</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Внесён</th>
             </tr>
           </thead>
           <tbody id="registryBody"></tbody>
@@ -858,115 +858,115 @@
     </div>
     <div class="empty" id="emptyState" hidden>
       <div class="empty-mark" aria-hidden="true">000</div>
-      <h3 id="emptyTitle">Р—Р°РїРёСЃРµР№ РЅРµ РЅР°Р№РґРµРЅРѕ</h3>
-      <p id="emptyText">РР·РјРµРЅРёС‚Рµ СѓСЃР»РѕРІРёСЏ РѕС‚Р±РѕСЂР° РёР»Рё СЃР±СЂРѕСЃСЊС‚Рµ С„РёР»СЊС‚СЂС‹.</p>
-      <button class="btn" id="emptyAction" type="button">РЎР±СЂРѕСЃРёС‚СЊ С„РёР»СЊС‚СЂС‹</button>
+      <h3 id="emptyTitle">Записей не найдено</h3>
+      <p id="emptyText">Измените условия отбора или сбросьте фильтры.</p>
+      <button class="btn" id="emptyAction" type="button">Сбросить фильтры</button>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div><strong>Р РµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ</strong> вЂ” С‡Р°СЃС‚РЅС‹Р№ Р°СЂС…РёРІ. РќРµ СЏРІР»СЏРµС‚СЃСЏ РіРѕСЃСѓРґР°СЂСЃС‚РІРµРЅРЅС‹Рј РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅС‹Рј СЂРµСЃСѓСЂСЃРѕРј.</div>
-    <div>Р—Р°РїРёСЃРµР№ РІ РѕРїРёСЃРё: <span id="footerCount" class="mono">0</span></div>
+    <div><strong>Реестр проектов</strong> — частный архив. Не является государственным информационным ресурсом.</div>
+    <div>Записей в описи: <span id="footerCount" class="mono">0</span></div>
   </div>
 </footer>
 </div>
 
-<!-- РљР°СЂС‚РѕС‡РєР° РїСЂРѕРµРєС‚Р° -->
+<!-- Карточка проекта -->
 <div class="modal-backdrop" id="caseModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="caseNumber">
     <div class="modal-head">
-      <span id="caseNumber">Р”РµР»Рѕ</span>
-      <button class="icon-btn" id="caseClose" type="button" aria-label="Р—Р°РєСЂС‹С‚СЊ РєР°СЂС‚РѕС‡РєСѓ">Г—</button>
+      <span id="caseNumber">Дело</span>
+      <button class="icon-btn" id="caseClose" type="button" aria-label="Закрыть карточку">×</button>
     </div>
     <div class="modal-body" id="caseBody"></div>
   </div>
 </div>
 
-<!-- Р¤РѕСЂРјР° РїСЂРѕРµРєС‚Р° -->
+<!-- Форма проекта -->
 <div class="modal-backdrop" id="formModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
     <div class="modal-head">
-      <span id="formTitle">Р’РЅРµСЃРµРЅРёРµ РїСЂРѕРµРєС‚Р° РІ СЂРµРµСЃС‚СЂ</span>
-      <button class="icon-btn" id="formClose" type="button" aria-label="Р—Р°РєСЂС‹С‚СЊ С„РѕСЂРјСѓ">Г—</button>
+      <span id="formTitle">Внесение проекта в реестр</span>
+      <button class="icon-btn" id="formClose" type="button" aria-label="Закрыть форму">×</button>
     </div>
     <form id="projectForm" novalidate>
       <div class="modal-body">
         <p class="form-error" id="formError" hidden></p>
         <div class="form-grid">
           <div class="field full">
-            <label for="fieldTitle">РќР°РёРјРµРЅРѕРІР°РЅРёРµ РїСЂРѕРµРєС‚Р° <span class="req">*</span></label>
-            <input id="fieldTitle" name="title" type="text" maxlength="140" autocomplete="off" placeholder="РќР°РїСЂРёРјРµСЂ: РљРѕРЅС†РµРїС†РёСЏ РѕР±С‰РµСЃС‚РІРµРЅРЅРѕРіРѕ РїСЂРѕСЃС‚СЂР°РЅСЃС‚РІР°">
+            <label for="fieldTitle">Наименование проекта <span class="req">*</span></label>
+            <input id="fieldTitle" name="title" type="text" maxlength="140" autocomplete="off" placeholder="Например: Концепция общественного пространства">
             <p class="field-error" id="errTitle" hidden></p>
           </div>
           <div class="field">
-            <label for="fieldCategory">РљР°С‚РµРіРѕСЂРёСЏ <span class="req">*</span></label>
+            <label for="fieldCategory">Категория <span class="req">*</span></label>
             <select id="fieldCategory" name="category">
-              <option value="">Р’С‹Р±РµСЂРёС‚Рµ РєР°С‚РµРіРѕСЂРёСЋ</option>
-              <option>РСЃСЃР»РµРґРѕРІР°РЅРёРµ</option>
-              <option>Р”РёР·Р°Р№РЅ</option>
-              <option>Р Р°Р·СЂР°Р±РѕС‚РєР°</option>
-              <option>РђСЂС…РёРІ</option>
-              <option>РњРµРґРёР°</option>
-              <option>Р”РѕРєСѓРјРµРЅС‚Р°С†РёСЏ</option>
-              <option>Р”СЂСѓРіРѕРµ</option>
+              <option value="">Выберите категорию</option>
+              <option>Исследование</option>
+              <option>Дизайн</option>
+              <option>Разработка</option>
+              <option>Архив</option>
+              <option>Медиа</option>
+              <option>Документация</option>
+              <option>Другое</option>
             </select>
             <p class="field-error" id="errCategory" hidden></p>
           </div>
           <div class="field">
-            <label for="fieldYear">Р“РѕРґ <span class="req">*</span></label>
+            <label for="fieldYear">Год <span class="req">*</span></label>
             <input id="fieldYear" name="year" type="number" min="1900" max="2100" step="1" inputmode="numeric" placeholder="2026">
             <p class="field-error" id="errYear" hidden></p>
           </div>
           <div class="field">
-            <label for="fieldStatus">РЎС‚Р°С‚СѓСЃ</label>
+            <label for="fieldStatus">Статус</label>
             <select id="fieldStatus" name="status">
-              <option value="work">Р’ СЂР°Р±РѕС‚Рµ</option>
-              <option value="done">Р—Р°РІРµСЂС€С‘РЅ</option>
-              <option value="concept">РљРѕРЅС†РµРїС†РёСЏ</option>
-              <option value="paused">РџСЂРёРѕСЃС‚Р°РЅРѕРІР»РµРЅ</option>
+              <option value="work">В работе</option>
+              <option value="done">Завершён</option>
+              <option value="concept">Концепция</option>
+              <option value="paused">Приостановлен</option>
             </select>
           </div>
           <div class="field">
-            <label for="fieldClient">Р—Р°РєР°Р·С‡РёРє РёР»Рё РєРѕРЅС‚РµРєСЃС‚</label>
-            <input id="fieldClient" name="client" type="text" maxlength="120" autocomplete="off" placeholder="РќРµРѕР±СЏР·Р°С‚РµР»СЊРЅРѕ">
+            <label for="fieldClient">Заказчик или контекст</label>
+            <input id="fieldClient" name="client" type="text" maxlength="120" autocomplete="off" placeholder="Необязательно">
           </div>
           <div class="field full">
-            <label for="fieldDescription">РљСЂР°С‚РєРѕРµ РѕРїРёСЃР°РЅРёРµ</label>
-            <textarea id="fieldDescription" name="description" maxlength="700" placeholder="Р—Р°РґР°С‡Р°, СЃРѕСЃС‚Р°РІ СЂР°Р±РѕС‚, СЂРµР·СѓР»СЊС‚Р°С‚. Р”Рѕ 700 Р·РЅР°РєРѕРІ."></textarea>
-            <p class="hint">РћРїРёСЃР°РЅРёРµ РІРёРґРЅРѕ РІ РєР°СЂС‚РѕС‡РєРµ РїСЂРѕРµРєС‚Р° Рё РІ РѕРїРёСЃРё.</p>
+            <label for="fieldDescription">Краткое описание</label>
+            <textarea id="fieldDescription" name="description" maxlength="700" placeholder="Задача, состав работ, результат. До 700 знаков."></textarea>
+            <p class="hint">Описание видно в карточке проекта и в описи.</p>
           </div>
 
-          <div class="form-divider">РћР±Р»РѕР¶РєР°</div>
+          <div class="form-divider">Обложка</div>
           <div class="field full">
             <div class="cover-row">
-              <div class="cover-thumb" id="coverThumb" role="img" aria-label="РћР±Р»РѕР¶РєР° РїСЂРѕРµРєС‚Р°" hidden></div>
-              <div class="cover-empty" id="coverEmpty">РР·РѕР±СЂР°Р¶РµРЅРёРµ<br>РЅРµ РІС‹Р±СЂР°РЅРѕ</div>
+              <div class="cover-thumb" id="coverThumb" role="img" aria-label="Обложка проекта" hidden></div>
+              <div class="cover-empty" id="coverEmpty">Изображение<br>не выбрано</div>
               <div class="cover-controls">
-                <label class="btn btn-ghost" for="coverInput" role="button" tabindex="0">Р’С‹Р±СЂР°С‚СЊ РёР·РѕР±СЂР°Р¶РµРЅРёРµ</label>
-                <input class="sr-only" id="coverInput" type="file" accept="image/*" aria-label="Р¤Р°Р№Р» РѕР±Р»РѕР¶РєРё">
-                <button class="link-btn" id="removeCover" type="button">РЈР±СЂР°С‚СЊ РѕР±Р»РѕР¶РєСѓ</button>
-                <span class="hint">JPG РёР»Рё PNG. Р¤Р°Р№Р» СѓРјРµРЅСЊС€РёС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё.</span>
+                <label class="btn btn-ghost" for="coverInput" role="button" tabindex="0">Выбрать изображение</label>
+                <input class="sr-only" id="coverInput" type="file" accept="image/*" aria-label="Файл обложки">
+                <button class="link-btn" id="removeCover" type="button">Убрать обложку</button>
+                <span class="hint">JPG или PNG. Файл уменьшится автоматически.</span>
               </div>
             </div>
           </div>
 
-          <div class="form-divider">РњР°С‚РµСЂРёР°Р»С‹ РїСЂРѕРµРєС‚Р°</div>
+          <div class="form-divider">Материалы проекта</div>
           <div class="field full">
             <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-describedby="dropHint">
-              <strong>РџРµСЂРµС‚Р°С‰РёС‚Рµ С„Р°Р№Р»С‹ СЃСЋРґР°</strong>
-              <span id="dropHint">РёР»Рё РЅР°Р¶РјРёС‚Рµ, С‡С‚РѕР±С‹ РІС‹Р±СЂР°С‚СЊ. РњРѕР¶РЅРѕ РїСЂРёР»РѕР¶РёС‚СЊ РЅРµСЃРєРѕР»СЊРєРѕ С„Р°Р№Р»РѕРІ.</span>
+              <strong>Перетащите файлы сюда</strong>
+              <span id="dropHint">или нажмите, чтобы выбрать. Можно приложить несколько файлов.</span>
             </div>
-            <input class="sr-only" id="filesInput" type="file" multiple aria-label="Р¤Р°Р№Р»С‹ РјР°С‚РµСЂРёР°Р»РѕРІ РїСЂРѕРµРєС‚Р°">
+            <input class="sr-only" id="filesInput" type="file" multiple aria-label="Файлы материалов проекта">
             <ul class="pending-list" id="pendingList"></ul>
           </div>
         </div>
       </div>
       <div class="modal-foot">
-        <span class="hint" id="formHint">РџРѕР»СЏ СЃРѕ Р·РІС‘Р·РґРѕС‡РєРѕР№ РѕР±СЏР·Р°С‚РµР»СЊРЅС‹.</span>
-        <button class="btn btn-ghost" id="cancelForm" type="button">РћС‚РјРµРЅР°</button>
-        <button class="btn btn-primary" id="saveProject" type="submit">Р’РЅРµСЃС‚Рё РІ СЂРµРµСЃС‚СЂ</button>
+        <span class="hint" id="formHint">Поля со звёздочкой обязательны.</span>
+        <button class="btn btn-ghost" id="cancelForm" type="button">Отмена</button>
+        <button class="btn btn-primary" id="saveProject" type="submit">Внести в реестр</button>
       </div>
     </form>
   </div>
@@ -975,14 +975,14 @@
 <div class="modal-backdrop" id="adminModal" hidden>
   <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="modal-head">
-      <span id="adminTitle">РЈРїСЂР°РІР»РµРЅРёРµ СЃР°Р№С‚РѕРј</span>
-      <button class="icon-btn" id="adminClose" type="button" aria-label="Р—Р°РєСЂС‹С‚СЊ СѓРїСЂР°РІР»РµРЅРёРµ">Г—</button>
+      <span id="adminTitle">Управление сайтом</span>
+      <button class="icon-btn" id="adminClose" type="button" aria-label="Закрыть управление">×</button>
     </div>
-    <div class="admin-tabs" role="tablist" aria-label="Р Р°Р·РґРµР»С‹ СѓРїСЂР°РІР»РµРЅРёСЏ">
-      <button class="admin-tab" type="button" data-admin-tab="users" aria-selected="true" role="tab">РџРѕР»СЊР·РѕРІР°С‚РµР»Рё</button>
-      <button class="admin-tab" type="button" data-admin-tab="projects" aria-selected="false" role="tab">РџСЂРѕРµРєС‚С‹</button>
-      <button class="admin-tab" type="button" data-admin-tab="appearance" aria-selected="false" role="tab">РћС„РѕСЂРјР»РµРЅРёРµ</button>
-      <button class="admin-tab" type="button" data-admin-tab="access" aria-selected="false" role="tab">Р”РѕСЃС‚СѓРї</button>
+    <div class="admin-tabs" role="tablist" aria-label="Разделы управления">
+      <button class="admin-tab" type="button" data-admin-tab="users" aria-selected="true" role="tab">Пользователи</button>
+      <button class="admin-tab" type="button" data-admin-tab="projects" aria-selected="false" role="tab">Проекты</button>
+      <button class="admin-tab" type="button" data-admin-tab="appearance" aria-selected="false" role="tab">Оформление</button>
+      <button class="admin-tab" type="button" data-admin-tab="access" aria-selected="false" role="tab">Доступ</button>
     </div>
     <div class="modal-body" id="adminBody"></div>
   </div>
@@ -991,19 +991,19 @@
 <div class="modal-backdrop" id="codeModal" hidden>
   <div class="modal code-modal" role="dialog" aria-modal="true" aria-labelledby="codeTitle">
     <div class="modal-head">
-      <span id="codeTitle">РљРѕРґ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°</span>
-      <button class="icon-btn" id="codeClose" type="button" aria-label="Р—Р°РєСЂС‹С‚СЊ РІРІРѕРґ РєРѕРґР°">Г—</button>
+      <span id="codeTitle">Код администратора</span>
+      <button class="icon-btn" id="codeClose" type="button" aria-label="Закрыть ввод кода">×</button>
     </div>
     <div class="modal-body">
-      <p class="code-note">Р’РІРµРґРёС‚Рµ РєРѕРґ РґРѕСЃС‚СѓРїР°. Р•СЃР»Рё РѕРЅ РІРµСЂРЅС‹Р№, РІР°С€ Р°РєРєР°СѓРЅС‚ РїРѕР»СѓС‡РёС‚ РїСЂР°РІР° Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°.</p>
+      <p class="code-note">Введите код доступа. Если он верный, ваш аккаунт получит права администратора.</p>
       <p class="auth-error" id="codeError" hidden></p>
       <div class="field">
-        <label for="redeemCode">РљРѕРґ</label>
-        <input id="redeemCode" type="text" maxlength="64" autocomplete="off" placeholder="РќРµ РјРµРЅРµРµ 8 СЃРёРјРІРѕР»РѕРІ">
+        <label for="redeemCode">Код</label>
+        <input id="redeemCode" type="text" maxlength="64" autocomplete="off" placeholder="Не менее 8 символов">
       </div>
       <div class="code-actions">
-        <button class="btn btn-primary" id="redeemSubmit" type="button">РџРѕР»СѓС‡РёС‚СЊ РґРѕСЃС‚СѓРї</button>
-        <button class="btn btn-ghost" id="redeemCancel" type="button">РћС‚РјРµРЅР°</button>
+        <button class="btn btn-primary" id="redeemSubmit" type="button">Получить доступ</button>
+        <button class="btn btn-ghost" id="redeemCancel" type="button">Отмена</button>
       </div>
     </div>
   </div>
@@ -1020,18 +1020,18 @@
   var DB_NAME = "project-registry-files";
   var STORE = "files";
 
-  /* РћР±Р»Р°С‡РЅС‹Р№ СЂРµР¶РёРј: РІСЃС‚Р°РІСЊС‚Рµ РґР°РЅРЅС‹Рµ РїСЂРѕРµРєС‚Р° Supabase.
-     РџРѕРєР° СЃС‚СЂРѕРєРё РїСѓСЃС‚С‹Рµ, СЃР°Р№С‚ СЂР°Р±РѕС‚Р°РµС‚ Р»РѕРєР°Р»СЊРЅРѕ, РєР°Рє СЂР°РЅСЊС€Рµ. */
+  /* Облачный режим: вставьте данные проекта Supabase.
+     Пока строки пустые, сайт работает локально, как раньше. */
   var SUPABASE_URL = "https://crayexvigyedyozrfhdl.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_a6F7SJDBzJbTG-wWOGRCAw_HgIvmRoY";
   var cloudClient = null;
   var cloudMode = false;
 
   var STATUSES = {
-    work:    { label: "Р’ СЂР°Р±РѕС‚Рµ" },
-    done:    { label: "Р—Р°РІРµСЂС€С‘РЅ" },
-    concept: { label: "РљРѕРЅС†РµРїС†РёСЏ" },
-    paused:  { label: "РџСЂРёРѕСЃС‚Р°РЅРѕРІР»РµРЅ" }
+    work:    { label: "В работе" },
+    done:    { label: "Завершён" },
+    concept: { label: "Концепция" },
+    paused:  { label: "Приостановлен" }
   };
 
   var state = { projects: [], seq: 0 };
@@ -1050,10 +1050,10 @@
   var currentUser = null;
   var authMode = "login";
   var siteSettings = {
-    title_line1: "Р РµРµСЃС‚СЂ",
-    title_line2: "РїСЂРѕРµРєС‚РѕРІ",
-    kicker: "РЈС‡СЂРµР¶РґС‘РЅ РІ 2026 РіРѕРґСѓ В· РѕРїРёСЃСЊ Рё РєР°СЂС‚РѕС‚РµРєР°",
-    subtitle: "РЈС‡С‘С‚, С…СЂР°РЅРµРЅРёРµ Рё РїСЂРµРґСЉСЏРІР»РµРЅРёРµ СЂР°Р±РѕС‡РёС… РјР°С‚РµСЂРёР°Р»РѕРІ. РљР°Р¶РґР°СЏ Р·Р°РїРёСЃСЊ РїРѕР»СѓС‡Р°РµС‚ СЂРµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ Рё РјРµСЃС‚Рѕ РІ РѕРїРёСЃРё.",
+    title_line1: "Реестр",
+    title_line2: "проектов",
+    kicker: "Учреждён в 2026 году · опись и картотека",
+    subtitle: "Учёт, хранение и предъявление рабочих материалов. Каждая запись получает регистрационный номер и место в описи.",
     accent: "#a53226"
   };
   var adminProfiles = [];
@@ -1063,7 +1063,7 @@
   var $ = function(sel, root){ return (root || document).querySelector(sel); };
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  /* ---------- РЈС‚РёР»РёС‚С‹ ---------- */
+  /* ---------- Утилиты ---------- */
   function esc(value){
     return String(value == null ? "" : value).replace(/[&<>"']/g, function(ch){
       return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
@@ -1071,7 +1071,7 @@
   }
   function truncate(text, limit){
     text = String(text || "");
-    return text.length > limit ? text.slice(0, limit - 1).trimEnd() + "вЂ¦" : text;
+    return text.length > limit ? text.slice(0, limit - 1).trimEnd() + "…" : text;
   }
   function uid(){
     if (window.crypto && typeof window.crypto.randomUUID === "function"){
@@ -1086,12 +1086,12 @@
   }
   function formatDate(iso){
     var d = new Date(iso);
-    if (isNaN(d.getTime())) return "вЂ”";
+    if (isNaN(d.getTime())) return "—";
     return pad(d.getDate(), 2) + "." + pad(d.getMonth() + 1, 2) + "." + d.getFullYear();
   }
   function formatSize(bytes){
-    if (!bytes) return "0 Р‘";
-    var units = ["Р‘","РљР‘","РњР‘","Р“Р‘"];
+    if (!bytes) return "0 Б";
+    var units = ["Б","КБ","МБ","ГБ"];
     var i = 0, n = bytes;
     while (n >= 1024 && i < units.length - 1){ n = n / 1024; i++; }
     return (i === 0 ? n : n.toFixed(n >= 10 ? 0 : 1)) + " " + units[i];
@@ -1106,10 +1106,10 @@
   }
   function makeNumber(){
     var year = new Date().getFullYear();
-    return "Р Рџ-" + year + "-" + pad(state.seq || 1, 3);
+    return "РП-" + year + "-" + pad(state.seq || 1, 3);
   }
 
-  /* ---------- РџСЂРѕС„РёР»Рё Рё СЃРµСЃСЃРёСЏ ---------- */
+  /* ---------- Профили и сессия ---------- */
   function dataKey(){ return "project-registry-v1:" + (currentUser ? currentUser.id : "guest"); }
   function viewKey(){ return "project-registry-view:" + (currentUser ? currentUser.id : "guest"); }
 
@@ -1198,7 +1198,7 @@
       var script = document.createElement("script");
       script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
       script.onload = function(){ resolve(); };
-      script.onerror = function(){ reject(new Error("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ Supabase SDK.")); };
+      script.onerror = function(){ reject(new Error("Не удалось загрузить Supabase SDK.")); };
       document.head.appendChild(script);
     });
   }
@@ -1226,7 +1226,7 @@
     if (!config.url || !config.key) return false;
     await loadSupabaseSDK();
     if (!window.supabase || typeof window.supabase.createClient !== "function"){
-      throw new Error("Supabase SDK РЅРµРґРѕСЃС‚СѓРїРµРЅ.");
+      throw new Error("Supabase SDK недоступен.");
     }
     cloudClient = window.supabase.createClient(config.url, config.key, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
@@ -1241,13 +1241,13 @@
     var note = $("#authNote");
     var data = $("#dataNote");
     if (cloudMode){
-      if (side) side.textContent = "РџСЂРѕС„РёР»СЊ Рё РїСЂРѕРµРєС‚С‹ С…СЂР°РЅСЏС‚СЃСЏ РІ РІР°С€РµРј РїСЂРѕРµРєС‚Рµ Supabase.";
-      if (note) note.textContent = "РћР±Р»Р°С‡РЅР°СЏ Р°РІС‚РѕСЂРёР·Р°С†РёСЏ Supabase. РџР°СЂРѕР»СЊ РїРµСЂРµРґР°С‘С‚СЃСЏ С‚РѕР»СЊРєРѕ РїРѕ HTTPS, РґР°РЅРЅС‹Рµ Р·Р°С‰РёС‰РµРЅС‹ РїСЂР°РІРёР»Р°РјРё РґРѕСЃС‚СѓРїР°.";
-      if (data) data.textContent = "Р—Р°РїРёСЃРё С…СЂР°РЅСЏС‚СЃСЏ РІ РѕР±Р»Р°РєРµ Supabase Рё РґРѕСЃС‚СѓРїРЅС‹ СЃ Р»СЋР±РѕРіРѕ СѓСЃС‚СЂРѕР№СЃС‚РІР°.";
+      if (side) side.textContent = "Профиль и проекты хранятся в вашем проекте Supabase.";
+      if (note) note.textContent = "Облачная авторизация Supabase. Пароль передаётся только по HTTPS, данные защищены правилами доступа.";
+      if (data) data.textContent = "Записи хранятся в облаке Supabase и доступны с любого устройства.";
     } else {
-      if (side) side.textContent = "РџСЂРѕС„РёР»СЊ С…СЂР°РЅРёС‚СЃСЏ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ. Р”Р°РЅРЅС‹Рµ РЅРµ РїРµСЂРµРґР°СЋС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂ.";
-      if (note) note.textContent = "Р›РѕРєР°Р»СЊРЅР°СЏ Р°РІС‚РѕСЂРёР·Р°С†РёСЏ: РїР°СЂРѕР»СЊ Р·Р°С‰РёС‰Р°РµС‚ РїСЂРѕС„РёР»СЊ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ, РЅРѕ РЅРµ Р·Р°РјРµРЅСЏРµС‚ СЃРµСЂРІРµСЂРЅСѓСЋ Р·Р°С‰РёС‚Сѓ. Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РїР°СЂРѕР»СЊ РЅРµРІРѕР·РјРѕР¶РЅРѕ.";
-      if (data) data.textContent = "Р—Р°РїРёСЃРё С…СЂР°РЅСЏС‚СЃСЏ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ Рё РЅРµ РїРµСЂРµРґР°СЋС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂ.";
+      if (side) side.textContent = "Профиль хранится в этом браузере. Данные не передаются на сервер.";
+      if (note) note.textContent = "Локальная авторизация: пароль защищает профиль в этом браузере, но не заменяет серверную защиту. Восстановить пароль невозможно.";
+      if (data) data.textContent = "Записи хранятся в этом браузере и не передаются на сервер.";
     }
   }
 
@@ -1260,8 +1260,8 @@
 
   function applySiteSettings(settings){
     if (!settings) return;
-    var line1 = settings.title_line1 || "Р РµРµСЃС‚СЂ";
-    var line2 = settings.title_line2 || "РїСЂРѕРµРєС‚РѕРІ";
+    var line1 = settings.title_line1 || "Реестр";
+    var line2 = settings.title_line2 || "проектов";
     $("#titleLine1").textContent = line1;
     $("#titleLine2").textContent = line2;
     $("#siteKicker").textContent = settings.kicker || "";
@@ -1270,7 +1270,7 @@
     var accent = /^#[0-9a-f]{6}$/i.test(String(settings.accent || "")) ? settings.accent : "#a53226";
     document.documentElement.style.setProperty("--seal", accent);
     document.documentElement.style.setProperty("--seal-soft", hexToRgba(accent, 0.07));
-    document.title = line1 + " " + line2 + " вЂ” Р»РёС‡РЅС‹Р№ Р°СЂС…РёРІ";
+    document.title = line1 + " " + line2 + " — личный архив";
   }
 
   async function loadSiteSettings(){
@@ -1279,7 +1279,7 @@
         var res = await cloudClient.from("site_settings").select("*").eq("id", "main").single();
         if (!res.error && res.data) siteSettings = res.data;
       } catch(e){
-        console.warn("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РЅР°СЃС‚СЂРѕР№РєРё СЃР°Р№С‚Р°", e);
+        console.warn("Не удалось загрузить настройки сайта", e);
       }
     } else {
       try {
@@ -1298,24 +1298,24 @@
         if (res.data.name) user.name = res.data.name;
       }
     } catch(e){
-      console.warn("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РїСЂРѕС„РёР»СЊ", e);
+      console.warn("Не удалось загрузить профиль", e);
     }
     return user;
   }
 
-  /* ---------- РЈРїСЂР°РІР»РµРЅРёРµ СЃР°Р№С‚РѕРј ---------- */
+  /* ---------- Управление сайтом ---------- */
   async function openAdmin(){
     if (!cloudMode || !currentUser || currentUser.role !== "admin") return;
     adminTab = "users";
     $("#adminModal").hidden = false;
     document.body.classList.add("modal-open");
-    $("#adminBody").innerHTML = '<p class="admin-empty">Р—Р°РіСЂСѓР·РєР°вЂ¦</p>';
+    $("#adminBody").innerHTML = '<p class="admin-empty">Загрузка…</p>';
     try {
       await loadAdminData();
       renderAdmin();
     } catch(e){
       console.error(e);
-      $("#adminBody").innerHTML = '<p class="admin-empty">РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РґР°РЅРЅС‹Рµ СѓРїСЂР°РІР»РµРЅРёСЏ.</p>';
+      $("#adminBody").innerHTML = '<p class="admin-empty">Не удалось загрузить данные управления.</p>';
     }
     $("#adminClose").focus();
   }
@@ -1327,7 +1327,7 @@
     }
   }
 
-  /* ---------- РљРѕРґ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° ---------- */
+  /* ---------- Код администратора ---------- */
   function openCodeModal(){
     if (!cloudMode || !currentUser || currentUser.role === "admin") return;
     $("#codeModal").hidden = false;
@@ -1335,7 +1335,7 @@
     $("#codeError").hidden = true;
     $("#redeemCode").value = "";
     $("#redeemSubmit").disabled = false;
-    $("#redeemSubmit").textContent = "РџРѕР»СѓС‡РёС‚СЊ РґРѕСЃС‚СѓРї";
+    $("#redeemSubmit").textContent = "Получить доступ";
     window.setTimeout(function(){ $("#redeemCode").focus(); }, 40);
   }
 
@@ -1356,19 +1356,19 @@
     if (!cloudMode || !currentUser) return;
     var code = $("#redeemCode").value.trim();
     if (code.length < 8){
-      codeError("РљРѕРґ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РЅРµ РєРѕСЂРѕС‡Рµ 8 СЃРёРјРІРѕР»РѕРІ.");
+      codeError("Код должен быть не короче 8 символов.");
       return;
     }
     var button = $("#redeemSubmit");
     var label = button.textContent;
     button.disabled = true;
-    button.textContent = "РџСЂРѕРІРµСЂРєР°вЂ¦";
+    button.textContent = "Проверка…";
     $("#codeError").hidden = true;
     try {
       var res = await cloudClient.rpc("redeem_admin_code", { input_code: code });
       if (res.error){
         console.error(res.error);
-        codeError("РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕРІРµСЂРёС‚СЊ РєРѕРґ. РџРѕРїСЂРѕР±СѓР№С‚Рµ РµС‰С‘ СЂР°Р·.");
+        codeError("Не удалось проверить код. Попробуйте ещё раз.");
         return;
       }
       if (res.data === true){
@@ -1377,9 +1377,9 @@
         $("#adminBtn").hidden = false;
         $("#redeemBtn").hidden = true;
         closeCodeModal();
-        toast("Р”РѕСЃС‚СѓРї Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° РїРѕР»СѓС‡РµРЅ.");
+        toast("Доступ администратора получен.");
       } else {
-        codeError("РќРµРІРµСЂРЅС‹Р№ РєРѕРґ.");
+        codeError("Неверный код.");
       }
     } finally {
       button.disabled = false;
@@ -1418,20 +1418,20 @@
       var isSelf = currentUser && p.id === currentUser.id;
       return '<div class="admin-row">' +
         '<div class="admin-row-main">' +
-          '<div class="admin-name">' + esc(p.name || "Р‘РµР· РёРјРµРЅРё") + (isSelf ? ' <span class="admin-meta">В· РІС‹</span>' : '') + '</div>' +
-          '<div class="admin-email">' + esc(p.email || "вЂ”") + '</div>' +
+          '<div class="admin-name">' + esc(p.name || "Без имени") + (isSelf ? ' <span class="admin-meta">· вы</span>' : '') + '</div>' +
+          '<div class="admin-email">' + esc(p.email || "—") + '</div>' +
         '</div>' +
-        '<div><span class="admin-role ' + (isAdmin ? "is-admin" : "") + '">' + (isAdmin ? "РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ" : "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ") + '</span> <span class="admin-meta">' + (counts[p.id] || 0) + ' РїСЂ.</span></div>' +
+        '<div><span class="admin-role ' + (isAdmin ? "is-admin" : "") + '">' + (isAdmin ? "Администратор" : "Пользователь") + '</span> <span class="admin-meta">' + (counts[p.id] || 0) + ' пр.</span></div>' +
         '<div class="admin-actions">' +
           (isAdmin
-            ? '<button class="admin-btn-sm" type="button" data-role="user" data-id="' + esc(p.id) + '"' + (isSelf ? " disabled" : "") + '>РЎРЅСЏС‚СЊ Р°РґРјРёРЅР°</button>'
-            : '<button class="admin-btn-sm" type="button" data-role="admin" data-id="' + esc(p.id) + '">РЎРґРµР»Р°С‚СЊ Р°РґРјРёРЅРѕРј</button>') +
+            ? '<button class="admin-btn-sm" type="button" data-role="user" data-id="' + esc(p.id) + '"' + (isSelf ? " disabled" : "") + '>Снять админа</button>'
+            : '<button class="admin-btn-sm" type="button" data-role="admin" data-id="' + esc(p.id) + '">Сделать админом</button>') +
         '</div>' +
       '</div>';
     }).join("");
     $("#adminBody").innerHTML =
-      '<div class="admin-head"><h3>РџРѕР»СЊР·РѕРІР°С‚РµР»Рё</h3><span class="admin-count">' + adminProfiles.length + '</span></div>' +
-      (rows || '<p class="admin-empty">РџРѕР»СЊР·РѕРІР°С‚РµР»РµР№ РЅРµС‚.</p>');
+      '<div class="admin-head"><h3>Пользователи</h3><span class="admin-count">' + adminProfiles.length + '</span></div>' +
+      (rows || '<p class="admin-empty">Пользователей нет.</p>');
   }
 
   function renderAdminProjects(){
@@ -1442,118 +1442,118 @@
       var status = STATUSES[p.status] ? STATUSES[p.status].label : p.status;
       return '<div class="admin-row">' +
         '<div class="admin-row-main">' +
-          '<div class="admin-name">' + esc(p.number) + ' В· ' + esc(p.title) + '</div>' +
-          '<div class="admin-email">' + esc(owner ? (owner.name + " В· " + owner.email) : "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ СѓРґР°Р»С‘РЅ") + '</div>' +
+          '<div class="admin-name">' + esc(p.number) + ' · ' + esc(p.title) + '</div>' +
+          '<div class="admin-email">' + esc(owner ? (owner.name + " · " + owner.email) : "Пользователь удалён") + '</div>' +
         '</div>' +
         '<div><span class="admin-meta">' + esc(status) + '</span><div class="admin-meta">' + esc(formatDate(p.created_at)) + '</div></div>' +
         '<div class="admin-actions">' +
-          '<button class="admin-btn-sm danger" type="button" data-delete-project="' + esc(p.id) + '">РЈРґР°Р»РёС‚СЊ</button>' +
+          '<button class="admin-btn-sm danger" type="button" data-delete-project="' + esc(p.id) + '">Удалить</button>' +
         '</div>' +
       '</div>';
     }).join("");
     $("#adminBody").innerHTML =
-      '<div class="admin-head"><h3>Р’СЃРµ РїСЂРѕРµРєС‚С‹</h3><span class="admin-count">' + adminProjects.length + '</span></div>' +
-      (rows || '<p class="admin-empty">РџСЂРѕРµРєС‚РѕРІ РЅРµС‚.</p>');
+      '<div class="admin-head"><h3>Все проекты</h3><span class="admin-count">' + adminProjects.length + '</span></div>' +
+      (rows || '<p class="admin-empty">Проектов нет.</p>');
   }
 
   function renderAdminAppearance(){
     var s = siteSettings;
     $("#adminBody").innerHTML =
-      '<div class="admin-head"><h3>РћС„РѕСЂРјР»РµРЅРёРµ</h3><span class="admin-count">РІРёРґРЅРѕ РІСЃРµРј</span></div>' +
+      '<div class="admin-head"><h3>Оформление</h3><span class="admin-count">видно всем</span></div>' +
       '<div class="admin-settings">' +
-        '<div class="field"><label for="setTitle1">Р—Р°РіРѕР»РѕРІРѕРє, СЃС‚СЂРѕРєР° 1</label><input id="setTitle1" type="text" maxlength="40" value="' + esc(s.title_line1) + '"></div>' +
-        '<div class="field"><label for="setTitle2">Р—Р°РіРѕР»РѕРІРѕРє, СЃС‚СЂРѕРєР° 2</label><input id="setTitle2" type="text" maxlength="40" value="' + esc(s.title_line2) + '"></div>' +
-        '<div class="field full"><label for="setKicker">РќР°РґР·Р°РіРѕР»РѕРІРѕРє</label><input id="setKicker" type="text" maxlength="120" value="' + esc(s.kicker) + '"></div>' +
-        '<div class="field full"><label for="setSubtitle">РџРѕРґР·Р°РіРѕР»РѕРІРѕРє</label><textarea id="setSubtitle" maxlength="300">' + esc(s.subtitle) + '</textarea></div>' +
-        '<div class="field full"><label for="setAccent">РђРєС†РµРЅС‚РЅС‹Р№ С†РІРµС‚</label>' +
+        '<div class="field"><label for="setTitle1">Заголовок, строка 1</label><input id="setTitle1" type="text" maxlength="40" value="' + esc(s.title_line1) + '"></div>' +
+        '<div class="field"><label for="setTitle2">Заголовок, строка 2</label><input id="setTitle2" type="text" maxlength="40" value="' + esc(s.title_line2) + '"></div>' +
+        '<div class="field full"><label for="setKicker">Надзаголовок</label><input id="setKicker" type="text" maxlength="120" value="' + esc(s.kicker) + '"></div>' +
+        '<div class="field full"><label for="setSubtitle">Подзаголовок</label><textarea id="setSubtitle" maxlength="300">' + esc(s.subtitle) + '</textarea></div>' +
+        '<div class="field full"><label for="setAccent">Акцентный цвет</label>' +
           '<div class="admin-color-row"><input id="setAccent" type="color" value="' + esc(s.accent) + '"><span id="setAccentValue">' + esc(s.accent) + '</span></div>' +
         '</div>' +
       '</div>' +
-      '<div class="admin-settings-actions"><button class="btn btn-primary" id="adminSaveSettings" type="button">РЎРѕС…СЂР°РЅРёС‚СЊ РѕС„РѕСЂРјР»РµРЅРёРµ</button></div>';
+      '<div class="admin-settings-actions"><button class="btn btn-primary" id="adminSaveSettings" type="button">Сохранить оформление</button></div>';
   }
 
   function renderAdminAccess(){
     $("#adminBody").innerHTML =
-      '<div class="admin-head"><h3>РљРѕРґ РґРѕСЃС‚СѓРїР°</h3><span class="admin-count">РІС‹РґР°С‡Р° РїСЂР°РІ</span></div>' +
-      '<p class="admin-note">РљРѕРґ РґР°С‘С‚ РїСЂР°РІР° Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° Р°РєРєР°СѓРЅС‚Сѓ, РєРѕС‚РѕСЂС‹Р№ РµРіРѕ РІРІРµРґС‘С‚. РҐСЂР°РЅРёС‚Рµ РєРѕРґ РІ С‚Р°Р№РЅРµ; РµРіРѕ РјРѕР¶РЅРѕ СЃРјРµРЅРёС‚СЊ РёР»Рё СѓРґР°Р»РёС‚СЊ.</p>' +
+      '<div class="admin-head"><h3>Код доступа</h3><span class="admin-count">выдача прав</span></div>' +
+      '<p class="admin-note">Код даёт права администратора аккаунту, который его введёт. Храните код в тайне; его можно сменить или удалить.</p>' +
       '<div class="admin-settings">' +
-        '<div class="field full"><label for="setAdminCode">РќРѕРІС‹Р№ РєРѕРґ (РЅРµ РјРµРЅРµРµ 8 СЃРёРјРІРѕР»РѕРІ)</label><input id="setAdminCode" type="text" maxlength="64" autocomplete="off" placeholder="РќР°РїСЂРёРјРµСЂ, РґР»РёРЅРЅР°СЏ С„СЂР°Р·Р°"></div>' +
+        '<div class="field full"><label for="setAdminCode">Новый код (не менее 8 символов)</label><input id="setAdminCode" type="text" maxlength="64" autocomplete="off" placeholder="Например, длинная фраза"></div>' +
       '</div>' +
       '<div class="admin-settings-actions">' +
-        '<button class="btn btn-primary" id="adminSaveCode" type="button">РЎРѕС…СЂР°РЅРёС‚СЊ РєРѕРґ</button>' +
-        '<button class="btn btn-ghost" id="adminClearCode" type="button">РЈРґР°Р»РёС‚СЊ РєРѕРґ</button>' +
+        '<button class="btn btn-primary" id="adminSaveCode" type="button">Сохранить код</button>' +
+        '<button class="btn btn-ghost" id="adminClearCode" type="button">Удалить код</button>' +
       '</div>' +
-      '<p class="admin-note" id="adminCodeStatus">РџСЂРѕРІРµСЂРєР° СЃРѕСЃС‚РѕСЏРЅРёСЏвЂ¦</p>';
+      '<p class="admin-note" id="adminCodeStatus">Проверка состояния…</p>';
 
     cloudClient.rpc("admin_code_exists").then(function(res){
       var status = $("#adminCodeStatus");
       if (!status) return;
       if (res.error){
-        status.textContent = "РќРµ СѓРґР°Р»РѕСЃСЊ СѓР·РЅР°С‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ РєРѕРґР°.";
+        status.textContent = "Не удалось узнать состояние кода.";
         return;
       }
-      status.textContent = res.data ? "РљРѕРґ Р·Р°РґР°РЅ." : "РљРѕРґ РЅРµ Р·Р°РґР°РЅ.";
+      status.textContent = res.data ? "Код задан." : "Код не задан.";
     }).catch(function(){});
   }
 
   async function saveAdminCode(){
     var code = $("#setAdminCode").value.trim();
     if (code.length < 8){
-      toast("РљРѕРґ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РЅРµ РєРѕСЂРѕС‡Рµ 8 СЃРёРјРІРѕР»РѕРІ.");
+      toast("Код должен быть не короче 8 символов.");
       return;
     }
     var res = await cloudClient.rpc("set_admin_code", { new_code: code });
     if (res.error){
       console.error(res.error);
-      toast("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РєРѕРґ.");
+      toast("Не удалось сохранить код.");
       return;
     }
     $("#setAdminCode").value = "";
     var status = $("#adminCodeStatus");
-    if (status) status.textContent = "РљРѕРґ Р·Р°РґР°РЅ.";
-    toast("РљРѕРґ РґРѕСЃС‚СѓРїР° СЃРѕС…СЂР°РЅС‘РЅ.");
+    if (status) status.textContent = "Код задан.";
+    toast("Код доступа сохранён.");
   }
 
   async function clearAdminCode(){
-    if (!window.confirm("РЈРґР°Р»РёС‚СЊ РєРѕРґ РґРѕСЃС‚СѓРїР°? РќРѕРІС‹Рµ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂС‹ РЅРµ СЃРјРѕРіСѓС‚ РІРѕР№С‚Рё РїРѕ РєРѕРґСѓ.")) return;
+    if (!window.confirm("Удалить код доступа? Новые администраторы не смогут войти по коду.")) return;
     var res = await cloudClient.rpc("clear_admin_code");
     if (res.error){
       console.error(res.error);
-      toast("РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ РєРѕРґ.");
+      toast("Не удалось удалить код.");
       return;
     }
     var status = $("#adminCodeStatus");
-    if (status) status.textContent = "РљРѕРґ РЅРµ Р·Р°РґР°РЅ.";
-    toast("РљРѕРґ РґРѕСЃС‚СѓРїР° СѓРґР°Р»С‘РЅ.");
+    if (status) status.textContent = "Код не задан.";
+    toast("Код доступа удалён.");
   }
 
   async function setAdminRole(id, role){
     var target = adminProfiles.filter(function(p){ return p.id === id; })[0];
     if (!target) return;
     if (id === currentUser.id && role !== "admin"){
-      toast("РќРµР»СЊР·СЏ СЃРЅСЏС‚СЊ РїСЂР°РІР° Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° СЃ СЃРµР±СЏ.");
+      toast("Нельзя снять права администратора с себя.");
       return;
     }
     var admins = adminProfiles.filter(function(p){ return p.role === "admin"; }).length;
     if (target.role === "admin" && role !== "admin" && admins <= 1){
-      toast("Р”РѕР»Р¶РµРЅ РѕСЃС‚Р°С‚СЊСЃСЏ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ.");
+      toast("Должен остаться хотя бы один администратор.");
       return;
     }
     var res = await cloudClient.from("profiles").update({ role: role }).eq("id", id);
     if (res.error){
       console.error(res.error);
-      toast("РќРµ СѓРґР°Р»РѕСЃСЊ РёР·РјРµРЅРёС‚СЊ СЂРѕР»СЊ.");
+      toast("Не удалось изменить роль.");
       return;
     }
     await loadAdminData();
     renderAdmin();
-    toast("Р РѕР»СЊ РѕР±РЅРѕРІР»РµРЅР°.");
+    toast("Роль обновлена.");
   }
 
   async function adminDeleteProject(id){
     var project = adminProjects.filter(function(p){ return p.id === id; })[0];
     if (!project) return;
-    if (!window.confirm('РЈРґР°Р»РёС‚СЊ РїСЂРѕРµРєС‚ В«' + project.title + 'В» РІРјРµСЃС‚Рµ СЃ С„Р°Р№Р»Р°РјРё?')) return;
+    if (!window.confirm('Удалить проект «' + project.title + '» вместе с файлами?')) return;
     try {
       var paths = (project.files || []).map(function(f){ return f.path; }).filter(Boolean);
       if (paths.length){
@@ -1565,16 +1565,16 @@
       await loadState();
       render();
       renderAdmin();
-      toast("РџСЂРѕРµРєС‚ СѓРґР°Р»С‘РЅ.");
+      toast("Проект удалён.");
     } catch(e){
       console.error(e);
-      toast("РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ РїСЂРѕРµРєС‚.");
+      toast("Не удалось удалить проект.");
     }
   }
 
   async function saveAdminSettings(){
-    var line1 = $("#setTitle1").value.trim() || "Р РµРµСЃС‚СЂ";
-    var line2 = $("#setTitle2").value.trim() || "РїСЂРѕРµРєС‚РѕРІ";
+    var line1 = $("#setTitle1").value.trim() || "Реестр";
+    var line2 = $("#setTitle2").value.trim() || "проектов";
     var accent = $("#setAccent").value;
     if (!/^#[0-9a-f]{6}$/i.test(accent)) accent = "#a53226";
     var values = {
@@ -1589,12 +1589,12 @@
     var res = await cloudClient.from("site_settings").upsert(values, { onConflict: "id" });
     if (res.error){
       console.error(res.error);
-      toast("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РѕС„РѕСЂРјР»РµРЅРёРµ.");
+      toast("Не удалось сохранить оформление.");
       return;
     }
     siteSettings = values;
     applySiteSettings(values);
-    toast("РћС„РѕСЂРјР»РµРЅРёРµ СЃРѕС…СЂР°РЅРµРЅРѕ.");
+    toast("Оформление сохранено.");
   }
 
   function bindAdminEvents(){
@@ -1657,11 +1657,11 @@
     var url = $("#cloudUrl").value.trim().replace(/\/+$/, "");
     var key = $("#cloudKey").value.trim();
     if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){
-      authError("Project URL РґРѕР»Р¶РµРЅ РІС‹РіР»СЏРґРµС‚СЊ С‚Р°Рє: https://xxxx.supabase.co");
+      authError("Project URL должен выглядеть так: https://xxxx.supabase.co");
       return;
     }
     if (key.length < 20){
-      authError("Р’СЃС‚Р°РІСЊС‚Рµ anon public key РёР· Project Settings в†’ API.");
+      authError("Вставьте anon public key из Project Settings → API.");
       return;
     }
     try {
@@ -1669,7 +1669,7 @@
       window.localStorage.setItem("project-registry-supabase-url", url);
       window.localStorage.setItem("project-registry-supabase-key", key);
     } catch(e){
-      authError("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РЅР°СЃС‚СЂРѕР№РєРё РІ Р±СЂР°СѓР·РµСЂРµ.");
+      authError("Не удалось сохранить настройки в браузере.");
       return;
     }
     window.location.reload();
@@ -1688,16 +1688,16 @@
     return {
       id: user.id,
       email: user.email || "",
-      name: (user.user_metadata && user.user_metadata.name) || user.email || "РџСЂРѕС„РёР»СЊ"
+      name: (user.user_metadata && user.user_metadata.name) || user.email || "Профиль"
     };
   }
 
   function authErrorMessage(error){
-    var message = error && error.message ? error.message : "РќРµ СѓРґР°Р»РѕСЃСЊ РІС‹РїРѕР»РЅРёС‚СЊ РІС…РѕРґ.";
-    if (/Invalid login credentials/i.test(message)) return "РќРµРІРµСЂРЅС‹Р№ e-mail РёР»Рё РїР°СЂРѕР»СЊ.";
-    if (/Email not confirmed/i.test(message)) return "РџРѕРґС‚РІРµСЂРґРёС‚Рµ e-mail РїРѕ СЃСЃС‹Р»РєРµ РёР· РїРёСЃСЊРјР°.";
-    if (/User already registered/i.test(message)) return "РџСЂРѕС„РёР»СЊ СЃ С‚Р°РєРёРј e-mail СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚. Р’РѕР№РґРёС‚Рµ.";
-    if (/Password should be/i.test(message)) return "РџР°СЂРѕР»СЊ СЃР»РёС€РєРѕРј РєРѕСЂРѕС‚РєРёР№ вЂ” РЅРµ РјРµРЅРµРµ 6 СЃРёРјРІРѕР»РѕРІ.";
+    var message = error && error.message ? error.message : "Не удалось выполнить вход.";
+    if (/Invalid login credentials/i.test(message)) return "Неверный e-mail или пароль.";
+    if (/Email not confirmed/i.test(message)) return "Подтвердите e-mail по ссылке из письма.";
+    if (/User already registered/i.test(message)) return "Профиль с таким e-mail уже существует. Войдите.";
+    if (/Password should be/i.test(message)) return "Пароль слишком короткий — не менее 6 символов.";
     return message;
   }
 
@@ -1731,7 +1731,7 @@
       console.error(e);
       state.projects = [];
       state.seq = 1;
-      toast("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РїСЂРѕРµРєС‚С‹ РёР· РѕР±Р»Р°РєР°.");
+      toast("Не удалось загрузить проекты из облака.");
     }
   }
 
@@ -1768,7 +1768,7 @@
       });
       if (up.error){
         failed++;
-        console.warn("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ С„Р°Р№Р»", up.error);
+        console.warn("Не удалось загрузить файл", up.error);
         continue;
       }
       uploaded.push({
@@ -1838,10 +1838,10 @@
       state.projects = state.projects.map(function(p){ return p.id === project.id ? project : p; });
     }
 
-    if (failed) return "Р—Р°РїРёСЃСЊ СЃРѕС…СЂР°РЅРµРЅР° РІ РѕР±Р»Р°РєРµ, РЅРѕ С„Р°Р№Р»РѕРІ РЅРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ: " + failed + ".";
+    if (failed) return "Запись сохранена в облаке, но файлов не удалось загрузить: " + failed + ".";
     return isNew
-      ? "Р—Р°РїРёСЃСЊ РІРЅРµСЃРµРЅР° РІ РѕР±Р»Р°РєРѕ. Р РµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ " + project.number + "."
-      : "РР·РјРµРЅРµРЅРёСЏ СЃРѕС…СЂР°РЅРµРЅС‹ РІ РѕР±Р»Р°РєРµ.";
+      ? "Запись внесена в облако. Регистрационный номер " + project.number + "."
+      : "Изменения сохранены в облаке.";
   }
 
   function authError(message){
@@ -1883,8 +1883,8 @@
     var regBtn = $("#registerSubmit");
     loginBtn.disabled = !!busy;
     regBtn.disabled = !!busy;
-    loginBtn.textContent = busy ? "РџСЂРѕРІРµСЂРєР°вЂ¦" : "Р’РѕР№С‚Рё РІ СЂРµРµСЃС‚СЂ";
-    regBtn.textContent = busy ? "РЎРѕР·РґР°РЅРёРµвЂ¦" : "РЎРѕР·РґР°С‚СЊ РїСЂРѕС„РёР»СЊ";
+    loginBtn.textContent = busy ? "Проверка…" : "Войти в реестр";
+    regBtn.textContent = busy ? "Создание…" : "Создать профиль";
   }
 
   async function startSession(user, silent){
@@ -1902,7 +1902,7 @@
     hideAuth();
     await loadState();
     render();
-    if (!silent) toast("Р—РґСЂР°РІСЃС‚РІСѓР№С‚Рµ, " + (user.name || user.email) + ".");
+    if (!silent) toast("Здравствуйте, " + (user.name || user.email) + ".");
   }
 
   async function logout(){
@@ -1933,8 +1933,8 @@
     clearAuthError();
     var email = $("#loginEmail").value.trim().toLowerCase();
     var password = $("#loginPassword").value;
-    if (!validEmail(email)){ authError("Р’РІРµРґРёС‚Рµ РєРѕСЂСЂРµРєС‚РЅС‹Р№ e-mail."); return; }
-    if (!password){ authError("Р’РІРµРґРёС‚Рµ РїР°СЂРѕР»СЊ."); return; }
+    if (!validEmail(email)){ authError("Введите корректный e-mail."); return; }
+    if (!password){ authError("Введите пароль."); return; }
     if (cloudMode){
       setAuthBusy(true);
       try {
@@ -1951,12 +1951,12 @@
       return;
     }
     var user = findUser(email);
-    if (!user){ authError("РџСЂРѕС„РёР»СЊ СЃ С‚Р°РєРёРј e-mail РЅРµ РЅР°Р№РґРµРЅ."); return; }
+    if (!user){ authError("Профиль с таким e-mail не найден."); return; }
     setAuthBusy(true);
     try {
       var hash = await hashPassword(password, user.salt);
       if (hash !== user.hash){
-        authError("РќРµРІРµСЂРЅС‹Р№ РїР°СЂРѕР»СЊ.");
+        authError("Неверный пароль.");
         return;
       }
       $("#loginForm").reset();
@@ -1973,10 +1973,10 @@
     var email = $("#regEmail").value.trim().toLowerCase();
     var password = $("#regPassword").value;
     var repeat = $("#regPassword2").value;
-    if (name.length < 2){ authError("РЈРєР°Р¶РёС‚Рµ РёРјСЏ вЂ” РјРёРЅРёРјСѓРј 2 СЃРёРјРІРѕР»Р°."); return; }
-    if (!validEmail(email)){ authError("Р’РІРµРґРёС‚Рµ РєРѕСЂСЂРµРєС‚РЅС‹Р№ e-mail."); return; }
-    if (password.length < 6){ authError("РџР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РЅРµ РєРѕСЂРѕС‡Рµ 6 СЃРёРјРІРѕР»РѕРІ."); return; }
-    if (password !== repeat){ authError("РџР°СЂРѕР»Рё РЅРµ СЃРѕРІРїР°РґР°СЋС‚."); return; }
+    if (name.length < 2){ authError("Укажите имя — минимум 2 символа."); return; }
+    if (!validEmail(email)){ authError("Введите корректный e-mail."); return; }
+    if (password.length < 6){ authError("Пароль должен быть не короче 6 символов."); return; }
+    if (password !== repeat){ authError("Пароли не совпадают."); return; }
     if (cloudMode){
       setAuthBusy(true);
       try {
@@ -1993,7 +1993,7 @@
           $("#registerForm").reset();
           await startSession(cloudUser(cloudRes.data.user), false);
         } else {
-          authError("РџСЂРѕС„РёР»СЊ СЃРѕР·РґР°РЅ. РџРѕРґС‚РІРµСЂРґРёС‚Рµ e-mail РїРѕ СЃСЃС‹Р»РєРµ РёР· РїРёСЃСЊРјР°, Р·Р°С‚РµРј РІРѕР№РґРёС‚Рµ.");
+          authError("Профиль создан. Подтвердите e-mail по ссылке из письма, затем войдите.");
           switchAuth("login");
         }
       } finally {
@@ -2001,7 +2001,7 @@
       }
       return;
     }
-    if (findUser(email)){ authError("РџСЂРѕС„РёР»СЊ СЃ С‚Р°РєРёРј e-mail СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚. Р’РѕР№РґРёС‚Рµ."); return; }
+    if (findUser(email)){ authError("Профиль с таким e-mail уже существует. Войдите."); return; }
     setAuthBusy(true);
     try {
       var salt = randomSalt();
@@ -2017,7 +2017,7 @@
       };
       users.push(user);
       if (!writeUsers(users)){
-        authError("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РїСЂРѕС„РёР»СЊ: С…СЂР°РЅРёР»РёС‰Рµ Р±СЂР°СѓР·РµСЂР° РЅРµРґРѕСЃС‚СѓРїРЅРѕ.");
+        authError("Не удалось сохранить профиль: хранилище браузера недоступно.");
         return;
       }
       $("#registerForm").reset();
@@ -2041,8 +2041,8 @@
         if (!input) return;
         var show = input.type === "password";
         input.type = show ? "text" : "password";
-        btn.textContent = show ? "РЎРєСЂС‹С‚СЊ" : "РџРѕРєР°Р·Р°С‚СЊ";
-        btn.setAttribute("aria-label", show ? "РЎРєСЂС‹С‚СЊ РїР°СЂРѕР»СЊ" : "РџРѕРєР°Р·Р°С‚СЊ РїР°СЂРѕР»СЊ");
+        btn.textContent = show ? "Скрыть" : "Показать";
+        btn.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
       });
     });
     $("#logoutBtn").addEventListener("click", logout);
@@ -2057,7 +2057,7 @@
       if (cfg.url && cfg.key){
         $("#cloudDisconnect").hidden = false;
         $("#cloudSetup").open = true;
-        $("#cloudSetup").querySelector("summary").textContent = "РћР±Р»Р°РєРѕ РїРѕРґРєР»СЋС‡РµРЅРѕ В· РёР·РјРµРЅРёС‚СЊ";
+        $("#cloudSetup").querySelector("summary").textContent = "Облако подключено · изменить";
       }
     }
   }
@@ -2081,7 +2081,7 @@
       updateModeTexts();
       await loadSiteSettings();
       showAuth("login");
-      authError("РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕРґРєР»СЋС‡РёС‚СЊСЃСЏ Рє Supabase. РџСЂРѕРІРµСЂСЊС‚Рµ РёРЅС‚РµСЂРЅРµС‚ Рё РєР»СЋС‡Рё РїСЂРѕРµРєС‚Р°.");
+      authError("Не удалось подключиться к Supabase. Проверьте интернет и ключи проекта.");
       return;
     }
 
@@ -2106,7 +2106,7 @@
     }
   }
 
-  /* ---------- РҐСЂР°РЅРёР»РёС‰Рµ Р·Р°РїРёСЃРµР№ ---------- */
+  /* ---------- Хранилище записей ---------- */
   async function loadState(){
     if (cloudMode){
       await loadCloudProjects();
@@ -2137,9 +2137,9 @@
     p = p || {};
     return {
       id: p.id || uid(),
-      number: p.number || "Р Рџ-вЂ”",
-      title: String(p.title || "Р‘РµР· РЅР°РёРјРµРЅРѕРІР°РЅРёСЏ"),
-      category: String(p.category || "Р”СЂСѓРіРѕРµ"),
+      number: p.number || "РП-—",
+      title: String(p.title || "Без наименования"),
+      category: String(p.category || "Другое"),
       year: Number(p.year) || new Date().getFullYear(),
       status: STATUSES[p.status] ? p.status : "work",
       description: String(p.description || ""),
@@ -2148,7 +2148,7 @@
       files: Array.isArray(p.files) ? p.files.filter(function(f){ return f && f.id; }).map(function(f){
         return {
           id: f.id,
-          name: String(f.name || "С„Р°Р№Р»"),
+          name: String(f.name || "файл"),
           type: String(f.type || ""),
           size: Number(f.size) || 0,
           path: f.path || null
@@ -2174,7 +2174,7 @@
     if (banner) banner.hidden = false;
   }
 
-  /* ---------- Р¤Р°Р№Р»РѕРІРѕРµ С…СЂР°РЅРёР»РёС‰Рµ ---------- */
+  /* ---------- Файловое хранилище ---------- */
   function openDB(){
     if (dbPromise) return dbPromise;
     dbPromise = new Promise(function(resolve, reject){
@@ -2212,7 +2212,7 @@
     if (cloudMode){
       var cloudFile = findProjectFile(id);
       if (!cloudFile || !cloudFile.path){
-        toast("Р¤Р°Р№Р» РЅРµРґРѕСЃС‚СѓРїРµРЅ РІ РѕР±Р»Р°РєРµ.");
+        toast("Файл недоступен в облаке.");
         return;
       }
       try {
@@ -2231,7 +2231,7 @@
         window.setTimeout(function(){ URL.revokeObjectURL(blobUrl); }, 5000);
       } catch(e){
         console.error(e);
-        toast("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРєР°С‡Р°С‚СЊ С„Р°Р№Р» РёР· РѕР±Р»Р°РєР°.");
+        toast("Не удалось скачать файл из облака.");
       }
       return;
     }
@@ -2247,11 +2247,11 @@
       a.remove();
       window.setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
     } catch(e){
-      toast("Р¤Р°Р№Р» РЅРµРґРѕСЃС‚СѓРїРµРЅ РІ СЌС‚РѕРј СЂРµР¶РёРјРµ РїСЂРѕСЃРјРѕС‚СЂР°.");
+      toast("Файл недоступен в этом режиме просмотра.");
     }
   }
 
-  /* ---------- Р’С‹Р±РѕСЂРєР° Рё РѕС‚Р±РѕСЂ ---------- */
+  /* ---------- Выборка и отбор ---------- */
   function filteredProjects(){
     var q = ui.query.trim().toLowerCase();
     var list = state.projects.filter(function(p){
@@ -2276,12 +2276,12 @@
 
   function pluralRecords(n){
     var n10 = n % 10, n100 = n % 100;
-    if (n10 === 1 && n100 !== 11) return "Р·Р°РїРёСЃСЊ";
-    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return "Р·Р°РїРёСЃРё";
-    return "Р·Р°РїРёСЃРµР№";
+    if (n10 === 1 && n100 !== 11) return "запись";
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return "записи";
+    return "записей";
   }
 
-  /* ---------- РћС‚СЂРёСЃРѕРІРєР° ---------- */
+  /* ---------- Отрисовка ---------- */
   function setCount(el, value){
     if (!el) return;
     var previous = Number(el.getAttribute("data-value"));
@@ -2338,13 +2338,13 @@
     $("#cardsView").hidden = empty || ui.view !== "cards";
     if (empty){
       if (state.projects.length === 0){
-        $("#emptyTitle").textContent = "Р РµРµСЃС‚СЂ РїСѓСЃС‚";
-        $("#emptyText").textContent = "Р’РЅРµСЃРёС‚Рµ РїРµСЂРІС‹Р№ РїСЂРѕРµРєС‚ вЂ” РѕРЅ РїРѕР»СѓС‡РёС‚ СЂРµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ Рё Р·Р°Р№РјС‘С‚ РјРµСЃС‚Рѕ РІ РѕРїРёСЃРё.";
-        $("#emptyAction").textContent = "Р’РЅРµСЃС‚Рё РїРµСЂРІС‹Р№ РїСЂРѕРµРєС‚";
+        $("#emptyTitle").textContent = "Реестр пуст";
+        $("#emptyText").textContent = "Внесите первый проект — он получит регистрационный номер и займёт место в описи.";
+        $("#emptyAction").textContent = "Внести первый проект";
       } else {
-        $("#emptyTitle").textContent = "Р—Р°РїРёСЃРµР№ РЅРµ РЅР°Р№РґРµРЅРѕ";
-        $("#emptyText").textContent = "РџРѕ Р·Р°РґР°РЅРЅС‹Рј СѓСЃР»РѕРІРёСЏРј РѕС‚Р±РѕСЂР° РЅРёС‡РµРіРѕ РЅРµ РЅР°Р№РґРµРЅРѕ. РР·РјРµРЅРёС‚Рµ Р·Р°РїСЂРѕСЃ РёР»Рё СЃР±СЂРѕСЃСЊС‚Рµ С„РёР»СЊС‚СЂС‹.";
-        $("#emptyAction").textContent = "РЎР±СЂРѕСЃРёС‚СЊ С„РёР»СЊС‚СЂС‹";
+        $("#emptyTitle").textContent = "Записей не найдено";
+        $("#emptyText").textContent = "По заданным условиям отбора ничего не найдено. Измените запрос или сбросьте фильтры.";
+        $("#emptyAction").textContent = "Сбросить фильтры";
       }
     }
   }
@@ -2353,7 +2353,7 @@
     var body = $("#registryBody");
     if (!list.length){ body.innerHTML = ""; return; }
     body.innerHTML = list.map(function(p, index){
-      var note = p.description ? truncate(p.description, 96) : (p.client ? p.client : "РћРїРёСЃР°РЅРёРµ РЅРµ СѓРєР°Р·Р°РЅРѕ");
+      var note = p.description ? truncate(p.description, 96) : (p.client ? p.client : "Описание не указано");
       return '<tr class="registry-row" data-id="' + esc(p.id) + '" style="--i:' + Math.min(index, 9) + '">' +
         '<td class="cell-num">' + esc(p.number) + '</td>' +
         '<td class="cell-project"><button type="button" class="project-open" data-open="' + esc(p.id) + '">' + esc(p.title) + '</button><span class="project-note">' + esc(note) + '</span></td>' +
@@ -2370,21 +2370,21 @@
     if (!list.length){ grid.innerHTML = ""; return; }
     grid.innerHTML = list.map(function(p, index){
       var cover = p.cover
-        ? '<img class="card-cover" src="' + esc(p.cover) + '" alt="РћР±Р»РѕР¶РєР°: ' + esc(p.title) + '">'
+        ? '<img class="card-cover" src="' + esc(p.cover) + '" alt="Обложка: ' + esc(p.title) + '">'
         : '<div class="card-cover blank"><span>' + esc(p.number) + '</span></div>';
-      return '<article class="card" data-id="' + esc(p.id) + '" tabindex="0" role="button" style="--i:' + Math.min(index, 9) + '" aria-label="РћС‚РєСЂС‹С‚СЊ РєР°СЂС‚РѕС‡РєСѓ: ' + esc(p.title) + '">' +
+      return '<article class="card" data-id="' + esc(p.id) + '" tabindex="0" role="button" style="--i:' + Math.min(index, 9) + '" aria-label="Открыть карточку: ' + esc(p.title) + '">' +
         cover +
         '<div class="card-body">' +
           '<div class="card-num">' + esc(p.number) + '</div>' +
           '<h3 class="card-title">' + esc(p.title) + '</h3>' +
-          '<p class="card-meta">' + esc(p.category) + ' В· ' + esc(p.year) + (p.client ? ' В· ' + esc(truncate(p.client, 28)) : '') + '</p>' +
+          '<p class="card-meta">' + esc(p.category) + ' · ' + esc(p.year) + (p.client ? ' · ' + esc(truncate(p.client, 28)) : '') + '</p>' +
           '<span class="chip st-' + esc(p.status) + '"><i></i>' + esc(STATUSES[p.status].label) + '</span>' +
         '</div>' +
       '</article>';
     }).join("");
   }
 
-  /* ---------- РњРѕРґР°Р»СЊРЅС‹Рµ РѕРєРЅР° ---------- */
+  /* ---------- Модальные окна ---------- */
   function openModal(id){
     lastFocus = document.activeElement;
     var modal = $(id);
@@ -2401,14 +2401,14 @@
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
 
-  /* ---------- РљР°СЂС‚РѕС‡РєР° РїСЂРѕРµРєС‚Р° ---------- */
+  /* ---------- Карточка проекта ---------- */
   var activeCaseId = null;
 
   function openCase(id){
     var p = state.projects.find(function(x){ return x.id === id; });
     if (!p) return;
     activeCaseId = id;
-    $("#caseNumber").textContent = "Р”РµР»Рѕ в„– " + p.number;
+    $("#caseNumber").textContent = "Дело № " + p.number;
     var filesHtml;
     if (p.files && p.files.length){
       filesHtml = '<ul class="file-list">' + p.files.map(function(f){
@@ -2417,45 +2417,45 @@
           '<span class="file-icon" aria-hidden="true">' + esc(ext) + '</span>' +
           '<span class="file-name">' + esc(f.name) + '</span>' +
           '<span class="file-size">' + esc(formatSize(f.size)) + '</span>' +
-          '<button class="file-get" type="button" data-file-id="' + esc(f.id) + '" data-file-name="' + esc(f.name) + '">РЎРєР°С‡Р°С‚СЊ</button>' +
+          '<button class="file-get" type="button" data-file-id="' + esc(f.id) + '" data-file-name="' + esc(f.name) + '">Скачать</button>' +
         '</li>';
       }).join("") + '</ul>';
     } else {
-      filesHtml = '<p class="hint">РџСЂРёР»РѕР¶РµРЅРЅС‹Рµ С„Р°Р№Р»С‹ РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‚.</p>';
+      filesHtml = '<p class="hint">Приложенные файлы отсутствуют.</p>';
     }
     $("#caseBody").innerHTML =
       '<div class="case-top">' +
         '<div>' +
           '<div class="case-num mono">' + esc(p.number) + '</div>' +
           '<h2 class="case-title" id="caseTitle">' + esc(p.title) + '</h2>' +
-          '<p class="case-desc">' + (p.description ? esc(p.description) : "РћРїРёСЃР°РЅРёРµ РЅРµ СѓРєР°Р·Р°РЅРѕ.") + '</p>' +
+          '<p class="case-desc">' + (p.description ? esc(p.description) : "Описание не указано.") + '</p>' +
           '<div class="stamp st-' + esc(p.status) + '">' + esc(STATUSES[p.status].label) + '</div>' +
         '</div>' +
-        (p.cover ? '<img class="case-cover" src="' + esc(p.cover) + '" alt="РћР±Р»РѕР¶РєР° РїСЂРѕРµРєС‚Р°">' : '<div class="case-cover" style="display:grid;place-items:center;border-style:dashed"><span class="mono" style="font-size:10px;color:#65707f">Р‘Р•Р— РћР‘Р›РћР–РљР</span></div>') +
+        (p.cover ? '<img class="case-cover" src="' + esc(p.cover) + '" alt="Обложка проекта">' : '<div class="case-cover" style="display:grid;place-items:center;border-style:dashed"><span class="mono" style="font-size:10px;color:#65707f">БЕЗ ОБЛОЖКИ</span></div>') +
       '</div>' +
       '<div class="case-section">' +
-        '<h4>РЎРІРµРґРµРЅРёСЏ</h4>' +
+        '<h4>Сведения</h4>' +
         '<dl class="meta-grid">' +
-          '<div><dt>РљР°С‚РµРіРѕСЂРёСЏ</dt><dd>' + esc(p.category) + '</dd></div>' +
-          '<div><dt>Р“РѕРґ</dt><dd>' + esc(p.year) + '</dd></div>' +
-          '<div><dt>Р—Р°РєР°Р·С‡РёРє РёР»Рё РєРѕРЅС‚РµРєСЃС‚</dt><dd>' + (p.client ? esc(p.client) : "вЂ”") + '</dd></div>' +
-          '<div><dt>Р’РЅРµСЃС‘РЅ РІ СЂРµРµСЃС‚СЂ</dt><dd>' + esc(formatDate(p.createdAt)) + '</dd></div>' +
-          '<div><dt>Р РµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ</dt><dd class="mono">' + esc(p.number) + '</dd></div>' +
-          '<div><dt>РЎРѕСЃС‚Р°РІ РјР°С‚РµСЂРёР°Р»РѕРІ</dt><dd>' + (p.files && p.files.length ? p.files.length + " С„Р°Р№Р»(РѕРІ)" : "Р¤Р°Р№Р»С‹ РЅРµ РїСЂРёР»РѕР¶РµРЅС‹") + '</dd></div>' +
+          '<div><dt>Категория</dt><dd>' + esc(p.category) + '</dd></div>' +
+          '<div><dt>Год</dt><dd>' + esc(p.year) + '</dd></div>' +
+          '<div><dt>Заказчик или контекст</dt><dd>' + (p.client ? esc(p.client) : "—") + '</dd></div>' +
+          '<div><dt>Внесён в реестр</dt><dd>' + esc(formatDate(p.createdAt)) + '</dd></div>' +
+          '<div><dt>Регистрационный номер</dt><dd class="mono">' + esc(p.number) + '</dd></div>' +
+          '<div><dt>Состав материалов</dt><dd>' + (p.files && p.files.length ? p.files.length + " файл(ов)" : "Файлы не приложены") + '</dd></div>' +
         '</dl>' +
       '</div>' +
       '<div class="case-section">' +
-        '<h4>РњР°С‚РµСЂРёР°Р»С‹</h4>' + filesHtml +
+        '<h4>Материалы</h4>' + filesHtml +
       '</div>' +
       '<div class="case-actions">' +
-        '<button class="btn btn-ghost" id="caseEdit" type="button">РР·РјРµРЅРёС‚СЊ Р·Р°РїРёСЃСЊ</button>' +
-        '<button class="btn btn-ghost" id="casePrint" type="button">РџРµС‡Р°С‚СЊ РєР°СЂС‚РѕС‡РєРё</button>' +
-        '<button class="btn btn-danger" id="caseDelete" type="button">РСЃРєР»СЋС‡РёС‚СЊ РёР· СЂРµРµСЃС‚СЂР°</button>' +
+        '<button class="btn btn-ghost" id="caseEdit" type="button">Изменить запись</button>' +
+        '<button class="btn btn-ghost" id="casePrint" type="button">Печать карточки</button>' +
+        '<button class="btn btn-danger" id="caseDelete" type="button">Исключить из реестра</button>' +
       '</div>' +
       '<div class="confirm-bar" id="confirmBar" hidden>' +
-        '<span>Р—Р°РїРёСЃСЊ Рё РїСЂРёР»РѕР¶РµРЅРЅС‹Рµ С„Р°Р№Р»С‹ Р±СѓРґСѓС‚ СѓРґР°Р»РµРЅС‹ Р±РµР· РІРѕР·РјРѕР¶РЅРѕСЃС‚Рё РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ.</span>' +
-        '<button type="button" id="confirmDelete">РСЃРєР»СЋС‡РёС‚СЊ</button>' +
-        '<button type="button" class="quiet" id="cancelDelete">РћС‚РјРµРЅР°</button>' +
+        '<span>Запись и приложенные файлы будут удалены без возможности восстановления.</span>' +
+        '<button type="button" id="confirmDelete">Исключить</button>' +
+        '<button type="button" class="quiet" id="cancelDelete">Отмена</button>' +
       '</div>';
     openModal("#caseModal");
     var closeBtn = $("#caseClose");
@@ -2475,7 +2475,7 @@
         if (del.error) throw del.error;
       } catch(e){
         console.error(e);
-        toast("РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ Р·Р°РїРёСЃСЊ РІ РѕР±Р»Р°РєРµ.");
+        toast("Не удалось удалить запись в облаке.");
         return;
       }
     }
@@ -2485,13 +2485,13 @@
     closeModal("#caseModal");
     activeCaseId = null;
     render();
-    toast("Р—Р°РїРёСЃСЊ " + p.number + " РёСЃРєР»СЋС‡РµРЅР° РёР· СЂРµРµСЃС‚СЂР°.");
+    toast("Запись " + p.number + " исключена из реестра.");
     if (!cloudMode){
       ids.forEach(function(id){ idbDelete(id).catch(function(){}); });
     }
   }
 
-  /* ---------- Р¤РѕСЂРјР° ---------- */
+  /* ---------- Форма ---------- */
   function openForm(project){
     editingId = project ? project.id : null;
     coverData = project ? project.cover : null;
@@ -2507,8 +2507,8 @@
     $("#fieldStatus").value = project ? project.status : "work";
     $("#fieldClient").value = project ? project.client : "";
     $("#fieldDescription").value = project ? project.description : "";
-    $("#formTitle").textContent = project ? "РР·РјРµРЅРµРЅРёРµ Р·Р°РїРёСЃРё " + project.number : "Р’РЅРµСЃРµРЅРёРµ РїСЂРѕРµРєС‚Р° РІ СЂРµРµСЃС‚СЂ";
-    $("#saveProject").textContent = project ? "РЎРѕС…СЂР°РЅРёС‚СЊ РёР·РјРµРЅРµРЅРёСЏ" : "Р’РЅРµСЃС‚Рё РІ СЂРµРµСЃС‚СЂ";
+    $("#formTitle").textContent = project ? "Изменение записи " + project.number : "Внесение проекта в реестр";
+    $("#saveProject").textContent = project ? "Сохранить изменения" : "Внести в реестр";
     renderCover();
     renderPending();
     openModal("#formModal");
@@ -2544,18 +2544,18 @@
     var items = [];
     existingFiles.forEach(function(f){
       items.push('<li data-existing="' + esc(f.id) + '">' +
-        '<span class="tag">РІ Р°СЂС…РёРІРµ</span>' +
+        '<span class="tag">в архиве</span>' +
         '<span class="file-name">' + esc(f.name) + '</span>' +
         '<span class="file-size">' + esc(formatSize(f.size)) + '</span>' +
-        '<button type="button" class="remove-file" data-remove-existing="' + esc(f.id) + '" aria-label="РЈР±СЂР°С‚СЊ С„Р°Р№Р» ' + esc(f.name) + '">Г—</button>' +
+        '<button type="button" class="remove-file" data-remove-existing="' + esc(f.id) + '" aria-label="Убрать файл ' + esc(f.name) + '">×</button>' +
       '</li>');
     });
     pendingFiles.forEach(function(f, index){
       items.push('<li>' +
-        '<span class="tag">РЅРѕРІС‹Р№</span>' +
+        '<span class="tag">новый</span>' +
         '<span class="file-name">' + esc(f.name) + '</span>' +
         '<span class="file-size">' + esc(formatSize(f.size)) + '</span>' +
-        '<button type="button" class="remove-file" data-remove-pending="' + index + '" aria-label="РЈР±СЂР°С‚СЊ С„Р°Р№Р» ' + esc(f.name) + '">Г—</button>' +
+        '<button type="button" class="remove-file" data-remove-pending="' + index + '" aria-label="Убрать файл ' + esc(f.name) + '">×</button>' +
       '</li>');
     });
     list.innerHTML = items.join("");
@@ -2566,7 +2566,7 @@
     if (!incoming.length) return;
     incoming.forEach(function(f){ pendingFiles.push(f); });
     renderPending();
-    toast(incoming.length === 1 ? "Р¤Р°Р№Р» РїРѕРґРіРѕС‚РѕРІР»РµРЅ Рє Р·Р°РіСЂСѓР·РєРµ." : "Р¤Р°Р№Р»РѕРІ РїРѕРґРіРѕС‚РѕРІР»РµРЅРѕ: " + incoming.length + ".");
+    toast(incoming.length === 1 ? "Файл подготовлен к загрузке." : "Файлов подготовлено: " + incoming.length + ".");
   }
 
   function clearErrors(){
@@ -2596,22 +2596,22 @@
     var category = $("#fieldCategory").value;
     var year = parseInt($("#fieldYear").value, 10);
     if (title.length < 2){
-      setFieldError("fieldTitle", "РЈРєР°Р¶РёС‚Рµ РЅР°РёРјРµРЅРѕРІР°РЅРёРµ РїСЂРѕРµРєС‚Р°.");
-      missing.push("РЅР°РёРјРµРЅРѕРІР°РЅРёРµ");
+      setFieldError("fieldTitle", "Укажите наименование проекта.");
+      missing.push("наименование");
       ok = false;
     }
     if (!category){
-      setFieldError("fieldCategory", "Р’С‹Р±РµСЂРёС‚Рµ РєР°С‚РµРіРѕСЂРёСЋ.");
-      missing.push("РєР°С‚РµРіРѕСЂРёСЏ");
+      setFieldError("fieldCategory", "Выберите категорию.");
+      missing.push("категория");
       ok = false;
     }
     if (!year || year < 1900 || year > 2100){
-      setFieldError("fieldYear", "РЈРєР°Р¶РёС‚Рµ РіРѕРґ РІ РґРёР°РїР°Р·РѕРЅРµ 1900вЂ“2100.");
-      missing.push("РіРѕРґ");
+      setFieldError("fieldYear", "Укажите год в диапазоне 1900–2100.");
+      missing.push("год");
       ok = false;
     }
     if (!ok){
-      $("#formError").textContent = "Р—Р°РїРѕР»РЅРёС‚Рµ РѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РїРѕР»СЏ: " + missing.join(", ") + ".";
+      $("#formError").textContent = "Заполните обязательные поля: " + missing.join(", ") + ".";
       $("#formError").hidden = false;
       var first = $("#projectForm .invalid");
       if (first){
@@ -2643,7 +2643,7 @@
     var saveBtn = $("#saveProject");
     var label = saveBtn.textContent;
     saveBtn.disabled = true;
-    saveBtn.textContent = "РЎРѕС…СЂР°РЅРµРЅРёРµвЂ¦";
+    saveBtn.textContent = "Сохранение…";
     $("#formError").hidden = true;
 
     try {
@@ -2668,7 +2668,7 @@
             newFiles.push({ id: record.id, name: record.name, type: record.type, size: record.size });
           } catch(fileErr){
             failedFiles++;
-            console.warn("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ С„Р°Р№Р»", fileErr);
+            console.warn("Не удалось сохранить файл", fileErr);
           }
         }
         for (var j = 0; j < removedFileIds.length; j++){
@@ -2683,7 +2683,7 @@
               files: existingFiles.concat(newFiles)
             });
           }
-          message = "РР·РјРµРЅРµРЅРёСЏ Р·Р°РїРёСЃРё СЃРѕС…СЂР°РЅРµРЅС‹.";
+          message = "Изменения записи сохранены.";
         } else {
           var number = makeNumber();
           state.seq = (state.seq || 1) + 1;
@@ -2694,10 +2694,10 @@
             cover: coverData,
             files: newFiles
           }, data)));
-          message = "Р—Р°РїРёСЃСЊ РІРЅРµСЃРµРЅР° РІ СЂРµРµСЃС‚СЂ. Р РµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ " + number + ".";
+          message = "Запись внесена в реестр. Регистрационный номер " + number + ".";
         }
         if (failedFiles){
-          message = "Р—Р°РїРёСЃСЊ СЃРѕС…СЂР°РЅРµРЅР°, РЅРѕ С„Р°Р№Р»РѕРІ РЅРµ СѓРґР°Р»РѕСЃСЊ РїСЂРёР»РѕР¶РёС‚СЊ: " + failedFiles + ". РћСЃС‚Р°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ РЅР° РјРµСЃС‚Рµ.";
+          message = "Запись сохранена, но файлов не удалось приложить: " + failedFiles + ". Остальные данные на месте.";
         }
         saveState();
       }
@@ -2711,7 +2711,7 @@
       toast(message);
     } catch(err){
       console.error(err);
-      $("#formError").textContent = "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ Р·Р°РїРёСЃСЊ. РџРѕРїСЂРѕР±СѓР№С‚Рµ РµС‰С‘ СЂР°Р· РёР»Рё РѕС‚РєСЂРѕР№С‚Рµ СЃС‚СЂР°РЅРёС†Сѓ РІ РѕР±С‹С‡РЅРѕРј Р±СЂР°СѓР·РµСЂРµ.";
+      $("#formError").textContent = "Не удалось сохранить запись. Попробуйте ещё раз или откройте страницу в обычном браузере.";
       $("#formError").hidden = false;
     } finally {
       saving = false;
@@ -2720,7 +2720,7 @@
     }
   }
 
-  /* ---------- РћР±Р»РѕР¶РєР° ---------- */
+  /* ---------- Обложка ---------- */
   function readCover(file){
     return new Promise(function(resolve, reject){
       if (!file || !file.type || file.type.indexOf("image/") !== 0){
@@ -2754,10 +2754,10 @@
     });
   }
 
-  /* ---------- Р­РєСЃРїРѕСЂС‚ Рё РїРµС‡Р°С‚СЊ ---------- */
+  /* ---------- Экспорт и печать ---------- */
   function exportRegistry(){
     var payload = {
-      registry: "Р РµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ",
+      registry: "Реестр проектов",
       exportedAt: new Date().toISOString(),
       count: state.projects.length,
       projects: state.projects
@@ -2766,12 +2766,12 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "СЂРµРµСЃС‚СЂ-РїСЂРѕРµРєС‚РѕРІ-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.download = "реестр-проектов-" + new Date().toISOString().slice(0, 10) + ".json";
     document.body.appendChild(a);
     a.click();
     a.remove();
     window.setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-    toast("Р РµРµСЃС‚СЂ РІС‹РіСЂСѓР¶РµРЅ РІ С„Р°Р№Р» JSON.");
+    toast("Реестр выгружен в файл JSON.");
   }
 
   function printRegistry(){
@@ -2789,7 +2789,7 @@
     window.setTimeout(cleanup, 1500);
   }
 
-  /* ---------- РћС‚РєР»РёРє РєСЂСѓРіР° ---------- */
+  /* ---------- Отклик круга ---------- */
   function pulseSeal(){
     var seal = $("#heroSeal");
     if (!seal) return;
@@ -2798,7 +2798,7 @@
     seal.classList.add("pulse");
   }
 
-  /* ---------- РЈРІРµРґРѕРјР»РµРЅРёСЏ ---------- */
+  /* ---------- Уведомления ---------- */
   function toast(message){
     var el = $("#toast");
     el.textContent = message;
@@ -2807,7 +2807,7 @@
     toastTimer = window.setTimeout(function(){ el.classList.remove("show"); }, 4200);
   }
 
-  /* ---------- РЎРѕР±С‹С‚РёСЏ ---------- */
+  /* ---------- События ---------- */
   function bindEvents(){
     $("#openCreate").addEventListener("click", function(){ openForm(null); });
     $("#formClose").addEventListener("click", closeForm);
@@ -2898,7 +2898,7 @@
         coverData = data;
         renderCover();
       }).catch(function(){
-        toast("РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ РёР·РѕР±СЂР°Р¶РµРЅРёРµ. Р’С‹Р±РµСЂРёС‚Рµ JPG РёР»Рё PNG.");
+        toast("Не удалось прочитать изображение. Выберите JPG или PNG.");
       });
       e.target.value = "";
     });
@@ -3002,7 +3002,7 @@
     } catch(e){}
   }
 
-  /* ---------- Р—Р°РїСѓСЃРє ---------- */
+  /* ---------- Запуск ---------- */
   bindEvents();
   bindAuthEvents();
   bindAdminEvents();
