@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Р РµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ вЂ” Р»РёС‡РЅС‹Р№ Р°СЂС…РёРІ</title>
+<meta name="description" content="Р›РёС‡РЅС‹Р№ СЂРµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ: СѓС‡С‘С‚ Р·Р°РїРёСЃРµР№, С…СЂР°РЅРµРЅРёРµ РѕР±Р»РѕР¶РµРє Рё СЂР°Р±РѕС‡РёС… РјР°С‚РµСЂРёР°Р»РѕРІ, РІС‹РіСЂСѓР·РєР° РѕРїРёСЃРё.">
+<style>
+  :root{
+    --ink:#0f1a24;
+    --ink-2:#2c3a46;
+    --muted:#6a7480;
+    --paper:#e9e7df;
+    --paper-card:#faf8f1;
+    --sheet:#fffdf6;
+    --line:#d2ccbd;
+    --line-2:#a49d8c;
+    --seal:#a53226;
+    --seal-soft:rgba(165,50,38,.07);
+    --brass:#8a6a2f;
+    --green:#335c46;
+    --blue:#1f4c6b;
+    --rail:64px;
+    --mono:"Consolas","SFMono-Regular","Liberation Mono","Courier New",monospace;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.55 var(--sans);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(15,26,36,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(15,26,36,.045) 1px,transparent 1px);
+    background-size:64px 64px;
+  }
+  body.modal-open{overflow:hidden}
+  [hidden]{display:none!important}
+  img{max-width:100%;display:block}
+  button{font-family:inherit}
+  .wrap{width:min(1180px,100% - 64px);margin:0 auto}
+  .mono{font-family:var(--mono)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- Р‘РѕРєРѕРІР°СЏ СЂРµР№РєР° ---------- */
+  .rail{
+    position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:60;
+    background:var(--ink);color:#ded8c8;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    padding:16px 0 18px
+  }
+  .rail-mark{
+    width:34px;height:34px;display:grid;place-items:center;
+    border:1px solid rgba(222,216,200,.55);
+    font-family:var(--serif);font-size:12.5px;letter-spacing:.04em;color:#f2ecdd
+  }
+  .rail-text{
+    writing-mode:vertical-rl;transform:rotate(180deg);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;
+    color:rgba(222,216,200,.64);white-space:nowrap
+  }
+  .rail-year{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:rgba(222,216,200,.64)}
+  .page{position:relative;z-index:1;margin-left:var(--rail)}
+
+  /* ---------- РЎР»СѓР¶РµР±РЅР°СЏ РїРѕР»РѕСЃР° ---------- */
+  .topbar{border-bottom:1px solid var(--line);color:var(--muted)}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
+  .topbar span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .topbar-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .topbar-user{display:inline-flex;align-items:center;gap:10px;border-left:1px solid var(--line);padding-left:14px}
+  .topbar-name{color:var(--ink-2);text-transform:none;letter-spacing:.02em}
+  .topbar-logout{
+    border:0;background:none;padding:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--seal);cursor:pointer;border-bottom:1px solid rgba(165,50,38,.4)
+  }
+  .topbar-logout:hover{border-color:var(--seal)}
+  .topbar-admin{
+    border:0;background:none;padding:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-2);cursor:pointer;border-bottom:1px solid var(--line-2)
+  }
+  .topbar-admin:hover{color:var(--seal);border-color:var(--seal)}
+
+  /* ---------- РЁР°РїРєР° ---------- */
+  .masthead{padding:34px 0 0}
+  .masthead .wrap{
+    display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:center;
+    padding-bottom:26px;border-bottom:1px solid var(--ink)
+  }
+  .masthead-main{min-width:0}
+  .kicker{
+    margin:0 0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--seal)
+  }
+  h1{
+    margin:0;font-family:var(--serif);font-weight:700;
+    font-size:clamp(48px,6.2vw,80px);line-height:.88;letter-spacing:-.04em
+  }
+  h1 span{display:block;overflow-wrap:anywhere}
+  .h1-shift{padding-left:.72em;font-style:italic;font-weight:400;color:var(--ink-2)}
+  .subtitle{margin:16px 0 0;color:var(--ink-2);font-size:14.5px;max-width:56ch}
+  .kicker,h1,.subtitle{animation:riseIn .65s cubic-bezier(.2,.8,.3,1) both}
+  .kicker{animation-delay:.02s}
+  h1{animation-delay:.07s}
+  .subtitle{animation-delay:.14s}
+  @keyframes riseIn{from{opacity:.55;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .masthead-side{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+  .side-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);max-width:34ch}
+
+  /* ---------- РљСЂСѓРі-РїРµС‡Р°С‚СЊ ---------- */
+  .hero-seal{
+    position:relative;width:100%;max-width:320px;aspect-ratio:1;margin-left:auto;
+    color:var(--ink);animation:sealIn 1s cubic-bezier(.2,.8,.3,1) both
+  }
+  .seal-svg{
+    width:100%;height:100%;display:block;overflow:visible;
+    transform:translate(var(--tx,0px),var(--ty,0px));
+    transition:transform .5s cubic-bezier(.2,.8,.3,1)
+  }
+  .seal-orbit,.seal-inner,.seal-dashes{fill:none;stroke:currentColor}
+  .seal-orbit,.seal-inner{transition:stroke .3s}
+  .hero-seal:hover .seal-orbit,.hero-seal:hover .seal-inner{stroke:var(--seal)}
+  .seal-orbit{stroke-width:1.1;opacity:.72}
+  .seal-inner{stroke-width:1;opacity:.4}
+  .seal-dashes{stroke-width:5.5;opacity:.5;stroke-dasharray:1.4 12;stroke-linecap:round}
+  .seal-ticks{transform-box:view-box;transform-origin:150px 150px;animation:sealSpinBack 130s linear infinite}
+  .seal-arc-text{
+    font-family:var(--mono);font-size:10px;letter-spacing:1.2px;fill:var(--ink);opacity:.82
+  }
+  .seal-mark path{stroke-width:1.4;opacity:.5;stroke-linecap:round}
+  .seal-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;pointer-events:none;text-align:center
+  }
+  .seal-count{
+    font-family:var(--serif);font-size:clamp(40px,4.2vw,58px);line-height:.88;letter-spacing:-.045em;
+    color:var(--ink)
+  }
+  .seal-caption{
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)
+  }
+  .hero-seal.pulse{animation:sealPulse .7s cubic-bezier(.2,.8,.3,1)}
+  @keyframes sealIn{
+    from{opacity:.3;transform:scale(.94) rotate(-3deg)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes sealSpinBack{to{transform:rotate(-360deg)}}
+  @keyframes sealPulse{
+    0%{transform:scale(1)}
+    40%{transform:scale(1.025)}
+    100%{transform:scale(1)}
+  }
+
+  /* ---------- РљРЅРѕРїРєРё ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);
+    padding:13px 20px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s;min-height:44px;
+  }
+  .btn:hover{background:var(--ink);color:#f7f2e6;transform:translateY(-1px);box-shadow:0 8px 16px -10px rgba(15,26,36,.55)}
+  .btn:active{transform:translateY(0);box-shadow:none}
+  .btn-primary{background:var(--ink);color:#f7f2e6}
+  .btn-primary:hover{background:var(--seal);border-color:var(--seal);color:#fff}
+  .btn-ghost{border-color:var(--line-2);color:var(--ink-2);font-weight:500;text-transform:none;letter-spacing:.02em;font-size:13px}
+  .btn-ghost:hover{background:var(--ink);border-color:var(--ink);color:#f7f2e6}
+  .btn-danger{border-color:rgba(124,32,43,.35);color:var(--seal);text-transform:none;letter-spacing:.02em;font-weight:500;font-size:13px}
+  .btn-danger:hover{background:var(--seal);border-color:var(--seal);color:#fff}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+    outline:2px solid var(--seal);outline-offset:2px
+  }
+  .icon-btn{
+    display:inline-grid;place-items:center;width:34px;height:34px;padding:0;
+    background:transparent;border:1px solid transparent;border-radius:2px;color:inherit;
+    font-size:22px;line-height:1;cursor:pointer
+  }
+  .icon-btn:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.07)}
+
+  /* ---------- РЎРІРѕРґРєР° ---------- */
+  .stats{border-bottom:1px solid var(--line)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+  .stat{position:relative;padding:16px 24px 14px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat-no{
+    position:absolute;right:18px;top:14px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.1em;color:var(--line-2)
+  }
+  .stat-label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stat-value{display:block;font-family:var(--serif);font-size:36px;line-height:1;letter-spacing:-.025em;margin-top:5px}
+
+  /* ---------- Р¤РёР»СЊС‚СЂС‹ ---------- */
+  .toolbar{padding:22px 0 0}
+  .toolbar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .search{position:relative;flex:1 1 300px;min-width:220px;display:flex;align-items:center}
+  .search svg{position:absolute;left:2px;width:16px;height:16px;color:var(--muted);pointer-events:none}
+  .search input{
+    width:100%;height:44px;border:0;border-bottom:1px solid var(--line-2);border-radius:0;background:transparent;
+    padding:0 14px 0 30px;font:15px var(--sans);color:var(--ink)
+  }
+  .search input:focus{outline:none;border-color:var(--ink);box-shadow:0 2px 0 -1px var(--ink)}
+  .search input::placeholder{color:#8b93a0}
+  .select{
+    height:44px;border:0;border-bottom:1px solid var(--line-2);border-radius:0;background:transparent;color:var(--ink);
+    padding:0 34px 0 8px;font-size:13.5px;min-width:150px;appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230f1a24' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center
+  }
+  .select:focus{outline:none;border-color:var(--ink);box-shadow:0 2px 0 -1px var(--ink)}
+  .view-toggle{display:flex;border:1px solid var(--line-2);border-radius:0;overflow:hidden;background:transparent}
+  .view-toggle button{
+    display:grid;place-items:center;width:44px;height:42px;border:0;background:transparent;color:var(--muted);cursor:pointer
+  }
+  .view-toggle button + button{border-left:1px solid var(--line)}
+  .view-toggle button[aria-pressed="true"]{background:var(--ink);color:#f7f2e6}
+  .view-toggle svg{width:16px;height:16px}
+  .toolbar-links{margin-left:auto;display:flex;gap:16px}
+  .link-btn{
+    border:0;background:none;padding:6px 0;font-size:12.5px;color:var(--ink-2);cursor:pointer;
+    border-bottom:1px solid var(--line-2);letter-spacing:.02em
+  }
+  .link-btn:hover{color:var(--seal);border-color:var(--seal)}
+
+  .status-tabs{display:flex;gap:26px;margin-top:20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .status-tabs::-webkit-scrollbar{display:none}
+  .status-tab{
+    flex:none;display:inline-flex;align-items:baseline;gap:7px;padding:11px 1px 10px;border:0;border-bottom:2px solid transparent;
+    background:none;color:var(--muted);font-size:13.5px;cursor:pointer;white-space:nowrap
+  }
+  .status-tab .count{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .status-tab:hover{color:var(--ink)}
+  .status-tab[aria-pressed="true"]{color:var(--ink);border-color:var(--seal);font-weight:600}
+  .status-tab[aria-pressed="true"] .count{color:var(--seal)}
+
+  /* ---------- Р РµРµСЃС‚СЂ ---------- */
+  .registry-section{padding:0 0 10px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:18px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .section-head h2{margin:0;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+  .section-count{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .table-scroll{width:100%;overflow-x:auto}
+  table.registry{width:100%;border-collapse:collapse}
+  .registry thead th{
+    text-align:left;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);padding:14px 14px 9px;border-bottom:1px solid var(--ink);white-space:nowrap
+  }
+  .registry thead th:first-child,.registry td:first-child{padding-left:2px}
+  .registry tbody tr{border-bottom:1px solid var(--line);cursor:pointer;transition:background .14s,box-shadow .14s}
+  .registry tbody tr:hover{background:var(--sheet);box-shadow:inset 3px 0 0 var(--seal)}
+  .registry td{padding:15px 14px;vertical-align:top}
+  .cell-num{font-family:var(--mono);font-size:11.5px;color:var(--seal);white-space:nowrap;padding-top:18px!important}
+  .project-open{
+    display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:0;cursor:pointer;
+    font-family:var(--serif);font-size:20px;line-height:1.24;color:var(--ink);max-width:52ch
+  }
+  .project-open:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .project-note{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);max-width:60ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cell-cat{font-size:13.5px;color:var(--ink-2);white-space:nowrap;padding-top:18px!important}
+  .cell-year{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);padding-top:18px!important}
+  .cell-date{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;padding-top:18px!important}
+  .cell-status{padding-top:16px!important}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid;border-radius:2px;
+    padding:4px 8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap
+  }
+  .chip i{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+  .st-work{color:var(--blue);border-color:#a9c3d2;background:#eef4f7}
+  .st-done{color:var(--green);border-color:#a9c0b2;background:#eef4ec}
+  .st-concept{color:var(--brass);border-color:#cdbb95;background:#f7f1e1}
+  .st-paused{color:#6a6f77;border-color:#c6c8c5;background:#f1f0ec}
+
+  /* ---------- РљР°СЂС‚РѕС‡РєРё ---------- */
+  .cards-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0;padding:0;
+    border-left:1px solid var(--line-2);border-bottom:1px solid var(--line-2)
+  }
+  .card{
+    display:flex;flex-direction:column;background:var(--paper-card);border-right:1px solid var(--line-2);border-top:1px solid var(--line-2);
+    cursor:pointer;transition:background .16s,box-shadow .16s;text-align:left;padding:0;color:inherit;font:inherit
+  }
+  .card:hover{background:var(--sheet);box-shadow:inset 0 0 0 1px var(--ink)}
+  .card-cover{aspect-ratio:4/3;width:100%;object-fit:cover;border-bottom:1px solid var(--line);background:#e7e1d2}
+  .card-cover.blank{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#e9e3d4 0 12px,#eee8da 12px 24px);box-shadow:inset 0 0 0 12px rgba(255,253,246,.4)}
+  .card-cover.blank span{font-family:var(--serif);font-size:26px;letter-spacing:.06em;color:rgba(15,26,36,.42)}
+  .card-body{padding:15px 16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card-num{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;color:var(--seal)}
+  .card-title{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.28;font-weight:700}
+  .card-meta{margin:0;font-size:12.5px;color:var(--muted)}
+  .card-body .chip{align-self:flex-start;margin-top:auto}
+
+  /* ---------- РџСѓСЃС‚РѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ ---------- */
+  .empty{
+    position:relative;overflow:hidden;border:1px solid var(--line-2);background:var(--paper-card);
+    padding:64px 28px 58px;text-align:center;margin:0
+  }
+  .empty-mark{
+    position:absolute;right:18px;top:-18px;font-family:var(--serif);font-size:150px;line-height:1;
+    letter-spacing:-.06em;color:rgba(15,26,36,.055);pointer-events:none
+  }
+  .empty h3{margin:0 0 8px;font-family:var(--serif);font-size:clamp(24px,3vw,32px);letter-spacing:-.015em}
+  .empty p{margin:0 auto 22px;max-width:48ch;color:var(--muted);font-size:14px;position:relative}
+
+  /* ---------- РџРѕРґРІР°Р» ---------- */
+  .site-footer{margin-top:44px;border-top:1px solid var(--line-2);padding:22px 0 40px;font-size:12px;color:var(--muted)}
+  .site-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .site-footer strong{color:var(--ink-2);font-weight:600}
+
+  /* ---------- РњРѕРґР°Р»СЊРЅС‹Рµ РѕРєРЅР° ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;
+    background:rgba(13,24,40,.6);backdrop-filter:blur(2px);overflow-y:auto;
+    animation:backdropIn .24s ease both
+  }
+  .modal{
+    width:min(880px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;
+    background:var(--paper-card);border:1px solid var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.38);
+    animation:modalIn .34s cubic-bezier(.2,.8,.3,1) both
+  }
+  @keyframes backdropIn{from{opacity:0}}
+  @keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.99)}}
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:var(--ink);color:#f2ecdd;padding:13px 14px 12px 22px;
+    box-shadow:inset 0 3px 0 var(--seal);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase
+  }
+  .modal-head span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .modal form{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .modal-body{overflow-y:auto;padding:26px 30px 30px;flex:1 1 auto;min-height:0}
+  .modal-foot{
+    display:flex;gap:12px;justify-content:flex-end;align-items:center;flex-wrap:wrap;
+    padding:16px 30px;border-top:1px solid var(--line);background:#f1ecdf
+  }
+  .modal-foot .hint{margin-right:auto;font-size:12px;color:var(--muted)}
+
+  /* ---------- РљР°СЂС‚РѕС‡РєР° РґРµР»Р° ---------- */
+  .case-top{display:grid;grid-template-columns:1fr 210px;gap:26px;align-items:start}
+  .case-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--seal);margin-bottom:6px}
+  .case-title{margin:0 0 10px;font-family:var(--serif);font-size:clamp(23px,3vw,30px);line-height:1.16;letter-spacing:-.01em}
+  .case-desc{margin:0;color:var(--ink-2);font-size:14.5px;max-width:62ch}
+  .case-cover{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line-2);background:#e7e1d2}
+  .stamp{
+    display:inline-block;border:2px solid currentColor;padding:7px 13px;margin-top:18px;
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;transform:rotate(-2.4deg);
+    opacity:.88;background:rgba(255,255,255,.25)
+  }
+  .stamp.st-work{color:var(--blue);background:#eef4f7}
+  .stamp.st-done{color:var(--green);background:#eef4ec}
+  .stamp.st-concept{color:var(--brass);background:#f7f1e1}
+  .stamp.st-paused{color:#6a6f77;background:#f1f0ec}
+  .case-section{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+  .case-section h4{
+    margin:0 0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:400
+  }
+  .meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:0}
+  .meta-grid div{min-width:0}
+  .meta-grid dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .meta-grid dd{margin:0;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+  .file-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .file-list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .file-icon{width:28px;height:34px;flex:none;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--mono);font-size:8px;color:var(--muted);background:#fffdf7}
+  .file-name{flex:1;min-width:0;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .file-size{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .file-get{border:0;background:none;color:var(--seal);font-size:12px;cursor:pointer;padding:4px 0;border-bottom:1px solid rgba(124,32,43,.4)}
+  .file-get:hover{border-color:var(--seal)}
+  .case-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+  .confirm-bar{
+    margin-top:14px;padding:13px 16px;border:1px solid rgba(124,32,43,.35);background:var(--seal-soft);
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--seal)
+  }
+  .confirm-bar span{margin-right:auto}
+  .confirm-bar button{border:1px solid var(--seal);background:var(--seal);color:#fff;padding:7px 13px;border-radius:2px;font-size:12px;cursor:pointer}
+  .confirm-bar button.quiet{background:transparent;color:var(--seal)}
+  .confirm-bar button:hover{filter:brightness(.94)}
+
+  /* ---------- Р¤РѕСЂРјР° ---------- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.full{grid-column:1/-1}
+  .field label{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+  .req{color:var(--seal)}
+  .field input[type="text"],.field input[type="number"],.field select,.field textarea{
+    width:100%;border:1px solid var(--line-2);border-radius:0;background:var(--sheet);color:var(--ink);
+    padding:10px 12px;font:14.5px/1.45 var(--sans);min-height:42px
+  }
+  .field textarea{min-height:104px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);box-shadow:0 0 0 2px rgba(20,36,60,.12);outline:none}
+  .field .hint{font-size:11.5px;color:var(--muted);margin:0}
+  .field-error{margin:0;font-size:11.5px;color:var(--seal);font-weight:600}
+  .field input.invalid,.field select.invalid,.field textarea.invalid{border-color:var(--seal);box-shadow:0 0 0 2px rgba(124,32,43,.1)}
+  .form-divider{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:4px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .form-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .dropzone{
+    border:1px dashed var(--line-2);border-radius:0;background:var(--sheet);padding:20px;text-align:center;
+    cursor:pointer;transition:background .15s,border-color .15s
+  }
+  .dropzone:hover,.dropzone.dragover{background:#f0eadb;border-color:var(--ink)}
+  .dropzone strong{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px}
+  .dropzone span{font-size:12px;color:var(--muted)}
+  .cover-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .cover-thumb{width:132px;height:99px;border:1px solid var(--line-2);background:#e9e3d4 center/cover no-repeat}
+  .cover-thumb[hidden]{display:none}
+  .cover-empty{width:132px;height:99px;border:1px dashed var(--line-2);display:grid;place-items:center;color:var(--muted);font-size:10.5px;text-align:center;padding:6px;background:#fffdf8}
+  .cover-controls{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .file-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .file-pick span{font-size:12px;color:var(--muted)}
+  .pending-list{list-style:none;margin:12px 0 0;padding:0}
+  .pending-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .pending-list .file-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pending-list .tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:2px 5px}
+  .remove-file{border:0;background:none;color:var(--seal);font-size:16px;line-height:1;cursor:pointer;padding:2px 6px}
+  .remove-file:hover{background:var(--seal-soft)}
+  .form-error{margin:0 0 16px;padding:10px 14px;border:1px solid rgba(124,32,43,.4);background:var(--seal-soft);color:var(--seal);font-size:13px}
+
+  /* ---------- РўРѕСЃС‚С‹ Рё Р±Р°РЅРЅРµСЂ ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:200;
+    background:var(--ink);color:#f7f2e6;border:1px solid #0b1525;padding:12px 20px;border-radius:2px;
+    font-size:13.5px;max-width:min(560px,calc(100% - 32px));box-shadow:0 16px 40px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .storage-banner{
+    background:var(--seal-soft);border-bottom:1px solid rgba(124,32,43,.3);color:var(--seal);
+    font-size:12.5px;padding:8px 0
+  }
+
+  /* ---------- РЈРїСЂР°РІР»РµРЅРёРµ СЃР°Р№С‚РѕРј ---------- */
+  .admin-modal{width:min(980px,100%)}
+  .admin-tabs{display:flex;gap:24px;padding:0 30px;border-bottom:1px solid var(--line);background:var(--paper-card)}
+  .admin-tab{
+    border:0;background:none;padding:12px 1px 10px;font-size:13.5px;color:var(--muted);
+    border-bottom:2px solid transparent;cursor:pointer
+  }
+  .admin-tab:hover{color:var(--ink)}
+  .admin-tab[aria-selected="true"]{color:var(--ink);border-color:var(--seal);font-weight:600}
+  .admin-row{
+    display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:16px;align-items:center;
+    padding:12px 0;border-bottom:1px solid var(--line)
+  }
+  .admin-row:last-child{border-bottom:0}
+  .admin-row-main{min-width:0}
+  .admin-name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .admin-email{font-family:var(--mono);font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .admin-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .admin-role{
+    display:inline-block;padding:2px 7px;border:1px solid var(--line-2);
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)
+  }
+  .admin-role.is-admin{border-color:rgba(165,50,38,.4);color:var(--seal);background:var(--seal-soft)}
+  .admin-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .admin-btn-sm{border:1px solid var(--line-2);background:none;color:var(--ink-2);padding:6px 9px;font-size:11px;cursor:pointer}
+  .admin-btn-sm:hover{border-color:var(--ink);color:var(--ink)}
+  .admin-btn-sm.danger{color:var(--seal);border-color:rgba(165,50,38,.35)}
+  .admin-btn-sm.danger:hover{background:var(--seal);color:#fff}
+  .admin-empty{padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+  .admin-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .admin-head h3{margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:400}
+  .admin-count{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .admin-settings{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:6px}
+  .admin-settings .full{grid-column:1/-1}
+  .admin-settings .field input,.admin-settings .field textarea{background:var(--sheet)}
+  .admin-color-row{display:flex;align-items:center;gap:10px}
+  .admin-color-row input[type="color"]{width:46px;height:40px;border:1px solid var(--line-2);padding:2px;background:var(--sheet);cursor:pointer}
+  .admin-color-row span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .admin-settings-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .admin-note{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  .code-modal{width:min(480px,100%)}
+  .code-note{margin:0 0 16px;font-size:13px;line-height:1.55;color:var(--ink-2)}
+  .code-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+
+  /* ---------- Р’С…РѕРґ Рё СЂРµРіРёСЃС‚СЂР°С†РёСЏ ---------- */
+  body.auth-locked .page,body.auth-locked .toast{display:none!important}
+  .auth{
+    position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;overflow-y:auto;
+    background:var(--paper);
+    background-image:
+      linear-gradient(rgba(15,26,36,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(15,26,36,.045) 1px,transparent 1px);
+    background-size:64px 64px
+  }
+  .auth-shell{
+    width:min(940px,100%);display:grid;grid-template-columns:.92fr 1.08fr;background:var(--paper-card);
+    border:1px solid var(--ink);box-shadow:0 40px 100px rgba(15,26,36,.22);
+    animation:authIn .45s cubic-bezier(.2,.8,.3,1) both
+  }
+  .auth-side{
+    position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:32px;
+    background:var(--ink);color:#e8e2d2;padding:36px 32px
+  }
+  .auth-side::after{
+    content:"";position:absolute;right:-90px;bottom:-90px;width:270px;height:270px;border-radius:50%;
+    border:1px solid rgba(232,226,210,.16);
+    box-shadow:0 0 0 42px rgba(232,226,210,.05),0 0 0 96px rgba(232,226,210,.025);
+    pointer-events:none
+  }
+  .auth-mark{
+    width:38px;height:38px;display:grid;place-items:center;margin-bottom:24px;
+    border:1px solid rgba(232,226,210,.55);font-family:var(--serif);font-size:13px;color:#f2ecdd
+  }
+  .auth-kicker{margin:0 0 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,226,210,.6)}
+  .auth-title{margin:0 0 16px;font-family:var(--serif);font-size:clamp(36px,4vw,48px);line-height:.92;letter-spacing:-.02em;color:#f4eee0;overflow-wrap:anywhere}
+  .auth-copy{margin:0;max-width:30ch;font-size:13.5px;line-height:1.55;color:rgba(232,226,210,.7)}
+  .auth-foot{position:relative;margin:0;font-size:11px;line-height:1.5;color:rgba(232,226,210,.5);max-width:32ch}
+  .auth-panel{padding:34px 38px 30px}
+  .auth-tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .auth-tab{
+    border:0;background:none;padding:8px 1px 10px;font-size:14px;color:var(--muted);
+    border-bottom:2px solid transparent;cursor:pointer
+  }
+  .auth-tab:hover{color:var(--ink)}
+  .auth-tab[aria-selected="true"]{color:var(--ink);border-color:var(--seal);font-weight:600}
+  .auth-form{display:flex;flex-direction:column;gap:14px}
+  .auth-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .auth-field label{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+  .auth-field input{
+    height:42px;border:1px solid var(--line-2);border-radius:0;background:var(--sheet);color:var(--ink);
+    padding:0 12px;font:14.5px var(--sans);min-width:0
+  }
+  .auth-field input:focus{border-color:var(--ink);box-shadow:0 0 0 2px rgba(15,26,36,.12);outline:none}
+  .password-wrap{position:relative;display:flex}
+  .password-wrap input{width:100%;padding-right:78px}
+  .password-toggle{
+    position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    border:0;background:none;padding:6px 7px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--seal);cursor:pointer
+  }
+  .password-toggle:hover{text-decoration:underline}
+  .auth-submit{width:100%;margin-top:4px}
+  .auth-note{margin:2px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+  .auth-link{border:0;background:none;padding:0;color:var(--seal);font:inherit;cursor:pointer;border-bottom:1px solid rgba(165,50,38,.4)}
+  .auth-link:hover{border-color:var(--seal)}
+  .auth-error{
+    margin:0 0 14px;padding:9px 12px;border:1px solid rgba(165,50,38,.4);background:var(--seal-soft);
+    color:var(--seal);font-size:12.5px;line-height:1.45
+  }
+  .auth-disclaimer{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.55;color:var(--muted)}
+  .cloud-setup{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}
+  .cloud-setup summary{
+    cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--seal);list-style:none
+  }
+  .cloud-setup summary::-webkit-details-marker{display:none}
+  .cloud-setup summary::before{content:"+ ";font-weight:700}
+  .cloud-setup[open] summary::before{content:"в€’ "}
+  .cloud-setup summary:hover{text-decoration:underline}
+  .cloud-fields{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .cloud-fields .auth-field input{height:38px;font-size:13px}
+  .cloud-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .cloud-actions .btn{padding:10px 16px;font-size:10px;min-height:38px}
+  .cloud-note{margin:0;font-size:10.5px;line-height:1.45;color:var(--muted)}
+  @keyframes authIn{from{opacity:.7;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+
+  /* ---------- РџРµС‡Р°С‚СЊ ---------- */
+  @media print{
+    body{background:#fff;color:#000}
+    .rail,.topbar,.toolbar,.status-tabs,.view-toggle,.site-footer,.masthead-side .btn,.side-note,.modal-head .icon-btn,.case-actions,.confirm-bar,.toast,.storage-banner{display:none!important}
+    .masthead .wrap{border-bottom:2px solid #000;padding-bottom:14px}
+    .stats .wrap{padding:10px 0}
+    .registry thead th{border-bottom:1px solid #000}
+    .registry tbody tr{cursor:default}
+    .card{break-inside:avoid}
+    body.print-card .masthead,body.print-card .stats,body.print-card .toolbar,body.print-card .status-tabs,body.print-card .registry-section,body.print-card .site-footer{display:none!important}
+    body.print-card .modal-backdrop{position:static;background:none;padding:0;display:block;backdrop-filter:none}
+    body.print-card .modal{max-width:none;max-height:none;border:0;box-shadow:none}
+    body.print-card .modal-body{overflow:visible;padding:0}
+    body.print-card .modal-head{display:none}
+  }
+
+  /* ---------- РђРЅРёРјР°С†РёСЏ ---------- */
+  @keyframes rise{
+    from{opacity:0;transform:translateY(9px)}
+    to{opacity:1;transform:none}
+  }
+  .registry-row,.card{animation:rise .42s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 28ms)}
+
+  /* ---------- РђРґР°РїС‚РёРІ ---------- */
+  @media (max-width:1020px){
+    .masthead .wrap{grid-template-columns:1fr;gap:28px;align-items:start}
+    .masthead-side{max-width:380px}
+  }
+  @media (max-width:900px){
+    .case-top{grid-template-columns:1fr}
+    .case-cover{max-width:320px}
+  }
+  @media (max-width:760px){
+    .rail{display:none}
+    .page{margin-left:0}
+    .wrap{width:calc(100% - 32px)}
+    .masthead{padding-top:30px}
+    h1{font-size:clamp(46px,13vw,74px);line-height:.9}
+    .h1-shift{padding-left:.22em}
+    .subtitle{margin-top:16px}
+    .auth{place-items:start;padding:0}
+    .auth-shell{grid-template-columns:1fr;border:0;box-shadow:none;min-height:100%}
+    .auth-side{padding:22px 20px;gap:14px}
+    .auth-mark{width:32px;height:32px;font-size:11px;margin-bottom:14px}
+    .auth-title{font-size:30px;margin:4px 0 8px}
+    .auth-copy,.auth-foot{display:none}
+    .auth-panel{padding:22px 20px 36px}
+    .auth-tabs{margin-bottom:16px}
+    .admin-tabs{padding:0 18px;gap:18px}
+    .admin-row{grid-template-columns:1fr;gap:8px}
+    .admin-actions{justify-content:flex-start}
+    .admin-settings{grid-template-columns:1fr}
+    .hero-seal{max-width:236px;margin:4px auto 0}
+    .seal-count{font-size:46px}
+    .masthead-side{gap:12px}
+    .stats .wrap{grid-template-columns:1fr 1fr;gap:0}
+    .stat{padding:16px 14px 14px}
+    .stat:nth-child(3){border-left:0;padding-left:0}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+    .stat-value{font-size:32px}
+    .section-head{margin-top:20px}
+    .toolbar-links{margin-left:0;width:100%;justify-content:flex-start}
+    .status-tabs{gap:20px}
+    .registry thead{display:none}
+    .registry tbody tr{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .registry td{padding:0;border:0}
+    .cell-num{grid-column:1;grid-row:1;padding:0!important;font-size:10.5px}
+    .cell-date{grid-column:2;grid-row:1;padding:0!important;text-align:right;font-size:10.5px}
+    .cell-project{grid-column:1/-1;grid-row:2}
+    .project-title{font-size:17px}
+    .project-note{white-space:normal;overflow:visible;font-size:12px}
+    .cell-cat,.cell-year{display:none}
+    .cell-status{grid-column:1/-1;grid-row:3;padding-top:6px!important}
+    .cards-grid{grid-template-columns:1fr;gap:16px}
+    .modal-backdrop{padding:0;align-items:end}
+    .modal{max-height:94vh;width:100%;border-left:0;border-right:0;border-bottom:0}
+    .modal-body{padding:20px 18px 22px}
+    .modal-foot{padding:14px 18px}
+    .form-grid{grid-template-columns:1fr;gap:15px}
+    .meta-grid{grid-template-columns:1fr}
+    .case-actions .btn{flex:1 1 auto}
+    .toast{bottom:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+    .seal-orbit,.seal-inner{stroke-dashoffset:0!important}
+    .seal-dashes,.seal-arc-text{opacity:1!important}
+  }
+</style>
+</head>
+<body class="auth-locked">
+<div class="auth" id="authScreen">
+  <div class="auth-shell">
+    <aside class="auth-side">
+      <div>
+        <div class="auth-mark">Р Рџ</div>
+        <p class="auth-kicker">Р›РёС‡РЅС‹Р№ Р°СЂС…РёРІ В· 2026</p>
+        <h2 class="auth-title" id="authTitle">Р РµРµСЃС‚СЂ<br>РїСЂРѕРµРєС‚РѕРІ</h2>
+        <p class="auth-copy">Р’РѕР№РґРёС‚Рµ, С‡С‚РѕР±С‹ РѕС‚РєСЂС‹С‚СЊ СЃРІРѕСЋ РѕРїРёСЃСЊ РїСЂРѕРµРєС‚РѕРІ, РєР°СЂС‚РѕС‡РєРё Рё РјР°С‚РµСЂРёР°Р»С‹.</p>
+      </div>
+      <p class="auth-foot" id="authSideNote">РџСЂРѕС„РёР»СЊ С…СЂР°РЅРёС‚СЃСЏ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ. Р”Р°РЅРЅС‹Рµ РЅРµ РїРµСЂРµРґР°СЋС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂ.</p>
+    </aside>
+    <section class="auth-panel">
+      <div class="auth-tabs" role="tablist" aria-label="Р’С…РѕРґ РёР»Рё СЂРµРіРёСЃС‚СЂР°С†РёСЏ">
+        <button class="auth-tab" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Р’С…РѕРґ</button>
+        <button class="auth-tab" id="tabRegister" type="button" role="tab" aria-selected="false" aria-controls="registerForm">Р РµРіРёСЃС‚СЂР°С†РёСЏ</button>
+      </div>
+      <p class="auth-error" id="authError" role="alert" hidden></p>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="auth-field">
+          <label for="loginEmail">E-mail</label>
+          <input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.ru">
+        </div>
+        <div class="auth-field">
+          <label for="loginPassword">РџР°СЂРѕР»СЊ</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="РќРµ РјРµРЅРµРµ 6 СЃРёРјРІРѕР»РѕРІ">
+            <button class="password-toggle" type="button" data-toggle="loginPassword" aria-label="РџРѕРєР°Р·Р°С‚СЊ РїР°СЂРѕР»СЊ">РџРѕРєР°Р·Р°С‚СЊ</button>
+          </div>
+        </div>
+        <button class="btn btn-primary auth-submit" id="loginSubmit" type="submit">Р’РѕР№С‚Рё РІ СЂРµРµСЃС‚СЂ</button>
+        <p class="auth-note">РќРµС‚ РїСЂРѕС„РёР»СЏ? <button class="auth-link" type="button" data-auth-switch="register">Р—Р°СЂРµРіРёСЃС‚СЂРёСЂСѓР№С‚РµСЃСЊ</button></p>
+      </form>
+
+      <form class="auth-form" id="registerForm" hidden novalidate>
+        <div class="auth-field">
+          <label for="regName">РРјСЏ</label>
+          <input id="regName" type="text" autocomplete="name" maxlength="60" placeholder="РљР°Рє Рє РІР°Рј РѕР±СЂР°С‰Р°С‚СЊСЃСЏ">
+        </div>
+        <div class="auth-field">
+          <label for="regEmail">E-mail</label>
+          <input id="regEmail" type="email" autocomplete="email" placeholder="name@example.ru">
+        </div>
+        <div class="auth-field">
+          <label for="regPassword">РџР°СЂРѕР»СЊ</label>
+          <div class="password-wrap">
+            <input id="regPassword" type="password" autocomplete="new-password" placeholder="РќРµ РјРµРЅРµРµ 6 СЃРёРјРІРѕР»РѕРІ">
+            <button class="password-toggle" type="button" data-toggle="regPassword" aria-label="РџРѕРєР°Р·Р°С‚СЊ РїР°СЂРѕР»СЊ">РџРѕРєР°Р·Р°С‚СЊ</button>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="regPassword2">РџРѕРІС‚РѕСЂ РїР°СЂРѕР»СЏ</label>
+          <input id="regPassword2" type="password" autocomplete="new-password" placeholder="Р•С‰С‘ СЂР°Р·">
+        </div>
+        <button class="btn btn-primary auth-submit" id="registerSubmit" type="submit">РЎРѕР·РґР°С‚СЊ РїСЂРѕС„РёР»СЊ</button>
+        <p class="auth-note">РЈР¶Рµ РµСЃС‚СЊ РїСЂРѕС„РёР»СЊ? <button class="auth-link" type="button" data-auth-switch="login">Р’РѕР№РґРёС‚Рµ</button></p>
+      </form>
+
+      <p class="auth-disclaimer" id="authNote">Р›РѕРєР°Р»СЊРЅР°СЏ Р°РІС‚РѕСЂРёР·Р°С†РёСЏ: РїР°СЂРѕР»СЊ Р·Р°С‰РёС‰Р°РµС‚ РїСЂРѕС„РёР»СЊ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ, РЅРѕ РЅРµ Р·Р°РјРµРЅСЏРµС‚ СЃРµСЂРІРµСЂРЅСѓСЋ Р·Р°С‰РёС‚Сѓ. Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РїР°СЂРѕР»СЊ РЅРµРІРѕР·РјРѕР¶РЅРѕ.</p>
+
+      <details class="cloud-setup" id="cloudSetup">
+        <summary>РџРѕРґРєР»СЋС‡РёС‚СЊ Supabase</summary>
+        <div class="cloud-fields">
+          <div class="auth-field">
+            <label for="cloudUrl">Project URL</label>
+            <input id="cloudUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off">
+          </div>
+          <div class="auth-field">
+            <label for="cloudKey">anon public key</label>
+            <input id="cloudKey" type="password" placeholder="eyJhbGciOi..." autocomplete="off">
+          </div>
+          <div class="cloud-actions">
+            <button class="btn btn-primary" id="cloudConnect" type="button">РџРѕРґРєР»СЋС‡РёС‚СЊ</button>
+            <button class="link-btn" id="cloudDisconnect" type="button" hidden>РћС‚РєР»СЋС‡РёС‚СЊ РѕР±Р»Р°РєРѕ</button>
+          </div>
+          <p class="cloud-note">Anon key РїСѓР±Р»РёС‡РЅС‹Р№ Рё Р·Р°С‰РёС‰С‘РЅ RLS. РќРµ РІСЃС‚Р°РІР»СЏР№С‚Рµ service_role key.</p>
+        </div>
+      </details>
+    </section>
+  </div>
+</div>
+
+<aside class="rail" aria-hidden="true">
+  <span class="rail-mark">Р Рџ</span>
+  <span class="rail-text">Р›РёС‡РЅС‹Р№ Р°СЂС…РёРІ В· СЂРµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ</span>
+  <span class="rail-year">2026</span>
+</aside>
+
+<div class="page">
+<div class="topbar">
+  <div class="wrap">
+    <span>Р§Р°СЃС‚РЅС‹Р№ Р°СЂС…РёРІ В· Р»РёС‡РЅС‹Р№ СЂРµРµСЃС‚СЂ</span>
+    <div class="topbar-right">
+      <span id="todayLabel">13 РґРµРєР°Р±СЂСЏ 2026 Рі.</span>
+      <span class="topbar-user" id="topbarUser" hidden>
+        <span class="topbar-name" id="userName"></span>
+        <button class="topbar-admin" id="redeemBtn" type="button" hidden>Р’РІРµСЃС‚Рё РєРѕРґ</button>
+        <button class="topbar-admin" id="adminBtn" type="button" hidden>РЈРїСЂР°РІР»РµРЅРёРµ</button>
+        <button class="topbar-logout" id="logoutBtn" type="button">Р’С‹Р№С‚Рё</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="storage-banner" id="storageBanner" hidden>
+  <div class="wrap">РҐСЂР°РЅРёР»РёС‰Рµ Р±СЂР°СѓР·РµСЂР° РЅРµРґРѕСЃС‚СѓРїРЅРѕ. РР·РјРµРЅРµРЅРёСЏ СЃРѕС…СЂР°РЅСЏС‚СЃСЏ С‚РѕР»СЊРєРѕ РґРѕ Р·Р°РєСЂС‹С‚РёСЏ СЃС‚СЂР°РЅРёС†С‹.</div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-main">
+      <p class="kicker" id="siteKicker">РЈС‡СЂРµР¶РґС‘РЅ РІ 2026 РіРѕРґСѓ В· РѕРїРёСЃСЊ Рё РєР°СЂС‚РѕС‚РµРєР°</p>
+      <h1><span id="titleLine1">Р РµРµСЃС‚СЂ</span><span class="h1-shift" id="titleLine2">РїСЂРѕРµРєС‚РѕРІ</span></h1>
+      <p class="subtitle" id="siteSubtitle">РЈС‡С‘С‚, С…СЂР°РЅРµРЅРёРµ Рё РїСЂРµРґСЉСЏРІР»РµРЅРёРµ СЂР°Р±РѕС‡РёС… РјР°С‚РµСЂРёР°Р»РѕРІ. РљР°Р¶РґР°СЏ Р·Р°РїРёСЃСЊ РїРѕР»СѓС‡Р°РµС‚ СЂРµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ Рё РјРµСЃС‚Рѕ РІ РѕРїРёСЃРё.</p>
+    </div>
+    <div class="masthead-side">
+      <div class="hero-seal" id="heroSeal">
+        <svg class="seal-svg" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+          <circle class="seal-orbit" cx="150" cy="150" r="146"/>
+          <g class="seal-ticks">
+            <circle class="seal-dashes" cx="150" cy="150" r="130"/>
+          </g>
+          <circle class="seal-inner" cx="150" cy="150" r="94"/>
+          <defs>
+            <path id="sealArc" d="M34,150 A116,116 0 0 1 266,150"/>
+          </defs>
+          <text class="seal-arc-text">
+            <textPath href="#sealArc" startOffset="50%" text-anchor="middle">Р Р•Р•РЎРўР  РџР РћР•РљРўРћР’ В· Р›РР§РќР«Р™ РђР РҐРР’</textPath>
+          </text>
+        </svg>
+        <div class="seal-center">
+          <span class="seal-count" id="heroCount">0</span>
+          <span class="seal-caption" id="heroCountLabel">Р·Р°РїРёСЃРµР№</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="openCreate" type="button">Р’РЅРµСЃС‚Рё РїСЂРѕРµРєС‚</button>
+      <p class="side-note" id="dataNote">Р—Р°РїРёСЃРё С…СЂР°РЅСЏС‚СЃСЏ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ Рё РЅРµ РїРµСЂРµРґР°СЋС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂ.</p>
+    </div>
+  </div>
+</header>
+
+<section class="stats" aria-label="РЎРІРѕРґРЅС‹Рµ РїРѕРєР°Р·Р°С‚РµР»Рё СЂРµРµСЃС‚СЂР°">
+  <div class="wrap">
+    <div class="stat"><span class="stat-no">01</span><span class="stat-label">Р’ СЂРµРµСЃС‚СЂРµ</span><span class="stat-value" id="statTotal">0</span></div>
+    <div class="stat"><span class="stat-no">02</span><span class="stat-label">Р’ СЂР°Р±РѕС‚Рµ</span><span class="stat-value" id="statWork">0</span></div>
+    <div class="stat"><span class="stat-no">03</span><span class="stat-label">Р—Р°РІРµСЂС€РµРЅРѕ</span><span class="stat-value" id="statDone">0</span></div>
+    <div class="stat"><span class="stat-no">04</span><span class="stat-label">РњР°С‚РµСЂРёР°Р»РѕРІ</span><span class="stat-value" id="statFiles">0</span></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="toolbar" aria-label="РџРѕРёСЃРє Рё РѕС‚Р±РѕСЂ Р·Р°РїРёСЃРµР№">
+    <div class="toolbar-row">
+      <div class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <label class="sr-only" for="searchInput">РџРѕРёСЃРє РїРѕ СЂРµРµСЃС‚СЂСѓ</label>
+        <input id="searchInput" type="text" placeholder="РџРѕРёСЃРє РїРѕ РЅР°РёРјРµРЅРѕРІР°РЅРёСЋ, РЅРѕРјРµСЂСѓ, РєР°С‚РµРіРѕСЂРёРё" autocomplete="off">
+      </div>
+      <label class="sr-only" for="sortSelect">РџРѕСЂСЏРґРѕРє Р·Р°РїРёСЃРµР№</label>
+      <select class="select" id="sortSelect">
+        <option value="new">РЎРЅР°С‡Р°Р»Р° РЅРѕРІС‹Рµ</option>
+        <option value="old">РЎРЅР°С‡Р°Р»Р° СЂР°РЅРЅРёРµ</option>
+        <option value="title">РџРѕ РЅР°РёРјРµРЅРѕРІР°РЅРёСЋ</option>
+        <option value="year">РџРѕ РіРѕРґСѓ</option>
+      </select>
+      <div class="view-toggle" role="group" aria-label="Р’РёРґ СЂРµРµСЃС‚СЂР°">
+        <button id="viewRegistry" type="button" aria-pressed="true" aria-label="РџРѕРєР°Р·Р°С‚СЊ РѕРїРёСЃСЊСЋ" title="РћРїРёСЃСЊСЋ">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.7"/></svg>
+        </button>
+        <button id="viewCards" type="button" aria-pressed="false" aria-label="РџРѕРєР°Р·Р°С‚СЊ РєР°СЂС‚РѕС‡РєР°РјРё" title="РљР°СЂС‚РѕС‡РєР°РјРё">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2" y="2" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="2" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="11" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+      <div class="toolbar-links">
+        <button class="link-btn" id="printRegistry" type="button">РџРµС‡Р°С‚СЊ СЂРµРµСЃС‚СЂР°</button>
+        <button class="link-btn" id="exportRegistry" type="button">Р’С‹РіСЂСѓР·РёС‚СЊ JSON</button>
+      </div>
+    </div>
+    <div class="status-tabs" id="statusTabs" role="group" aria-label="РћС‚Р±РѕСЂ РїРѕ СЃС‚Р°С‚СѓСЃСѓ">
+      <button class="status-tab" type="button" data-status="all" aria-pressed="true">Р’СЃРµ <span class="count" data-count="all">0</span></button>
+      <button class="status-tab" type="button" data-status="work" aria-pressed="false">Р’ СЂР°Р±РѕС‚Рµ <span class="count" data-count="work">0</span></button>
+      <button class="status-tab" type="button" data-status="done" aria-pressed="false">Р—Р°РІРµСЂС€С‘РЅ <span class="count" data-count="done">0</span></button>
+      <button class="status-tab" type="button" data-status="concept" aria-pressed="false">РљРѕРЅС†РµРїС†РёСЏ <span class="count" data-count="concept">0</span></button>
+      <button class="status-tab" type="button" data-status="paused" aria-pressed="false">РџСЂРёРѕСЃС‚Р°РЅРѕРІР»РµРЅ <span class="count" data-count="paused">0</span></button>
+    </div>
+  </section>
+
+  <section class="registry-section" aria-label="РћРїРёСЃСЊ РїСЂРѕРµРєС‚РѕРІ">
+    <div class="section-head">
+      <h2>РћРїРёСЃСЊ РїСЂРѕРµРєС‚РѕРІ</h2>
+      <span class="section-count" id="listCount">0 Р·Р°РїРёСЃРµР№</span>
+    </div>
+    <div id="registryView">
+      <div class="table-scroll">
+        <table class="registry">
+          <thead>
+            <tr>
+              <th scope="col">в„–</th>
+              <th scope="col">РќР°РёРјРµРЅРѕРІР°РЅРёРµ</th>
+              <th scope="col">РљР°С‚РµРіРѕСЂРёСЏ</th>
+              <th scope="col">Р“РѕРґ</th>
+              <th scope="col">РЎС‚Р°С‚СѓСЃ</th>
+              <th scope="col">Р’РЅРµСЃС‘РЅ</th>
+            </tr>
+          </thead>
+          <tbody id="registryBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="cardsView" hidden>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-mark" aria-hidden="true">000</div>
+      <h3 id="emptyTitle">Р—Р°РїРёСЃРµР№ РЅРµ РЅР°Р№РґРµРЅРѕ</h3>
+      <p id="emptyText">РР·РјРµРЅРёС‚Рµ СѓСЃР»РѕРІРёСЏ РѕС‚Р±РѕСЂР° РёР»Рё СЃР±СЂРѕСЃСЊС‚Рµ С„РёР»СЊС‚СЂС‹.</p>
+      <button class="btn" id="emptyAction" type="button">РЎР±СЂРѕСЃРёС‚СЊ С„РёР»СЊС‚СЂС‹</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>Р РµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ</strong> вЂ” С‡Р°СЃС‚РЅС‹Р№ Р°СЂС…РёРІ. РќРµ СЏРІР»СЏРµС‚СЃСЏ РіРѕСЃСѓРґР°СЂСЃС‚РІРµРЅРЅС‹Рј РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅС‹Рј СЂРµСЃСѓСЂСЃРѕРј.</div>
+    <div>Р—Р°РїРёСЃРµР№ РІ РѕРїРёСЃРё: <span id="footerCount" class="mono">0</span></div>
+  </div>
+</footer>
+</div>
+
+<!-- РљР°СЂС‚РѕС‡РєР° РїСЂРѕРµРєС‚Р° -->
+<div class="modal-backdrop" id="caseModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="caseNumber">
+    <div class="modal-head">
+      <span id="caseNumber">Р”РµР»Рѕ</span>
+      <button class="icon-btn" id="caseClose" type="button" aria-label="Р—Р°РєСЂС‹С‚СЊ РєР°СЂС‚РѕС‡РєСѓ">Г—</button>
+    </div>
+    <div class="modal-body" id="caseBody"></div>
+  </div>
+</div>
+
+<!-- Р¤РѕСЂРјР° РїСЂРѕРµРєС‚Р° -->
+<div class="modal-backdrop" id="formModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="modal-head">
+      <span id="formTitle">Р’РЅРµСЃРµРЅРёРµ РїСЂРѕРµРєС‚Р° РІ СЂРµРµСЃС‚СЂ</span>
+      <button class="icon-btn" id="formClose" type="button" aria-label="Р—Р°РєСЂС‹С‚СЊ С„РѕСЂРјСѓ">Г—</button>
+    </div>
+    <form id="projectForm" novalidate>
+      <div class="modal-body">
+        <p class="form-error" id="formError" hidden></p>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="fieldTitle">РќР°РёРјРµРЅРѕРІР°РЅРёРµ РїСЂРѕРµРєС‚Р° <span class="req">*</span></label>
+            <input id="fieldTitle" name="title" type="text" maxlength="140" autocomplete="off" placeholder="РќР°РїСЂРёРјРµСЂ: РљРѕРЅС†РµРїС†РёСЏ РѕР±С‰РµСЃС‚РІРµРЅРЅРѕРіРѕ РїСЂРѕСЃС‚СЂР°РЅСЃС‚РІР°">
+            <p class="field-error" id="errTitle" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fieldCategory">РљР°С‚РµРіРѕСЂРёСЏ <span class="req">*</span></label>
+            <select id="fieldCategory" name="category">
+              <option value="">Р’С‹Р±РµСЂРёС‚Рµ РєР°С‚РµРіРѕСЂРёСЋ</option>
+              <option>РСЃСЃР»РµРґРѕРІР°РЅРёРµ</option>
+              <option>Р”РёР·Р°Р№РЅ</option>
+              <option>Р Р°Р·СЂР°Р±РѕС‚РєР°</option>
+              <option>РђСЂС…РёРІ</option>
+              <option>РњРµРґРёР°</option>
+              <option>Р”РѕРєСѓРјРµРЅС‚Р°С†РёСЏ</option>
+              <option>Р”СЂСѓРіРѕРµ</option>
+            </select>
+            <p class="field-error" id="errCategory" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fieldYear">Р“РѕРґ <span class="req">*</span></label>
+            <input id="fieldYear" name="year" type="number" min="1900" max="2100" step="1" inputmode="numeric" placeholder="2026">
+            <p class="field-error" id="errYear" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fieldStatus">РЎС‚Р°С‚СѓСЃ</label>
+            <select id="fieldStatus" name="status">
+              <option value="work">Р’ СЂР°Р±РѕС‚Рµ</option>
+              <option value="done">Р—Р°РІРµСЂС€С‘РЅ</option>
+              <option value="concept">РљРѕРЅС†РµРїС†РёСЏ</option>
+              <option value="paused">РџСЂРёРѕСЃС‚Р°РЅРѕРІР»РµРЅ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fieldClient">Р—Р°РєР°Р·С‡РёРє РёР»Рё РєРѕРЅС‚РµРєСЃС‚</label>
+            <input id="fieldClient" name="client" type="text" maxlength="120" autocomplete="off" placeholder="РќРµРѕР±СЏР·Р°С‚РµР»СЊРЅРѕ">
+          </div>
+          <div class="field full">
+            <label for="fieldDescription">РљСЂР°С‚РєРѕРµ РѕРїРёСЃР°РЅРёРµ</label>
+            <textarea id="fieldDescription" name="description" maxlength="700" placeholder="Р—Р°РґР°С‡Р°, СЃРѕСЃС‚Р°РІ СЂР°Р±РѕС‚, СЂРµР·СѓР»СЊС‚Р°С‚. Р”Рѕ 700 Р·РЅР°РєРѕРІ."></textarea>
+            <p class="hint">РћРїРёСЃР°РЅРёРµ РІРёРґРЅРѕ РІ РєР°СЂС‚РѕС‡РєРµ РїСЂРѕРµРєС‚Р° Рё РІ РѕРїРёСЃРё.</p>
+          </div>
+
+          <div class="form-divider">РћР±Р»РѕР¶РєР°</div>
+          <div class="field full">
+            <div class="cover-row">
+              <div class="cover-thumb" id="coverThumb" role="img" aria-label="РћР±Р»РѕР¶РєР° РїСЂРѕРµРєС‚Р°" hidden></div>
+              <div class="cover-empty" id="coverEmpty">РР·РѕР±СЂР°Р¶РµРЅРёРµ<br>РЅРµ РІС‹Р±СЂР°РЅРѕ</div>
+              <div class="cover-controls">
+                <label class="btn btn-ghost" for="coverInput" role="button" tabindex="0">Р’С‹Р±СЂР°С‚СЊ РёР·РѕР±СЂР°Р¶РµРЅРёРµ</label>
+                <input class="sr-only" id="coverInput" type="file" accept="image/*" aria-label="Р¤Р°Р№Р» РѕР±Р»РѕР¶РєРё">
+                <button class="link-btn" id="removeCover" type="button">РЈР±СЂР°С‚СЊ РѕР±Р»РѕР¶РєСѓ</button>
+                <span class="hint">JPG РёР»Рё PNG. Р¤Р°Р№Р» СѓРјРµРЅСЊС€РёС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-divider">РњР°С‚РµСЂРёР°Р»С‹ РїСЂРѕРµРєС‚Р°</div>
+          <div class="field full">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-describedby="dropHint">
+              <strong>РџРµСЂРµС‚Р°С‰РёС‚Рµ С„Р°Р№Р»С‹ СЃСЋРґР°</strong>
+              <span id="dropHint">РёР»Рё РЅР°Р¶РјРёС‚Рµ, С‡С‚РѕР±С‹ РІС‹Р±СЂР°С‚СЊ. РњРѕР¶РЅРѕ РїСЂРёР»РѕР¶РёС‚СЊ РЅРµСЃРєРѕР»СЊРєРѕ С„Р°Р№Р»РѕРІ.</span>
+            </div>
+            <input class="sr-only" id="filesInput" type="file" multiple aria-label="Р¤Р°Р№Р»С‹ РјР°С‚РµСЂРёР°Р»РѕРІ РїСЂРѕРµРєС‚Р°">
+            <ul class="pending-list" id="pendingList"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="hint" id="formHint">РџРѕР»СЏ СЃРѕ Р·РІС‘Р·РґРѕС‡РєРѕР№ РѕР±СЏР·Р°С‚РµР»СЊРЅС‹.</span>
+        <button class="btn btn-ghost" id="cancelForm" type="button">РћС‚РјРµРЅР°</button>
+        <button class="btn btn-primary" id="saveProject" type="submit">Р’РЅРµСЃС‚Рё РІ СЂРµРµСЃС‚СЂ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="adminModal" hidden>
+  <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-head">
+      <span id="adminTitle">РЈРїСЂР°РІР»РµРЅРёРµ СЃР°Р№С‚РѕРј</span>
+      <button class="icon-btn" id="adminClose" type="button" aria-label="Р—Р°РєСЂС‹С‚СЊ СѓРїСЂР°РІР»РµРЅРёРµ">Г—</button>
+    </div>
+    <div class="admin-tabs" role="tablist" aria-label="Р Р°Р·РґРµР»С‹ СѓРїСЂР°РІР»РµРЅРёСЏ">
+      <button class="admin-tab" type="button" data-admin-tab="users" aria-selected="true" role="tab">РџРѕР»СЊР·РѕРІР°С‚РµР»Рё</button>
+      <button class="admin-tab" type="button" data-admin-tab="projects" aria-selected="false" role="tab">РџСЂРѕРµРєС‚С‹</button>
+      <button class="admin-tab" type="button" data-admin-tab="appearance" aria-selected="false" role="tab">РћС„РѕСЂРјР»РµРЅРёРµ</button>
+      <button class="admin-tab" type="button" data-admin-tab="access" aria-selected="false" role="tab">Р”РѕСЃС‚СѓРї</button>
+    </div>
+    <div class="modal-body" id="adminBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="codeModal" hidden>
+  <div class="modal code-modal" role="dialog" aria-modal="true" aria-labelledby="codeTitle">
+    <div class="modal-head">
+      <span id="codeTitle">РљРѕРґ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°</span>
+      <button class="icon-btn" id="codeClose" type="button" aria-label="Р—Р°РєСЂС‹С‚СЊ РІРІРѕРґ РєРѕРґР°">Г—</button>
+    </div>
+    <div class="modal-body">
+      <p class="code-note">Р’РІРµРґРёС‚Рµ РєРѕРґ РґРѕСЃС‚СѓРїР°. Р•СЃР»Рё РѕРЅ РІРµСЂРЅС‹Р№, РІР°С€ Р°РєРєР°СѓРЅС‚ РїРѕР»СѓС‡РёС‚ РїСЂР°РІР° Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°.</p>
+      <p class="auth-error" id="codeError" hidden></p>
+      <div class="field">
+        <label for="redeemCode">РљРѕРґ</label>
+        <input id="redeemCode" type="text" maxlength="64" autocomplete="off" placeholder="РќРµ РјРµРЅРµРµ 8 СЃРёРјРІРѕР»РѕРІ">
+      </div>
+      <div class="code-actions">
+        <button class="btn btn-primary" id="redeemSubmit" type="button">РџРѕР»СѓС‡РёС‚СЊ РґРѕСЃС‚СѓРї</button>
+        <button class="btn btn-ghost" id="redeemCancel" type="button">РћС‚РјРµРЅР°</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var USERS_KEY = "project-registry-users-v1";
+  var SESSION_KEY = "project-registry-session-v1";
+  var DB_NAME = "project-registry-files";
+  var STORE = "files";
+
+  /* РћР±Р»Р°С‡РЅС‹Р№ СЂРµР¶РёРј: РІСЃС‚Р°РІСЊС‚Рµ РґР°РЅРЅС‹Рµ РїСЂРѕРµРєС‚Р° Supabase.
+     РџРѕРєР° СЃС‚СЂРѕРєРё РїСѓСЃС‚С‹Рµ, СЃР°Р№С‚ СЂР°Р±РѕС‚Р°РµС‚ Р»РѕРєР°Р»СЊРЅРѕ, РєР°Рє СЂР°РЅСЊС€Рµ. */
+  var SUPABASE_URL = "https://crayexvigyedyozrfhdl.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_a6F7SJDBzJbTG-wWOGRCAw_HgIvmRoY";
+  var cloudClient = null;
+  var cloudMode = false;
+
+  var STATUSES = {
+    work:    { label: "Р’ СЂР°Р±РѕС‚Рµ" },
+    done:    { label: "Р—Р°РІРµСЂС€С‘РЅ" },
+    concept: { label: "РљРѕРЅС†РµРїС†РёСЏ" },
+    paused:  { label: "РџСЂРёРѕСЃС‚Р°РЅРѕРІР»РµРЅ" }
+  };
+
+  var state = { projects: [], seq: 0 };
+  var ui = { query: "", status: "all", sort: "new", view: "registry" };
+  var storageOk = true;
+  var editingId = null;
+  var coverData = null;
+  var pendingFiles = [];
+  var existingFiles = [];
+  var removedFileIds = [];
+  var saving = false;
+  var lastFocus = null;
+  var dbPromise = null;
+  var toastTimer = null;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var currentUser = null;
+  var authMode = "login";
+  var siteSettings = {
+    title_line1: "Р РµРµСЃС‚СЂ",
+    title_line2: "РїСЂРѕРµРєС‚РѕРІ",
+    kicker: "РЈС‡СЂРµР¶РґС‘РЅ РІ 2026 РіРѕРґСѓ В· РѕРїРёСЃСЊ Рё РєР°СЂС‚РѕС‚РµРєР°",
+    subtitle: "РЈС‡С‘С‚, С…СЂР°РЅРµРЅРёРµ Рё РїСЂРµРґСЉСЏРІР»РµРЅРёРµ СЂР°Р±РѕС‡РёС… РјР°С‚РµСЂРёР°Р»РѕРІ. РљР°Р¶РґР°СЏ Р·Р°РїРёСЃСЊ РїРѕР»СѓС‡Р°РµС‚ СЂРµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ Рё РјРµСЃС‚Рѕ РІ РѕРїРёСЃРё.",
+    accent: "#a53226"
+  };
+  var adminProfiles = [];
+  var adminProjects = [];
+  var adminTab = "users";
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- РЈС‚РёР»РёС‚С‹ ---------- */
+  function esc(value){
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function(ch){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+    });
+  }
+  function truncate(text, limit){
+    text = String(text || "");
+    return text.length > limit ? text.slice(0, limit - 1).trimEnd() + "вЂ¦" : text;
+  }
+  function uid(){
+    if (window.crypto && typeof window.crypto.randomUUID === "function"){
+      try { return window.crypto.randomUUID(); } catch(e){}
+    }
+    return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+  }
+  function pad(num, len){
+    var s = String(num);
+    while (s.length < len) s = "0" + s;
+    return s;
+  }
+  function formatDate(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "вЂ”";
+    return pad(d.getDate(), 2) + "." + pad(d.getMonth() + 1, 2) + "." + d.getFullYear();
+  }
+  function formatSize(bytes){
+    if (!bytes) return "0 Р‘";
+    var units = ["Р‘","РљР‘","РњР‘","Р“Р‘"];
+    var i = 0, n = bytes;
+    while (n >= 1024 && i < units.length - 1){ n = n / 1024; i++; }
+    return (i === 0 ? n : n.toFixed(n >= 10 ? 0 : 1)) + " " + units[i];
+  }
+  function nextSeq(projects){
+    var max = 0;
+    projects.forEach(function(p){
+      var m = String(p.number || "").match(/(\d+)\s*$/);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    return max;
+  }
+  function makeNumber(){
+    var year = new Date().getFullYear();
+    return "Р Рџ-" + year + "-" + pad(state.seq || 1, 3);
+  }
+
+  /* ---------- РџСЂРѕС„РёР»Рё Рё СЃРµСЃСЃРёСЏ ---------- */
+  function dataKey(){ return "project-registry-v1:" + (currentUser ? currentUser.id : "guest"); }
+  function viewKey(){ return "project-registry-view:" + (currentUser ? currentUser.id : "guest"); }
+
+  function readUsers(){
+    try {
+      var list = JSON.parse(window.localStorage.getItem(USERS_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch(e){
+      return [];
+    }
+  }
+
+  function writeUsers(users){
+    try {
+      window.localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      return true;
+    } catch(e){
+      return false;
+    }
+  }
+
+  function findUser(email){
+    email = String(email || "").trim().toLowerCase();
+    var users = readUsers();
+    for (var i = 0; i < users.length; i++){
+      if (users[i].email === email) return users[i];
+    }
+    return null;
+  }
+
+  function bytesToBase64(bytes){
+    var binary = "";
+    for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return window.btoa(binary);
+  }
+
+  function base64ToBytes(value){
+    var binary = window.atob(value);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  function randomSalt(){
+    var bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    return bytesToBase64(bytes);
+  }
+
+  function fnv1a(value){
+    var hash = 0x811c9dc5;
+    for (var i = 0; i < value.length; i++){
+      hash ^= value.charCodeAt(i);
+      hash = (hash * 0x01000193) >>> 0;
+    }
+    return ("00000000" + hash.toString(16)).slice(-8);
+  }
+
+  async function hashPassword(password, salt){
+    if (window.crypto && window.crypto.subtle && window.TextEncoder){
+      try {
+        var encoder = new TextEncoder();
+        var key = await window.crypto.subtle.importKey(
+          "raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]
+        );
+        var bits = await window.crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: base64ToBytes(salt), iterations: 150000, hash: "SHA-256" },
+          key,
+          256
+        );
+        return "pbkdf2$" + bytesToBase64(new Uint8Array(bits));
+      } catch(e){}
+    }
+    return "fallback$" + fnv1a(password + ":" + salt);
+  }
+
+  function validEmail(value){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
+  }
+
+  /* ---------- Supabase ---------- */
+  function loadSupabaseSDK(){
+    if (window.supabase && typeof window.supabase.createClient === "function") return Promise.resolve();
+    return new Promise(function(resolve, reject){
+      var script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+      script.onload = function(){ resolve(); };
+      script.onerror = function(){ reject(new Error("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ Supabase SDK.")); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function cloudConfig(){
+    var url = SUPABASE_URL;
+    var key = SUPABASE_ANON_KEY;
+    try {
+      if (window.localStorage.getItem("project-registry-supabase-off") === "1"){
+        url = "";
+        key = "";
+      } else {
+        url = window.localStorage.getItem("project-registry-supabase-url") || url;
+        key = window.localStorage.getItem("project-registry-supabase-key") || key;
+      }
+    } catch(e){}
+    return {
+      url: String(url || "").replace(/\/+$/, ""),
+      key: String(key || "")
+    };
+  }
+
+  async function initCloud(){
+    var config = cloudConfig();
+    if (!config.url || !config.key) return false;
+    await loadSupabaseSDK();
+    if (!window.supabase || typeof window.supabase.createClient !== "function"){
+      throw new Error("Supabase SDK РЅРµРґРѕСЃС‚СѓРїРµРЅ.");
+    }
+    cloudClient = window.supabase.createClient(config.url, config.key, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+    });
+    cloudMode = true;
+    updateModeTexts();
+    return true;
+  }
+
+  function updateModeTexts(){
+    var side = $("#authSideNote");
+    var note = $("#authNote");
+    var data = $("#dataNote");
+    if (cloudMode){
+      if (side) side.textContent = "РџСЂРѕС„РёР»СЊ Рё РїСЂРѕРµРєС‚С‹ С…СЂР°РЅСЏС‚СЃСЏ РІ РІР°С€РµРј РїСЂРѕРµРєС‚Рµ Supabase.";
+      if (note) note.textContent = "РћР±Р»Р°С‡РЅР°СЏ Р°РІС‚РѕСЂРёР·Р°С†РёСЏ Supabase. РџР°СЂРѕР»СЊ РїРµСЂРµРґР°С‘С‚СЃСЏ С‚РѕР»СЊРєРѕ РїРѕ HTTPS, РґР°РЅРЅС‹Рµ Р·Р°С‰РёС‰РµРЅС‹ РїСЂР°РІРёР»Р°РјРё РґРѕСЃС‚СѓРїР°.";
+      if (data) data.textContent = "Р—Р°РїРёСЃРё С…СЂР°РЅСЏС‚СЃСЏ РІ РѕР±Р»Р°РєРµ Supabase Рё РґРѕСЃС‚СѓРїРЅС‹ СЃ Р»СЋР±РѕРіРѕ СѓСЃС‚СЂРѕР№СЃС‚РІР°.";
+    } else {
+      if (side) side.textContent = "РџСЂРѕС„РёР»СЊ С…СЂР°РЅРёС‚СЃСЏ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ. Р”Р°РЅРЅС‹Рµ РЅРµ РїРµСЂРµРґР°СЋС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂ.";
+      if (note) note.textContent = "Р›РѕРєР°Р»СЊРЅР°СЏ Р°РІС‚РѕСЂРёР·Р°С†РёСЏ: РїР°СЂРѕР»СЊ Р·Р°С‰РёС‰Р°РµС‚ РїСЂРѕС„РёР»СЊ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ, РЅРѕ РЅРµ Р·Р°РјРµРЅСЏРµС‚ СЃРµСЂРІРµСЂРЅСѓСЋ Р·Р°С‰РёС‚Сѓ. Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РїР°СЂРѕР»СЊ РЅРµРІРѕР·РјРѕР¶РЅРѕ.";
+      if (data) data.textContent = "Р—Р°РїРёСЃРё С…СЂР°РЅСЏС‚СЃСЏ РІ СЌС‚РѕРј Р±СЂР°СѓР·РµСЂРµ Рё РЅРµ РїРµСЂРµРґР°СЋС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂ.";
+    }
+  }
+
+  function hexToRgba(hex, alpha){
+    var match = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
+    if (!match) return "rgba(165,50,38," + alpha + ")";
+    var number = parseInt(match[1], 16);
+    return "rgba(" + ((number >> 16) & 255) + "," + ((number >> 8) & 255) + "," + (number & 255) + "," + alpha + ")";
+  }
+
+  function applySiteSettings(settings){
+    if (!settings) return;
+    var line1 = settings.title_line1 || "Р РµРµСЃС‚СЂ";
+    var line2 = settings.title_line2 || "РїСЂРѕРµРєС‚РѕРІ";
+    $("#titleLine1").textContent = line1;
+    $("#titleLine2").textContent = line2;
+    $("#siteKicker").textContent = settings.kicker || "";
+    $("#siteSubtitle").textContent = settings.subtitle || "";
+    $("#authTitle").innerHTML = esc(line1) + "<br>" + esc(line2);
+    var accent = /^#[0-9a-f]{6}$/i.test(String(settings.accent || "")) ? settings.accent : "#a53226";
+    document.documentElement.style.setProperty("--seal", accent);
+    document.documentElement.style.setProperty("--seal-soft", hexToRgba(accent, 0.07));
+    document.title = line1 + " " + line2 + " вЂ” Р»РёС‡РЅС‹Р№ Р°СЂС…РёРІ";
+  }
+
+  async function loadSiteSettings(){
+    if (cloudMode && cloudClient){
+      try {
+        var res = await cloudClient.from("site_settings").select("*").eq("id", "main").single();
+        if (!res.error && res.data) siteSettings = res.data;
+      } catch(e){
+        console.warn("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РЅР°СЃС‚СЂРѕР№РєРё СЃР°Р№С‚Р°", e);
+      }
+    } else {
+      try {
+        var raw = window.localStorage.getItem("project-registry-site-settings");
+        if (raw) siteSettings = JSON.parse(raw);
+      } catch(e){}
+    }
+    applySiteSettings(siteSettings);
+  }
+
+  async function loadCloudProfile(user){
+    try {
+      var res = await cloudClient.from("profiles").select("role,name").eq("id", user.id).single();
+      if (!res.error && res.data){
+        user.role = res.data.role || "user";
+        if (res.data.name) user.name = res.data.name;
+      }
+    } catch(e){
+      console.warn("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РїСЂРѕС„РёР»СЊ", e);
+    }
+    return user;
+  }
+
+  /* ---------- РЈРїСЂР°РІР»РµРЅРёРµ СЃР°Р№С‚РѕРј ---------- */
+  async function openAdmin(){
+    if (!cloudMode || !currentUser || currentUser.role !== "admin") return;
+    adminTab = "users";
+    $("#adminModal").hidden = false;
+    document.body.classList.add("modal-open");
+    $("#adminBody").innerHTML = '<p class="admin-empty">Р—Р°РіСЂСѓР·РєР°вЂ¦</p>';
+    try {
+      await loadAdminData();
+      renderAdmin();
+    } catch(e){
+      console.error(e);
+      $("#adminBody").innerHTML = '<p class="admin-empty">РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РґР°РЅРЅС‹Рµ СѓРїСЂР°РІР»РµРЅРёСЏ.</p>';
+    }
+    $("#adminClose").focus();
+  }
+
+  function closeAdmin(){
+    $("#adminModal").hidden = true;
+    if ($("#caseModal").hidden && $("#formModal").hidden && $("#codeModal").hidden){
+      document.body.classList.remove("modal-open");
+    }
+  }
+
+  /* ---------- РљРѕРґ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° ---------- */
+  function openCodeModal(){
+    if (!cloudMode || !currentUser || currentUser.role === "admin") return;
+    $("#codeModal").hidden = false;
+    document.body.classList.add("modal-open");
+    $("#codeError").hidden = true;
+    $("#redeemCode").value = "";
+    $("#redeemSubmit").disabled = false;
+    $("#redeemSubmit").textContent = "РџРѕР»СѓС‡РёС‚СЊ РґРѕСЃС‚СѓРї";
+    window.setTimeout(function(){ $("#redeemCode").focus(); }, 40);
+  }
+
+  function closeCodeModal(){
+    $("#codeModal").hidden = true;
+    if ($("#adminModal").hidden && $("#formModal").hidden && $("#caseModal").hidden){
+      document.body.classList.remove("modal-open");
+    }
+  }
+
+  function codeError(message){
+    var box = $("#codeError");
+    box.textContent = message;
+    box.hidden = false;
+  }
+
+  async function redeemAdminCode(){
+    if (!cloudMode || !currentUser) return;
+    var code = $("#redeemCode").value.trim();
+    if (code.length < 8){
+      codeError("РљРѕРґ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РЅРµ РєРѕСЂРѕС‡Рµ 8 СЃРёРјРІРѕР»РѕРІ.");
+      return;
+    }
+    var button = $("#redeemSubmit");
+    var label = button.textContent;
+    button.disabled = true;
+    button.textContent = "РџСЂРѕРІРµСЂРєР°вЂ¦";
+    $("#codeError").hidden = true;
+    try {
+      var res = await cloudClient.rpc("redeem_admin_code", { input_code: code });
+      if (res.error){
+        console.error(res.error);
+        codeError("РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕРІРµСЂРёС‚СЊ РєРѕРґ. РџРѕРїСЂРѕР±СѓР№С‚Рµ РµС‰С‘ СЂР°Р·.");
+        return;
+      }
+      if (res.data === true){
+        currentUser.role = "admin";
+        $("#redeemCode").value = "";
+        $("#adminBtn").hidden = false;
+        $("#redeemBtn").hidden = true;
+        closeCodeModal();
+        toast("Р”РѕСЃС‚СѓРї Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° РїРѕР»СѓС‡РµРЅ.");
+      } else {
+        codeError("РќРµРІРµСЂРЅС‹Р№ РєРѕРґ.");
+      }
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  }
+
+  async function loadAdminData(){
+    var profilesRes = await cloudClient.from("profiles")
+      .select("id,name,email,role,created_at")
+      .order("created_at", { ascending: true });
+    if (profilesRes.error) throw profilesRes.error;
+    var projectsRes = await cloudClient.from("projects")
+      .select("id,user_id,number,title,status,created_at,files")
+      .order("created_at", { ascending: false });
+    if (projectsRes.error) throw projectsRes.error;
+    adminProfiles = profilesRes.data || [];
+    adminProjects = projectsRes.data || [];
+  }
+
+  function renderAdmin(){
+    $$("#adminModal .admin-tab").forEach(function(btn){
+      btn.setAttribute("aria-selected", String(btn.getAttribute("data-admin-tab") === adminTab));
+    });
+    if (adminTab === "projects") renderAdminProjects();
+    else if (adminTab === "appearance") renderAdminAppearance();
+    else if (adminTab === "access") renderAdminAccess();
+    else renderAdminUsers();
+  }
+
+  function renderAdminUsers(){
+    var counts = {};
+    adminProjects.forEach(function(p){ counts[p.user_id] = (counts[p.user_id] || 0) + 1; });
+    var rows = adminProfiles.map(function(p){
+      var isAdmin = p.role === "admin";
+      var isSelf = currentUser && p.id === currentUser.id;
+      return '<div class="admin-row">' +
+        '<div class="admin-row-main">' +
+          '<div class="admin-name">' + esc(p.name || "Р‘РµР· РёРјРµРЅРё") + (isSelf ? ' <span class="admin-meta">В· РІС‹</span>' : '') + '</div>' +
+          '<div class="admin-email">' + esc(p.email || "вЂ”") + '</div>' +
+        '</div>' +
+        '<div><span class="admin-role ' + (isAdmin ? "is-admin" : "") + '">' + (isAdmin ? "РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ" : "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ") + '</span> <span class="admin-meta">' + (counts[p.id] || 0) + ' РїСЂ.</span></div>' +
+        '<div class="admin-actions">' +
+          (isAdmin
+            ? '<button class="admin-btn-sm" type="button" data-role="user" data-id="' + esc(p.id) + '"' + (isSelf ? " disabled" : "") + '>РЎРЅСЏС‚СЊ Р°РґРјРёРЅР°</button>'
+            : '<button class="admin-btn-sm" type="button" data-role="admin" data-id="' + esc(p.id) + '">РЎРґРµР»Р°С‚СЊ Р°РґРјРёРЅРѕРј</button>') +
+        '</div>' +
+      '</div>';
+    }).join("");
+    $("#adminBody").innerHTML =
+      '<div class="admin-head"><h3>РџРѕР»СЊР·РѕРІР°С‚РµР»Рё</h3><span class="admin-count">' + adminProfiles.length + '</span></div>' +
+      (rows || '<p class="admin-empty">РџРѕР»СЊР·РѕРІР°С‚РµР»РµР№ РЅРµС‚.</p>');
+  }
+
+  function renderAdminProjects(){
+    var owners = {};
+    adminProfiles.forEach(function(p){ owners[p.id] = p; });
+    var rows = adminProjects.map(function(p){
+      var owner = owners[p.user_id];
+      var status = STATUSES[p.status] ? STATUSES[p.status].label : p.status;
+      return '<div class="admin-row">' +
+        '<div class="admin-row-main">' +
+          '<div class="admin-name">' + esc(p.number) + ' В· ' + esc(p.title) + '</div>' +
+          '<div class="admin-email">' + esc(owner ? (owner.name + " В· " + owner.email) : "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ СѓРґР°Р»С‘РЅ") + '</div>' +
+        '</div>' +
+        '<div><span class="admin-meta">' + esc(status) + '</span><div class="admin-meta">' + esc(formatDate(p.created_at)) + '</div></div>' +
+        '<div class="admin-actions">' +
+          '<button class="admin-btn-sm danger" type="button" data-delete-project="' + esc(p.id) + '">РЈРґР°Р»РёС‚СЊ</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    $("#adminBody").innerHTML =
+      '<div class="admin-head"><h3>Р’СЃРµ РїСЂРѕРµРєС‚С‹</h3><span class="admin-count">' + adminProjects.length + '</span></div>' +
+      (rows || '<p class="admin-empty">РџСЂРѕРµРєС‚РѕРІ РЅРµС‚.</p>');
+  }
+
+  function renderAdminAppearance(){
+    var s = siteSettings;
+    $("#adminBody").innerHTML =
+      '<div class="admin-head"><h3>РћС„РѕСЂРјР»РµРЅРёРµ</h3><span class="admin-count">РІРёРґРЅРѕ РІСЃРµРј</span></div>' +
+      '<div class="admin-settings">' +
+        '<div class="field"><label for="setTitle1">Р—Р°РіРѕР»РѕРІРѕРє, СЃС‚СЂРѕРєР° 1</label><input id="setTitle1" type="text" maxlength="40" value="' + esc(s.title_line1) + '"></div>' +
+        '<div class="field"><label for="setTitle2">Р—Р°РіРѕР»РѕРІРѕРє, СЃС‚СЂРѕРєР° 2</label><input id="setTitle2" type="text" maxlength="40" value="' + esc(s.title_line2) + '"></div>' +
+        '<div class="field full"><label for="setKicker">РќР°РґР·Р°РіРѕР»РѕРІРѕРє</label><input id="setKicker" type="text" maxlength="120" value="' + esc(s.kicker) + '"></div>' +
+        '<div class="field full"><label for="setSubtitle">РџРѕРґР·Р°РіРѕР»РѕРІРѕРє</label><textarea id="setSubtitle" maxlength="300">' + esc(s.subtitle) + '</textarea></div>' +
+        '<div class="field full"><label for="setAccent">РђРєС†РµРЅС‚РЅС‹Р№ С†РІРµС‚</label>' +
+          '<div class="admin-color-row"><input id="setAccent" type="color" value="' + esc(s.accent) + '"><span id="setAccentValue">' + esc(s.accent) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="admin-settings-actions"><button class="btn btn-primary" id="adminSaveSettings" type="button">РЎРѕС…СЂР°РЅРёС‚СЊ РѕС„РѕСЂРјР»РµРЅРёРµ</button></div>';
+  }
+
+  function renderAdminAccess(){
+    $("#adminBody").innerHTML =
+      '<div class="admin-head"><h3>РљРѕРґ РґРѕСЃС‚СѓРїР°</h3><span class="admin-count">РІС‹РґР°С‡Р° РїСЂР°РІ</span></div>' +
+      '<p class="admin-note">РљРѕРґ РґР°С‘С‚ РїСЂР°РІР° Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° Р°РєРєР°СѓРЅС‚Сѓ, РєРѕС‚РѕСЂС‹Р№ РµРіРѕ РІРІРµРґС‘С‚. РҐСЂР°РЅРёС‚Рµ РєРѕРґ РІ С‚Р°Р№РЅРµ; РµРіРѕ РјРѕР¶РЅРѕ СЃРјРµРЅРёС‚СЊ РёР»Рё СѓРґР°Р»РёС‚СЊ.</p>' +
+      '<div class="admin-settings">' +
+        '<div class="field full"><label for="setAdminCode">РќРѕРІС‹Р№ РєРѕРґ (РЅРµ РјРµРЅРµРµ 8 СЃРёРјРІРѕР»РѕРІ)</label><input id="setAdminCode" type="text" maxlength="64" autocomplete="off" placeholder="РќР°РїСЂРёРјРµСЂ, РґР»РёРЅРЅР°СЏ С„СЂР°Р·Р°"></div>' +
+      '</div>' +
+      '<div class="admin-settings-actions">' +
+        '<button class="btn btn-primary" id="adminSaveCode" type="button">РЎРѕС…СЂР°РЅРёС‚СЊ РєРѕРґ</button>' +
+        '<button class="btn btn-ghost" id="adminClearCode" type="button">РЈРґР°Р»РёС‚СЊ РєРѕРґ</button>' +
+      '</div>' +
+      '<p class="admin-note" id="adminCodeStatus">РџСЂРѕРІРµСЂРєР° СЃРѕСЃС‚РѕСЏРЅРёСЏвЂ¦</p>';
+
+    cloudClient.rpc("admin_code_exists").then(function(res){
+      var status = $("#adminCodeStatus");
+      if (!status) return;
+      if (res.error){
+        status.textContent = "РќРµ СѓРґР°Р»РѕСЃСЊ СѓР·РЅР°С‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ РєРѕРґР°.";
+        return;
+      }
+      status.textContent = res.data ? "РљРѕРґ Р·Р°РґР°РЅ." : "РљРѕРґ РЅРµ Р·Р°РґР°РЅ.";
+    }).catch(function(){});
+  }
+
+  async function saveAdminCode(){
+    var code = $("#setAdminCode").value.trim();
+    if (code.length < 8){
+      toast("РљРѕРґ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РЅРµ РєРѕСЂРѕС‡Рµ 8 СЃРёРјРІРѕР»РѕРІ.");
+      return;
+    }
+    var res = await cloudClient.rpc("set_admin_code", { new_code: code });
+    if (res.error){
+      console.error(res.error);
+      toast("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РєРѕРґ.");
+      return;
+    }
+    $("#setAdminCode").value = "";
+    var status = $("#adminCodeStatus");
+    if (status) status.textContent = "РљРѕРґ Р·Р°РґР°РЅ.";
+    toast("РљРѕРґ РґРѕСЃС‚СѓРїР° СЃРѕС…СЂР°РЅС‘РЅ.");
+  }
+
+  async function clearAdminCode(){
+    if (!window.confirm("РЈРґР°Р»РёС‚СЊ РєРѕРґ РґРѕСЃС‚СѓРїР°? РќРѕРІС‹Рµ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂС‹ РЅРµ СЃРјРѕРіСѓС‚ РІРѕР№С‚Рё РїРѕ РєРѕРґСѓ.")) return;
+    var res = await cloudClient.rpc("clear_admin_code");
+    if (res.error){
+      console.error(res.error);
+      toast("РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ РєРѕРґ.");
+      return;
+    }
+    var status = $("#adminCodeStatus");
+    if (status) status.textContent = "РљРѕРґ РЅРµ Р·Р°РґР°РЅ.";
+    toast("РљРѕРґ РґРѕСЃС‚СѓРїР° СѓРґР°Р»С‘РЅ.");
+  }
+
+  async function setAdminRole(id, role){
+    var target = adminProfiles.filter(function(p){ return p.id === id; })[0];
+    if (!target) return;
+    if (id === currentUser.id && role !== "admin"){
+      toast("РќРµР»СЊР·СЏ СЃРЅСЏС‚СЊ РїСЂР°РІР° Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° СЃ СЃРµР±СЏ.");
+      return;
+    }
+    var admins = adminProfiles.filter(function(p){ return p.role === "admin"; }).length;
+    if (target.role === "admin" && role !== "admin" && admins <= 1){
+      toast("Р”РѕР»Р¶РµРЅ РѕСЃС‚Р°С‚СЊСЃСЏ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ.");
+      return;
+    }
+    var res = await cloudClient.from("profiles").update({ role: role }).eq("id", id);
+    if (res.error){
+      console.error(res.error);
+      toast("РќРµ СѓРґР°Р»РѕСЃСЊ РёР·РјРµРЅРёС‚СЊ СЂРѕР»СЊ.");
+      return;
+    }
+    await loadAdminData();
+    renderAdmin();
+    toast("Р РѕР»СЊ РѕР±РЅРѕРІР»РµРЅР°.");
+  }
+
+  async function adminDeleteProject(id){
+    var project = adminProjects.filter(function(p){ return p.id === id; })[0];
+    if (!project) return;
+    if (!window.confirm('РЈРґР°Р»РёС‚СЊ РїСЂРѕРµРєС‚ В«' + project.title + 'В» РІРјРµСЃС‚Рµ СЃ С„Р°Р№Р»Р°РјРё?')) return;
+    try {
+      var paths = (project.files || []).map(function(f){ return f.path; }).filter(Boolean);
+      if (paths.length){
+        await cloudClient.storage.from("project-files").remove(paths);
+      }
+      var res = await cloudClient.from("projects").delete().eq("id", id);
+      if (res.error) throw res.error;
+      await loadAdminData();
+      await loadState();
+      render();
+      renderAdmin();
+      toast("РџСЂРѕРµРєС‚ СѓРґР°Р»С‘РЅ.");
+    } catch(e){
+      console.error(e);
+      toast("РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ РїСЂРѕРµРєС‚.");
+    }
+  }
+
+  async function saveAdminSettings(){
+    var line1 = $("#setTitle1").value.trim() || "Р РµРµСЃС‚СЂ";
+    var line2 = $("#setTitle2").value.trim() || "РїСЂРѕРµРєС‚РѕРІ";
+    var accent = $("#setAccent").value;
+    if (!/^#[0-9a-f]{6}$/i.test(accent)) accent = "#a53226";
+    var values = {
+      id: "main",
+      title_line1: line1,
+      title_line2: line2,
+      kicker: $("#setKicker").value.trim(),
+      subtitle: $("#setSubtitle").value.trim(),
+      accent: accent,
+      updated_at: new Date().toISOString()
+    };
+    var res = await cloudClient.from("site_settings").upsert(values, { onConflict: "id" });
+    if (res.error){
+      console.error(res.error);
+      toast("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РѕС„РѕСЂРјР»РµРЅРёРµ.");
+      return;
+    }
+    siteSettings = values;
+    applySiteSettings(values);
+    toast("РћС„РѕСЂРјР»РµРЅРёРµ СЃРѕС…СЂР°РЅРµРЅРѕ.");
+  }
+
+  function bindAdminEvents(){
+    $("#adminBtn").addEventListener("click", openAdmin);
+    $("#adminClose").addEventListener("click", closeAdmin);
+    $("#adminModal").addEventListener("mousedown", function(e){
+      if (e.target === e.currentTarget) closeAdmin();
+    });
+    $("#redeemBtn").addEventListener("click", openCodeModal);
+    $("#codeClose").addEventListener("click", closeCodeModal);
+    $("#redeemCancel").addEventListener("click", closeCodeModal);
+    $("#redeemSubmit").addEventListener("click", redeemAdminCode);
+    $("#redeemCode").addEventListener("keydown", function(e){
+      if (e.key === "Enter"){
+        e.preventDefault();
+        redeemAdminCode();
+      }
+    });
+    $("#codeModal").addEventListener("mousedown", function(e){
+      if (e.target === e.currentTarget) closeCodeModal();
+    });
+    $$("#adminModal .admin-tab").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        adminTab = btn.getAttribute("data-admin-tab");
+        renderAdmin();
+      });
+    });
+    $("#adminBody").addEventListener("click", function(e){
+      var roleBtn = e.target.closest("[data-role]");
+      if (roleBtn){
+        setAdminRole(roleBtn.getAttribute("data-id"), roleBtn.getAttribute("data-role"));
+        return;
+      }
+      var deleteBtn = e.target.closest("[data-delete-project]");
+      if (deleteBtn){
+        adminDeleteProject(deleteBtn.getAttribute("data-delete-project"));
+        return;
+      }
+      if (e.target.closest("#adminSaveSettings")){
+        saveAdminSettings();
+        return;
+      }
+      if (e.target.closest("#adminSaveCode")){
+        saveAdminCode();
+        return;
+      }
+      if (e.target.closest("#adminClearCode")){
+        clearAdminCode();
+      }
+    });
+    $("#adminBody").addEventListener("input", function(e){
+      if (e.target.id === "setAccent"){
+        var label = $("#setAccentValue");
+        if (label) label.textContent = e.target.value;
+      }
+    });
+  }
+
+  function connectCloud(){
+    var url = $("#cloudUrl").value.trim().replace(/\/+$/, "");
+    var key = $("#cloudKey").value.trim();
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){
+      authError("Project URL РґРѕР»Р¶РµРЅ РІС‹РіР»СЏРґРµС‚СЊ С‚Р°Рє: https://xxxx.supabase.co");
+      return;
+    }
+    if (key.length < 20){
+      authError("Р’СЃС‚Р°РІСЊС‚Рµ anon public key РёР· Project Settings в†’ API.");
+      return;
+    }
+    try {
+      window.localStorage.removeItem("project-registry-supabase-off");
+      window.localStorage.setItem("project-registry-supabase-url", url);
+      window.localStorage.setItem("project-registry-supabase-key", key);
+    } catch(e){
+      authError("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РЅР°СЃС‚СЂРѕР№РєРё РІ Р±СЂР°СѓР·РµСЂРµ.");
+      return;
+    }
+    window.location.reload();
+  }
+
+  function disconnectCloud(){
+    try {
+      window.localStorage.setItem("project-registry-supabase-off", "1");
+      window.localStorage.removeItem("project-registry-supabase-url");
+      window.localStorage.removeItem("project-registry-supabase-key");
+    } catch(e){}
+    window.location.reload();
+  }
+
+  function cloudUser(user){
+    return {
+      id: user.id,
+      email: user.email || "",
+      name: (user.user_metadata && user.user_metadata.name) || user.email || "РџСЂРѕС„РёР»СЊ"
+    };
+  }
+
+  function authErrorMessage(error){
+    var message = error && error.message ? error.message : "РќРµ СѓРґР°Р»РѕСЃСЊ РІС‹РїРѕР»РЅРёС‚СЊ РІС…РѕРґ.";
+    if (/Invalid login credentials/i.test(message)) return "РќРµРІРµСЂРЅС‹Р№ e-mail РёР»Рё РїР°СЂРѕР»СЊ.";
+    if (/Email not confirmed/i.test(message)) return "РџРѕРґС‚РІРµСЂРґРёС‚Рµ e-mail РїРѕ СЃСЃС‹Р»РєРµ РёР· РїРёСЃСЊРјР°.";
+    if (/User already registered/i.test(message)) return "РџСЂРѕС„РёР»СЊ СЃ С‚Р°РєРёРј e-mail СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚. Р’РѕР№РґРёС‚Рµ.";
+    if (/Password should be/i.test(message)) return "РџР°СЂРѕР»СЊ СЃР»РёС€РєРѕРј РєРѕСЂРѕС‚РєРёР№ вЂ” РЅРµ РјРµРЅРµРµ 6 СЃРёРјРІРѕР»РѕРІ.";
+    return message;
+  }
+
+  function fromRow(row){
+    return normalizeProject({
+      id: row.id,
+      number: row.number,
+      title: row.title,
+      category: row.category,
+      year: row.year,
+      status: row.status,
+      description: row.description,
+      client: row.client,
+      cover: row.cover,
+      files: row.files,
+      createdAt: row.created_at
+    });
+  }
+
+  async function loadCloudProjects(){
+    try {
+      var res = await cloudClient.from("projects").select("*").order("created_at", { ascending: false });
+      if (res.error) throw res.error;
+      state.projects = (res.data || []).map(fromRow);
+      state.seq = nextSeq(state.projects) + 1;
+      try {
+        var view = window.localStorage.getItem(viewKey());
+        if (view === "cards" || view === "registry") ui.view = view;
+      } catch(e){}
+    } catch(e){
+      console.error(e);
+      state.projects = [];
+      state.seq = 1;
+      toast("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РїСЂРѕРµРєС‚С‹ РёР· РѕР±Р»Р°РєР°.");
+    }
+  }
+
+  function findProjectFile(id){
+    for (var i = 0; i < state.projects.length; i++){
+      var files = state.projects[i].files || [];
+      for (var j = 0; j < files.length; j++){
+        if (files[j].id === id) return files[j];
+      }
+    }
+    return null;
+  }
+
+  async function saveCloudProject(data){
+    var isNew = !editingId;
+    var projectId = editingId || uid();
+    var failed = 0;
+    var uploaded = [];
+
+    for (var i = 0; i < pendingFiles.length; i++){
+      var file = pendingFiles[i];
+      var originalName = String(file.name || "file");
+      var dot = originalName.lastIndexOf(".");
+      var extension = dot > 0 ? originalName.slice(dot + 1).replace(/[^a-zA-Z0-9]/g, "").slice(0, 8) : "";
+      var baseName = (dot > 0 ? originalName.slice(0, dot) : originalName)
+        .replace(/[^a-zA-Z0-9._-]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, 60) || "file";
+      var safeName = baseName + (extension ? "." + extension : "");
+      var path = currentUser.id + "/" + projectId + "/" + uid() + "-" + safeName;
+      var up = await cloudClient.storage.from("project-files").upload(path, file, {
+        upsert: false,
+        contentType: file.type || "application/octet-stream"
+      });
+      if (up.error){
+        failed++;
+        console.warn("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ С„Р°Р№Р»", up.error);
+        continue;
+      }
+      uploaded.push({
+        id: uid(),
+        name: file.name,
+        type: file.type || "",
+        size: file.size,
+        path: path
+      });
+    }
+
+    for (var j = 0; j < removedFileIds.length; j++){
+      var removed = existingFiles.filter(function(f){ return f.id === removedFileIds[j]; })[0];
+      if (removed && removed.path){
+        try { await cloudClient.storage.from("project-files").remove([removed.path]); } catch(e){}
+      }
+    }
+
+    var existing = editingId ? state.projects.filter(function(p){ return p.id === editingId; })[0] : null;
+    var project = normalizeProject({
+      id: projectId,
+      number: existing ? existing.number : makeNumber(),
+      title: data.title,
+      category: data.category,
+      year: data.year,
+      status: data.status,
+      description: data.description,
+      client: data.client,
+      cover: coverData,
+      files: existingFiles.concat(uploaded),
+      createdAt: existing ? existing.createdAt : new Date().toISOString()
+    });
+
+    if (isNew){
+      var row = {
+        id: project.id,
+        user_id: currentUser.id,
+        number: project.number,
+        title: project.title,
+        category: project.category,
+        year: project.year,
+        status: project.status,
+        description: project.description,
+        client: project.client,
+        cover: project.cover,
+        files: project.files,
+        created_at: project.createdAt
+      };
+      var ins = await cloudClient.from("projects").insert(row).select().single();
+      if (ins.error) throw ins.error;
+      state.seq = (state.seq || 1) + 1;
+      state.projects.unshift(project);
+    } else {
+      var patch = {
+        number: project.number,
+        title: project.title,
+        category: project.category,
+        year: project.year,
+        status: project.status,
+        description: project.description,
+        client: project.client,
+        cover: project.cover,
+        files: project.files
+      };
+      var upd = await cloudClient.from("projects").update(patch).eq("id", project.id).select().single();
+      if (upd.error) throw upd.error;
+      state.projects = state.projects.map(function(p){ return p.id === project.id ? project : p; });
+    }
+
+    if (failed) return "Р—Р°РїРёСЃСЊ СЃРѕС…СЂР°РЅРµРЅР° РІ РѕР±Р»Р°РєРµ, РЅРѕ С„Р°Р№Р»РѕРІ РЅРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ: " + failed + ".";
+    return isNew
+      ? "Р—Р°РїРёСЃСЊ РІРЅРµСЃРµРЅР° РІ РѕР±Р»Р°РєРѕ. Р РµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ " + project.number + "."
+      : "РР·РјРµРЅРµРЅРёСЏ СЃРѕС…СЂР°РЅРµРЅС‹ РІ РѕР±Р»Р°РєРµ.";
+  }
+
+  function authError(message){
+    var box = $("#authError");
+    box.textContent = message;
+    box.hidden = false;
+  }
+
+  function clearAuthError(){
+    var box = $("#authError");
+    box.hidden = true;
+    box.textContent = "";
+  }
+
+  function switchAuth(mode){
+    authMode = mode === "register" ? "register" : "login";
+    $("#loginForm").hidden = authMode !== "login";
+    $("#registerForm").hidden = authMode !== "register";
+    $("#tabLogin").setAttribute("aria-selected", String(authMode === "login"));
+    $("#tabRegister").setAttribute("aria-selected", String(authMode === "register"));
+    clearAuthError();
+  }
+
+  function showAuth(mode){
+    document.body.classList.add("auth-locked");
+    $("#authScreen").hidden = false;
+    switchAuth(mode || "login");
+    var target = (mode === "register") ? $("#regName") : $("#loginEmail");
+    if (target) window.setTimeout(function(){ target.focus(); }, 80);
+  }
+
+  function hideAuth(){
+    $("#authScreen").hidden = true;
+    document.body.classList.remove("auth-locked");
+  }
+
+  function setAuthBusy(busy){
+    var loginBtn = $("#loginSubmit");
+    var regBtn = $("#registerSubmit");
+    loginBtn.disabled = !!busy;
+    regBtn.disabled = !!busy;
+    loginBtn.textContent = busy ? "РџСЂРѕРІРµСЂРєР°вЂ¦" : "Р’РѕР№С‚Рё РІ СЂРµРµСЃС‚СЂ";
+    regBtn.textContent = busy ? "РЎРѕР·РґР°РЅРёРµвЂ¦" : "РЎРѕР·РґР°С‚СЊ РїСЂРѕС„РёР»СЊ";
+  }
+
+  async function startSession(user, silent){
+    currentUser = user;
+    if (cloudMode) await loadCloudProfile(user);
+    if (!cloudMode){
+      try {
+        window.localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id }));
+      } catch(e){}
+    }
+    $("#topbarUser").hidden = false;
+    $("#userName").textContent = user.name || user.email;
+    $("#adminBtn").hidden = !(cloudMode && user.role === "admin");
+    $("#redeemBtn").hidden = !(cloudMode && user.role !== "admin");
+    hideAuth();
+    await loadState();
+    render();
+    if (!silent) toast("Р—РґСЂР°РІСЃС‚РІСѓР№С‚Рµ, " + (user.name || user.email) + ".");
+  }
+
+  async function logout(){
+    if (cloudMode && cloudClient){
+      try { await cloudClient.auth.signOut(); } catch(e){}
+    } else {
+      try { window.localStorage.removeItem(SESSION_KEY); } catch(e){}
+    }
+    currentUser = null;
+    state = { projects: [], seq: 1 };
+    ui.query = "";
+    ui.status = "all";
+    if (!$("#formModal").hidden) closeForm();
+    if (!$("#caseModal").hidden){ closeModal("#caseModal"); activeCaseId = null; }
+    if (!$("#adminModal").hidden) closeAdmin();
+    $("#userName").textContent = "";
+    $("#topbarUser").hidden = true;
+    $("#adminBtn").hidden = true;
+    $("#redeemBtn").hidden = true;
+    $("#loginForm").reset();
+    $("#registerForm").reset();
+    render();
+    showAuth("login");
+  }
+
+  async function handleLogin(event){
+    event.preventDefault();
+    clearAuthError();
+    var email = $("#loginEmail").value.trim().toLowerCase();
+    var password = $("#loginPassword").value;
+    if (!validEmail(email)){ authError("Р’РІРµРґРёС‚Рµ РєРѕСЂСЂРµРєС‚РЅС‹Р№ e-mail."); return; }
+    if (!password){ authError("Р’РІРµРґРёС‚Рµ РїР°СЂРѕР»СЊ."); return; }
+    if (cloudMode){
+      setAuthBusy(true);
+      try {
+        var cloudRes = await cloudClient.auth.signInWithPassword({ email: email, password: password });
+        if (cloudRes.error){
+          authError(authErrorMessage(cloudRes.error));
+          return;
+        }
+        $("#loginForm").reset();
+        await startSession(cloudUser(cloudRes.data.user), false);
+      } finally {
+        setAuthBusy(false);
+      }
+      return;
+    }
+    var user = findUser(email);
+    if (!user){ authError("РџСЂРѕС„РёР»СЊ СЃ С‚Р°РєРёРј e-mail РЅРµ РЅР°Р№РґРµРЅ."); return; }
+    setAuthBusy(true);
+    try {
+      var hash = await hashPassword(password, user.salt);
+      if (hash !== user.hash){
+        authError("РќРµРІРµСЂРЅС‹Р№ РїР°СЂРѕР»СЊ.");
+        return;
+      }
+      $("#loginForm").reset();
+      await startSession(user, false);
+    } finally {
+      setAuthBusy(false);
+    }
+  }
+
+  async function handleRegister(event){
+    event.preventDefault();
+    clearAuthError();
+    var name = $("#regName").value.trim();
+    var email = $("#regEmail").value.trim().toLowerCase();
+    var password = $("#regPassword").value;
+    var repeat = $("#regPassword2").value;
+    if (name.length < 2){ authError("РЈРєР°Р¶РёС‚Рµ РёРјСЏ вЂ” РјРёРЅРёРјСѓРј 2 СЃРёРјРІРѕР»Р°."); return; }
+    if (!validEmail(email)){ authError("Р’РІРµРґРёС‚Рµ РєРѕСЂСЂРµРєС‚РЅС‹Р№ e-mail."); return; }
+    if (password.length < 6){ authError("РџР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РЅРµ РєРѕСЂРѕС‡Рµ 6 СЃРёРјРІРѕР»РѕРІ."); return; }
+    if (password !== repeat){ authError("РџР°СЂРѕР»Рё РЅРµ СЃРѕРІРїР°РґР°СЋС‚."); return; }
+    if (cloudMode){
+      setAuthBusy(true);
+      try {
+        var cloudRes = await cloudClient.auth.signUp({
+          email: email,
+          password: password,
+          options: { data: { name: name } }
+        });
+        if (cloudRes.error){
+          authError(authErrorMessage(cloudRes.error));
+          return;
+        }
+        if (cloudRes.data && cloudRes.data.session && cloudRes.data.user){
+          $("#registerForm").reset();
+          await startSession(cloudUser(cloudRes.data.user), false);
+        } else {
+          authError("РџСЂРѕС„РёР»СЊ СЃРѕР·РґР°РЅ. РџРѕРґС‚РІРµСЂРґРёС‚Рµ e-mail РїРѕ СЃСЃС‹Р»РєРµ РёР· РїРёСЃСЊРјР°, Р·Р°С‚РµРј РІРѕР№РґРёС‚Рµ.");
+          switchAuth("login");
+        }
+      } finally {
+        setAuthBusy(false);
+      }
+      return;
+    }
+    if (findUser(email)){ authError("РџСЂРѕС„РёР»СЊ СЃ С‚Р°РєРёРј e-mail СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚. Р’РѕР№РґРёС‚Рµ."); return; }
+    setAuthBusy(true);
+    try {
+      var salt = randomSalt();
+      var hash = await hashPassword(password, salt);
+      var users = readUsers();
+      var user = {
+        id: uid(),
+        name: name,
+        email: email,
+        salt: salt,
+        hash: hash,
+        createdAt: new Date().toISOString()
+      };
+      users.push(user);
+      if (!writeUsers(users)){
+        authError("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РїСЂРѕС„РёР»СЊ: С…СЂР°РЅРёР»РёС‰Рµ Р±СЂР°СѓР·РµСЂР° РЅРµРґРѕСЃС‚СѓРїРЅРѕ.");
+        return;
+      }
+      $("#registerForm").reset();
+      await startSession(user, false);
+    } finally {
+      setAuthBusy(false);
+    }
+  }
+
+  function bindAuthEvents(){
+    $("#loginForm").addEventListener("submit", handleLogin);
+    $("#registerForm").addEventListener("submit", handleRegister);
+    $("#tabLogin").addEventListener("click", function(){ switchAuth("login"); });
+    $("#tabRegister").addEventListener("click", function(){ switchAuth("register"); });
+    $$("[data-auth-switch]").forEach(function(btn){
+      btn.addEventListener("click", function(){ switchAuth(btn.getAttribute("data-auth-switch")); });
+    });
+    $$(".password-toggle").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var input = document.getElementById(btn.getAttribute("data-toggle"));
+        if (!input) return;
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.textContent = show ? "РЎРєСЂС‹С‚СЊ" : "РџРѕРєР°Р·Р°С‚СЊ";
+        btn.setAttribute("aria-label", show ? "РЎРєСЂС‹С‚СЊ РїР°СЂРѕР»СЊ" : "РџРѕРєР°Р·Р°С‚СЊ РїР°СЂРѕР»СЊ");
+      });
+    });
+    $("#logoutBtn").addEventListener("click", logout);
+
+    var connectBtn = $("#cloudConnect");
+    if (connectBtn){
+      connectBtn.addEventListener("click", connectCloud);
+      $("#cloudDisconnect").addEventListener("click", disconnectCloud);
+      var cfg = cloudConfig();
+      if (cfg.url) $("#cloudUrl").value = cfg.url;
+      if (cfg.key) $("#cloudKey").value = cfg.key;
+      if (cfg.url && cfg.key){
+        $("#cloudDisconnect").hidden = false;
+        $("#cloudSetup").open = true;
+        $("#cloudSetup").querySelector("summary").textContent = "РћР±Р»Р°РєРѕ РїРѕРґРєР»СЋС‡РµРЅРѕ В· РёР·РјРµРЅРёС‚СЊ";
+      }
+    }
+  }
+
+  async function bootAuth(){
+    try {
+      if (await initCloud()){
+        await loadSiteSettings();
+        var cloudSession = await cloudClient.auth.getSession();
+        var sessionData = cloudSession && cloudSession.data ? cloudSession.data.session : null;
+        if (sessionData && sessionData.user){
+          await startSession(cloudUser(sessionData.user), true);
+          return;
+        }
+        showAuth("login");
+        return;
+      }
+    } catch(e){
+      console.error(e);
+      cloudMode = false;
+      updateModeTexts();
+      await loadSiteSettings();
+      showAuth("login");
+      authError("РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕРґРєР»СЋС‡РёС‚СЊСЃСЏ Рє Supabase. РџСЂРѕРІРµСЂСЊС‚Рµ РёРЅС‚РµСЂРЅРµС‚ Рё РєР»СЋС‡Рё РїСЂРѕРµРєС‚Р°.");
+      return;
+    }
+
+    updateModeTexts();
+    await loadSiteSettings();
+    var session = null;
+    try {
+      session = JSON.parse(window.localStorage.getItem(SESSION_KEY) || "null");
+    } catch(e){}
+    var user = null;
+    if (session && session.userId){
+      var users = readUsers();
+      for (var i = 0; i < users.length; i++){
+        if (users[i].id === session.userId){ user = users[i]; break; }
+      }
+    }
+    if (user){
+      await startSession(user, true);
+    } else {
+      currentUser = null;
+      showAuth("login");
+    }
+  }
+
+  /* ---------- РҐСЂР°РЅРёР»РёС‰Рµ Р·Р°РїРёСЃРµР№ ---------- */
+  async function loadState(){
+    if (cloudMode){
+      await loadCloudProjects();
+      return;
+    }
+    var saved = null;
+    try {
+      saved = JSON.parse(window.localStorage.getItem(dataKey()) || "null");
+    } catch(e){
+      storageOk = false;
+    }
+    if (saved && Array.isArray(saved.projects)){
+      state.projects = saved.projects.map(normalizeProject);
+      state.seq = Number(saved.seq) || nextSeq(state.projects);
+    } else {
+      state.projects = [];
+      state.seq = 1;
+      saveState();
+    }
+    if (!storageOk) showStorageBanner();
+    try {
+      var v = window.localStorage.getItem(viewKey());
+      if (v === "cards" || v === "registry") ui.view = v;
+    } catch(e){}
+  }
+
+  function normalizeProject(p){
+    p = p || {};
+    return {
+      id: p.id || uid(),
+      number: p.number || "Р Рџ-вЂ”",
+      title: String(p.title || "Р‘РµР· РЅР°РёРјРµРЅРѕРІР°РЅРёСЏ"),
+      category: String(p.category || "Р”СЂСѓРіРѕРµ"),
+      year: Number(p.year) || new Date().getFullYear(),
+      status: STATUSES[p.status] ? p.status : "work",
+      description: String(p.description || ""),
+      client: String(p.client || ""),
+      cover: p.cover || null,
+      files: Array.isArray(p.files) ? p.files.filter(function(f){ return f && f.id; }).map(function(f){
+        return {
+          id: f.id,
+          name: String(f.name || "С„Р°Р№Р»"),
+          type: String(f.type || ""),
+          size: Number(f.size) || 0,
+          path: f.path || null
+        };
+      }) : [],
+      createdAt: p.createdAt || new Date().toISOString()
+    };
+  }
+
+  function saveState(){
+    if (cloudMode) return;
+    try {
+      window.localStorage.setItem(dataKey(), JSON.stringify({ projects: state.projects, seq: state.seq }));
+      storageOk = true;
+    } catch(e){
+      storageOk = false;
+      showStorageBanner();
+    }
+  }
+
+  function showStorageBanner(){
+    var banner = $("#storageBanner");
+    if (banner) banner.hidden = false;
+  }
+
+  /* ---------- Р¤Р°Р№Р»РѕРІРѕРµ С…СЂР°РЅРёР»РёС‰Рµ ---------- */
+  function openDB(){
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function(resolve, reject){
+      if (!("indexedDB" in window)) { reject(new Error("IndexedDB unavailable")); return; }
+      var req;
+      try { req = window.indexedDB.open(DB_NAME, 1); }
+      catch(e){ reject(e); return; }
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+      };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error || new Error("IndexedDB error")); };
+      req.onblocked = function(){ reject(new Error("IndexedDB blocked")); };
+    });
+    return dbPromise;
+  }
+
+  function idbRequest(mode, run){
+    return openDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(STORE, mode);
+        var store = tx.objectStore(STORE);
+        var req = run(store);
+        req.onsuccess = function(){ resolve(req.result); };
+        req.onerror = function(){ reject(req.error || new Error("IndexedDB request failed")); };
+      });
+    });
+  }
+  function idbPut(record){ return idbRequest("readwrite", function(s){ return s.put(record); }); }
+  function idbGet(id){ return idbRequest("readonly", function(s){ return s.get(id); }); }
+  function idbDelete(id){ return idbRequest("readwrite", function(s){ return s.delete(id); }); }
+
+  async function downloadFile(id, name){
+    if (cloudMode){
+      var cloudFile = findProjectFile(id);
+      if (!cloudFile || !cloudFile.path){
+        toast("Р¤Р°Р№Р» РЅРµРґРѕСЃС‚СѓРїРµРЅ РІ РѕР±Р»Р°РєРµ.");
+        return;
+      }
+      try {
+        var signed = await cloudClient.storage.from("project-files").createSignedUrl(cloudFile.path, 60);
+        if (signed.error || !signed.data) throw signed.error || new Error("signed url");
+        var response = await fetch(signed.data.signedUrl);
+        if (!response.ok) throw new Error("download failed");
+        var blob = await response.blob();
+        var blobUrl = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = name || cloudFile.name || "file";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function(){ URL.revokeObjectURL(blobUrl); }, 5000);
+      } catch(e){
+        console.error(e);
+        toast("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРєР°С‡Р°С‚СЊ С„Р°Р№Р» РёР· РѕР±Р»Р°РєР°.");
+      }
+      return;
+    }
+    try {
+      var rec = await idbGet(id);
+      if (!rec || !rec.blob) throw new Error("not found");
+      var url = URL.createObjectURL(rec.blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name || rec.name || "file";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    } catch(e){
+      toast("Р¤Р°Р№Р» РЅРµРґРѕСЃС‚СѓРїРµРЅ РІ СЌС‚РѕРј СЂРµР¶РёРјРµ РїСЂРѕСЃРјРѕС‚СЂР°.");
+    }
+  }
+
+  /* ---------- Р’С‹Р±РѕСЂРєР° Рё РѕС‚Р±РѕСЂ ---------- */
+  function filteredProjects(){
+    var q = ui.query.trim().toLowerCase();
+    var list = state.projects.filter(function(p){
+      if (ui.status !== "all" && p.status !== ui.status) return false;
+      if (!q) return true;
+      var hay = [p.title, p.description, p.category, p.number, p.client].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    var sorters = {
+      "new": function(a,b){ return new Date(b.createdAt) - new Date(a.createdAt); },
+      "old": function(a,b){ return new Date(a.createdAt) - new Date(b.createdAt); },
+      "title": function(a,b){ return a.title.localeCompare(b.title, "ru"); },
+      "year": function(a,b){ return (b.year || 0) - (a.year || 0); }
+    };
+    return list.sort(sorters[ui.sort] || sorters["new"]);
+  }
+
+  function countStatus(status){
+    if (status === "all") return state.projects.length;
+    return state.projects.filter(function(p){ return p.status === status; }).length;
+  }
+
+  function pluralRecords(n){
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return "Р·Р°РїРёСЃСЊ";
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return "Р·Р°РїРёСЃРё";
+    return "Р·Р°РїРёСЃРµР№";
+  }
+
+  /* ---------- РћС‚СЂРёСЃРѕРІРєР° ---------- */
+  function setCount(el, value){
+    if (!el) return;
+    var previous = Number(el.getAttribute("data-value"));
+    if (isNaN(previous)) previous = 0;
+    if (previous === value || reduceMotion || document.hidden){
+      el.textContent = value;
+      el.setAttribute("data-value", value);
+      return;
+    }
+    el.setAttribute("data-value", value);
+    var start = window.performance && window.performance.now ? window.performance.now() : Date.now();
+    var duration = 520;
+    function tick(now){
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(previous + (value - previous) * eased);
+      if (t < 1) window.requestAnimationFrame(tick);
+      else el.textContent = value;
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  function render(){
+    setCount($("#statTotal"), state.projects.length);
+    setCount($("#statWork"), countStatus("work"));
+    setCount($("#statDone"), countStatus("done"));
+    var filesTotal = state.projects.reduce(function(sum, p){ return sum + (p.files ? p.files.length : 0); }, 0);
+    setCount($("#statFiles"), filesTotal);
+    setCount($("#heroCount"), state.projects.length);
+    $("#heroCountLabel").textContent = pluralRecords(state.projects.length);
+    $("#footerCount").textContent = state.projects.length;
+
+    $$("#statusTabs .count").forEach(function(el){
+      el.textContent = countStatus(el.getAttribute("data-count"));
+    });
+    $$("#statusTabs .status-tab").forEach(function(btn){
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-status") === ui.status));
+    });
+    $("#searchInput").value = ui.query;
+    $("#sortSelect").value = ui.sort;
+    $("#viewRegistry").setAttribute("aria-pressed", String(ui.view === "registry"));
+    $("#viewCards").setAttribute("aria-pressed", String(ui.view === "cards"));
+    $("#registryView").hidden = ui.view !== "registry";
+    $("#cardsView").hidden = ui.view !== "cards";
+
+    var list = filteredProjects();
+    $("#listCount").textContent = list.length + " " + pluralRecords(list.length);
+    renderRegistry(list);
+    renderCards(list);
+
+    var empty = list.length === 0;
+    $("#emptyState").hidden = !empty;
+    $("#registryView").hidden = empty || ui.view !== "registry";
+    $("#cardsView").hidden = empty || ui.view !== "cards";
+    if (empty){
+      if (state.projects.length === 0){
+        $("#emptyTitle").textContent = "Р РµРµСЃС‚СЂ РїСѓСЃС‚";
+        $("#emptyText").textContent = "Р’РЅРµСЃРёС‚Рµ РїРµСЂРІС‹Р№ РїСЂРѕРµРєС‚ вЂ” РѕРЅ РїРѕР»СѓС‡РёС‚ СЂРµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ Рё Р·Р°Р№РјС‘С‚ РјРµСЃС‚Рѕ РІ РѕРїРёСЃРё.";
+        $("#emptyAction").textContent = "Р’РЅРµСЃС‚Рё РїРµСЂРІС‹Р№ РїСЂРѕРµРєС‚";
+      } else {
+        $("#emptyTitle").textContent = "Р—Р°РїРёСЃРµР№ РЅРµ РЅР°Р№РґРµРЅРѕ";
+        $("#emptyText").textContent = "РџРѕ Р·Р°РґР°РЅРЅС‹Рј СѓСЃР»РѕРІРёСЏРј РѕС‚Р±РѕСЂР° РЅРёС‡РµРіРѕ РЅРµ РЅР°Р№РґРµРЅРѕ. РР·РјРµРЅРёС‚Рµ Р·Р°РїСЂРѕСЃ РёР»Рё СЃР±СЂРѕСЃСЊС‚Рµ С„РёР»СЊС‚СЂС‹.";
+        $("#emptyAction").textContent = "РЎР±СЂРѕСЃРёС‚СЊ С„РёР»СЊС‚СЂС‹";
+      }
+    }
+  }
+
+  function renderRegistry(list){
+    var body = $("#registryBody");
+    if (!list.length){ body.innerHTML = ""; return; }
+    body.innerHTML = list.map(function(p, index){
+      var note = p.description ? truncate(p.description, 96) : (p.client ? p.client : "РћРїРёСЃР°РЅРёРµ РЅРµ СѓРєР°Р·Р°РЅРѕ");
+      return '<tr class="registry-row" data-id="' + esc(p.id) + '" style="--i:' + Math.min(index, 9) + '">' +
+        '<td class="cell-num">' + esc(p.number) + '</td>' +
+        '<td class="cell-project"><button type="button" class="project-open" data-open="' + esc(p.id) + '">' + esc(p.title) + '</button><span class="project-note">' + esc(note) + '</span></td>' +
+        '<td class="cell-cat">' + esc(p.category) + '</td>' +
+        '<td class="cell-year">' + esc(p.year) + '</td>' +
+        '<td class="cell-status"><span class="chip st-' + esc(p.status) + '"><i></i>' + esc(STATUSES[p.status].label) + '</span></td>' +
+        '<td class="cell-date">' + esc(formatDate(p.createdAt)) + '</td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function renderCards(list){
+    var grid = $("#cardsGrid");
+    if (!list.length){ grid.innerHTML = ""; return; }
+    grid.innerHTML = list.map(function(p, index){
+      var cover = p.cover
+        ? '<img class="card-cover" src="' + esc(p.cover) + '" alt="РћР±Р»РѕР¶РєР°: ' + esc(p.title) + '">'
+        : '<div class="card-cover blank"><span>' + esc(p.number) + '</span></div>';
+      return '<article class="card" data-id="' + esc(p.id) + '" tabindex="0" role="button" style="--i:' + Math.min(index, 9) + '" aria-label="РћС‚РєСЂС‹С‚СЊ РєР°СЂС‚РѕС‡РєСѓ: ' + esc(p.title) + '">' +
+        cover +
+        '<div class="card-body">' +
+          '<div class="card-num">' + esc(p.number) + '</div>' +
+          '<h3 class="card-title">' + esc(p.title) + '</h3>' +
+          '<p class="card-meta">' + esc(p.category) + ' В· ' + esc(p.year) + (p.client ? ' В· ' + esc(truncate(p.client, 28)) : '') + '</p>' +
+          '<span class="chip st-' + esc(p.status) + '"><i></i>' + esc(STATUSES[p.status].label) + '</span>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  /* ---------- РњРѕРґР°Р»СЊРЅС‹Рµ РѕРєРЅР° ---------- */
+  function openModal(id){
+    lastFocus = document.activeElement;
+    var modal = $(id);
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+  }
+  function closeModal(id){
+    var modal = $(id);
+    if (!modal) return;
+    modal.hidden = true;
+    if ($("#caseModal").hidden && $("#formModal").hidden){
+      document.body.classList.remove("modal-open");
+    }
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  /* ---------- РљР°СЂС‚РѕС‡РєР° РїСЂРѕРµРєС‚Р° ---------- */
+  var activeCaseId = null;
+
+  function openCase(id){
+    var p = state.projects.find(function(x){ return x.id === id; });
+    if (!p) return;
+    activeCaseId = id;
+    $("#caseNumber").textContent = "Р”РµР»Рѕ в„– " + p.number;
+    var filesHtml;
+    if (p.files && p.files.length){
+      filesHtml = '<ul class="file-list">' + p.files.map(function(f){
+        var ext = (f.name.split(".").pop() || "FILE").slice(0, 4).toUpperCase();
+        return '<li>' +
+          '<span class="file-icon" aria-hidden="true">' + esc(ext) + '</span>' +
+          '<span class="file-name">' + esc(f.name) + '</span>' +
+          '<span class="file-size">' + esc(formatSize(f.size)) + '</span>' +
+          '<button class="file-get" type="button" data-file-id="' + esc(f.id) + '" data-file-name="' + esc(f.name) + '">РЎРєР°С‡Р°С‚СЊ</button>' +
+        '</li>';
+      }).join("") + '</ul>';
+    } else {
+      filesHtml = '<p class="hint">РџСЂРёР»РѕР¶РµРЅРЅС‹Рµ С„Р°Р№Р»С‹ РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‚.</p>';
+    }
+    $("#caseBody").innerHTML =
+      '<div class="case-top">' +
+        '<div>' +
+          '<div class="case-num mono">' + esc(p.number) + '</div>' +
+          '<h2 class="case-title" id="caseTitle">' + esc(p.title) + '</h2>' +
+          '<p class="case-desc">' + (p.description ? esc(p.description) : "РћРїРёСЃР°РЅРёРµ РЅРµ СѓРєР°Р·Р°РЅРѕ.") + '</p>' +
+          '<div class="stamp st-' + esc(p.status) + '">' + esc(STATUSES[p.status].label) + '</div>' +
+        '</div>' +
+        (p.cover ? '<img class="case-cover" src="' + esc(p.cover) + '" alt="РћР±Р»РѕР¶РєР° РїСЂРѕРµРєС‚Р°">' : '<div class="case-cover" style="display:grid;place-items:center;border-style:dashed"><span class="mono" style="font-size:10px;color:#65707f">Р‘Р•Р— РћР‘Р›РћР–РљР</span></div>') +
+      '</div>' +
+      '<div class="case-section">' +
+        '<h4>РЎРІРµРґРµРЅРёСЏ</h4>' +
+        '<dl class="meta-grid">' +
+          '<div><dt>РљР°С‚РµРіРѕСЂРёСЏ</dt><dd>' + esc(p.category) + '</dd></div>' +
+          '<div><dt>Р“РѕРґ</dt><dd>' + esc(p.year) + '</dd></div>' +
+          '<div><dt>Р—Р°РєР°Р·С‡РёРє РёР»Рё РєРѕРЅС‚РµРєСЃС‚</dt><dd>' + (p.client ? esc(p.client) : "вЂ”") + '</dd></div>' +
+          '<div><dt>Р’РЅРµСЃС‘РЅ РІ СЂРµРµСЃС‚СЂ</dt><dd>' + esc(formatDate(p.createdAt)) + '</dd></div>' +
+          '<div><dt>Р РµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ</dt><dd class="mono">' + esc(p.number) + '</dd></div>' +
+          '<div><dt>РЎРѕСЃС‚Р°РІ РјР°С‚РµСЂРёР°Р»РѕРІ</dt><dd>' + (p.files && p.files.length ? p.files.length + " С„Р°Р№Р»(РѕРІ)" : "Р¤Р°Р№Р»С‹ РЅРµ РїСЂРёР»РѕР¶РµРЅС‹") + '</dd></div>' +
+        '</dl>' +
+      '</div>' +
+      '<div class="case-section">' +
+        '<h4>РњР°С‚РµСЂРёР°Р»С‹</h4>' + filesHtml +
+      '</div>' +
+      '<div class="case-actions">' +
+        '<button class="btn btn-ghost" id="caseEdit" type="button">РР·РјРµРЅРёС‚СЊ Р·Р°РїРёСЃСЊ</button>' +
+        '<button class="btn btn-ghost" id="casePrint" type="button">РџРµС‡Р°С‚СЊ РєР°СЂС‚РѕС‡РєРё</button>' +
+        '<button class="btn btn-danger" id="caseDelete" type="button">РСЃРєР»СЋС‡РёС‚СЊ РёР· СЂРµРµСЃС‚СЂР°</button>' +
+      '</div>' +
+      '<div class="confirm-bar" id="confirmBar" hidden>' +
+        '<span>Р—Р°РїРёСЃСЊ Рё РїСЂРёР»РѕР¶РµРЅРЅС‹Рµ С„Р°Р№Р»С‹ Р±СѓРґСѓС‚ СѓРґР°Р»РµРЅС‹ Р±РµР· РІРѕР·РјРѕР¶РЅРѕСЃС‚Рё РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ.</span>' +
+        '<button type="button" id="confirmDelete">РСЃРєР»СЋС‡РёС‚СЊ</button>' +
+        '<button type="button" class="quiet" id="cancelDelete">РћС‚РјРµРЅР°</button>' +
+      '</div>';
+    openModal("#caseModal");
+    var closeBtn = $("#caseClose");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  async function deleteActiveCase(){
+    var p = state.projects.find(function(x){ return x.id === activeCaseId; });
+    if (!p) return;
+    if (cloudMode){
+      try {
+        var paths = (p.files || []).map(function(f){ return f.path; }).filter(Boolean);
+        if (paths.length){
+          await cloudClient.storage.from("project-files").remove(paths);
+        }
+        var del = await cloudClient.from("projects").delete().eq("id", p.id);
+        if (del.error) throw del.error;
+      } catch(e){
+        console.error(e);
+        toast("РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ Р·Р°РїРёСЃСЊ РІ РѕР±Р»Р°РєРµ.");
+        return;
+      }
+    }
+    var ids = p.files.map(function(f){ return f.id; });
+    state.projects = state.projects.filter(function(x){ return x.id !== activeCaseId; });
+    saveState();
+    closeModal("#caseModal");
+    activeCaseId = null;
+    render();
+    toast("Р—Р°РїРёСЃСЊ " + p.number + " РёСЃРєР»СЋС‡РµРЅР° РёР· СЂРµРµСЃС‚СЂР°.");
+    if (!cloudMode){
+      ids.forEach(function(id){ idbDelete(id).catch(function(){}); });
+    }
+  }
+
+  /* ---------- Р¤РѕСЂРјР° ---------- */
+  function openForm(project){
+    editingId = project ? project.id : null;
+    coverData = project ? project.cover : null;
+    existingFiles = project && project.files ? project.files.slice() : [];
+    pendingFiles = [];
+    removedFileIds = [];
+    $("#projectForm").reset();
+    $("#formError").hidden = true;
+    clearErrors();
+    $("#fieldTitle").value = project ? project.title : "";
+    $("#fieldCategory").value = project ? project.category : "";
+    $("#fieldYear").value = project ? project.year : new Date().getFullYear();
+    $("#fieldStatus").value = project ? project.status : "work";
+    $("#fieldClient").value = project ? project.client : "";
+    $("#fieldDescription").value = project ? project.description : "";
+    $("#formTitle").textContent = project ? "РР·РјРµРЅРµРЅРёРµ Р·Р°РїРёСЃРё " + project.number : "Р’РЅРµСЃРµРЅРёРµ РїСЂРѕРµРєС‚Р° РІ СЂРµРµСЃС‚СЂ";
+    $("#saveProject").textContent = project ? "РЎРѕС…СЂР°РЅРёС‚СЊ РёР·РјРµРЅРµРЅРёСЏ" : "Р’РЅРµСЃС‚Рё РІ СЂРµРµСЃС‚СЂ";
+    renderCover();
+    renderPending();
+    openModal("#formModal");
+    window.setTimeout(function(){ $("#fieldTitle").focus(); }, 40);
+  }
+
+  function closeForm(){
+    closeModal("#formModal");
+    editingId = null;
+    coverData = null;
+    pendingFiles = [];
+    existingFiles = [];
+    removedFileIds = [];
+  }
+
+  function renderCover(){
+    var thumb = $("#coverThumb");
+    var empty = $("#coverEmpty");
+    if (coverData){
+      thumb.style.backgroundImage = 'url("' + coverData + '")';
+      thumb.hidden = false;
+      empty.hidden = true;
+    } else {
+      thumb.style.backgroundImage = "";
+      thumb.hidden = true;
+      empty.hidden = false;
+    }
+    $("#removeCover").hidden = !coverData;
+  }
+
+  function renderPending(){
+    var list = $("#pendingList");
+    var items = [];
+    existingFiles.forEach(function(f){
+      items.push('<li data-existing="' + esc(f.id) + '">' +
+        '<span class="tag">РІ Р°СЂС…РёРІРµ</span>' +
+        '<span class="file-name">' + esc(f.name) + '</span>' +
+        '<span class="file-size">' + esc(formatSize(f.size)) + '</span>' +
+        '<button type="button" class="remove-file" data-remove-existing="' + esc(f.id) + '" aria-label="РЈР±СЂР°С‚СЊ С„Р°Р№Р» ' + esc(f.name) + '">Г—</button>' +
+      '</li>');
+    });
+    pendingFiles.forEach(function(f, index){
+      items.push('<li>' +
+        '<span class="tag">РЅРѕРІС‹Р№</span>' +
+        '<span class="file-name">' + esc(f.name) + '</span>' +
+        '<span class="file-size">' + esc(formatSize(f.size)) + '</span>' +
+        '<button type="button" class="remove-file" data-remove-pending="' + index + '" aria-label="РЈР±СЂР°С‚СЊ С„Р°Р№Р» ' + esc(f.name) + '">Г—</button>' +
+      '</li>');
+    });
+    list.innerHTML = items.join("");
+  }
+
+  function addFiles(fileList){
+    var incoming = Array.prototype.slice.call(fileList || []);
+    if (!incoming.length) return;
+    incoming.forEach(function(f){ pendingFiles.push(f); });
+    renderPending();
+    toast(incoming.length === 1 ? "Р¤Р°Р№Р» РїРѕРґРіРѕС‚РѕРІР»РµРЅ Рє Р·Р°РіСЂСѓР·РєРµ." : "Р¤Р°Р№Р»РѕРІ РїРѕРґРіРѕС‚РѕРІР»РµРЅРѕ: " + incoming.length + ".");
+  }
+
+  function clearErrors(){
+    $$(".field-error").forEach(function(el){ el.hidden = true; el.textContent = ""; });
+    $$("#projectForm .invalid").forEach(function(el){ el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); });
+  }
+
+  function setFieldError(fieldId, message){
+    var input = document.getElementById(fieldId);
+    var err = document.getElementById(fieldId.replace("field", "err"));
+    if (input){
+      input.classList.add("invalid");
+      input.setAttribute("aria-invalid", "true");
+    }
+    if (err){
+      err.textContent = message;
+      err.hidden = false;
+    }
+  }
+
+  function validateForm(){
+    clearErrors();
+    $("#formError").hidden = true;
+    var ok = true;
+    var missing = [];
+    var title = $("#fieldTitle").value.trim();
+    var category = $("#fieldCategory").value;
+    var year = parseInt($("#fieldYear").value, 10);
+    if (title.length < 2){
+      setFieldError("fieldTitle", "РЈРєР°Р¶РёС‚Рµ РЅР°РёРјРµРЅРѕРІР°РЅРёРµ РїСЂРѕРµРєС‚Р°.");
+      missing.push("РЅР°РёРјРµРЅРѕРІР°РЅРёРµ");
+      ok = false;
+    }
+    if (!category){
+      setFieldError("fieldCategory", "Р’С‹Р±РµСЂРёС‚Рµ РєР°С‚РµРіРѕСЂРёСЋ.");
+      missing.push("РєР°С‚РµРіРѕСЂРёСЏ");
+      ok = false;
+    }
+    if (!year || year < 1900 || year > 2100){
+      setFieldError("fieldYear", "РЈРєР°Р¶РёС‚Рµ РіРѕРґ РІ РґРёР°РїР°Р·РѕРЅРµ 1900вЂ“2100.");
+      missing.push("РіРѕРґ");
+      ok = false;
+    }
+    if (!ok){
+      $("#formError").textContent = "Р—Р°РїРѕР»РЅРёС‚Рµ РѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РїРѕР»СЏ: " + missing.join(", ") + ".";
+      $("#formError").hidden = false;
+      var first = $("#projectForm .invalid");
+      if (first){
+        first.focus();
+        if (first.scrollIntoView) first.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    }
+    return ok;
+  }
+
+  function collectForm(){
+    return {
+      title: $("#fieldTitle").value.trim(),
+      category: $("#fieldCategory").value,
+      year: parseInt($("#fieldYear").value, 10),
+      status: $("#fieldStatus").value,
+      client: $("#fieldClient").value.trim(),
+      description: $("#fieldDescription").value.trim()
+    };
+  }
+
+  async function handleSubmit(event){
+    event.preventDefault();
+    if (saving) return;
+    if (!validateForm()) return;
+
+    var isNew = !editingId;
+    saving = true;
+    var saveBtn = $("#saveProject");
+    var label = saveBtn.textContent;
+    saveBtn.disabled = true;
+    saveBtn.textContent = "РЎРѕС…СЂР°РЅРµРЅРёРµвЂ¦";
+    $("#formError").hidden = true;
+
+    try {
+      var data = collectForm();
+      var message;
+      if (cloudMode){
+        message = await saveCloudProject(data);
+      } else {
+        var newFiles = [];
+        var failedFiles = 0;
+        for (var i = 0; i < pendingFiles.length; i++){
+          var file = pendingFiles[i];
+          var record = {
+            id: uid(),
+            name: file.name,
+            type: file.type || "application/octet-stream",
+            size: file.size,
+            blob: file
+          };
+          try {
+            await idbPut(record);
+            newFiles.push({ id: record.id, name: record.name, type: record.type, size: record.size });
+          } catch(fileErr){
+            failedFiles++;
+            console.warn("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ С„Р°Р№Р»", fileErr);
+          }
+        }
+        for (var j = 0; j < removedFileIds.length; j++){
+          try { await idbDelete(removedFileIds[j]); } catch(e){}
+        }
+
+        if (editingId){
+          var project = state.projects.find(function(p){ return p.id === editingId; });
+          if (project){
+            Object.assign(project, data, {
+              cover: coverData,
+              files: existingFiles.concat(newFiles)
+            });
+          }
+          message = "РР·РјРµРЅРµРЅРёСЏ Р·Р°РїРёСЃРё СЃРѕС…СЂР°РЅРµРЅС‹.";
+        } else {
+          var number = makeNumber();
+          state.seq = (state.seq || 1) + 1;
+          state.projects.unshift(normalizeProject(Object.assign({
+            id: uid(),
+            number: number,
+            createdAt: new Date().toISOString(),
+            cover: coverData,
+            files: newFiles
+          }, data)));
+          message = "Р—Р°РїРёСЃСЊ РІРЅРµСЃРµРЅР° РІ СЂРµРµСЃС‚СЂ. Р РµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ " + number + ".";
+        }
+        if (failedFiles){
+          message = "Р—Р°РїРёСЃСЊ СЃРѕС…СЂР°РЅРµРЅР°, РЅРѕ С„Р°Р№Р»РѕРІ РЅРµ СѓРґР°Р»РѕСЃСЊ РїСЂРёР»РѕР¶РёС‚СЊ: " + failedFiles + ". РћСЃС‚Р°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ РЅР° РјРµСЃС‚Рµ.";
+        }
+        saveState();
+      }
+      closeForm();
+      if (isNew){
+        ui.query = "";
+        ui.status = "all";
+      }
+      render();
+      pulseSeal();
+      toast(message);
+    } catch(err){
+      console.error(err);
+      $("#formError").textContent = "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ Р·Р°РїРёСЃСЊ. РџРѕРїСЂРѕР±СѓР№С‚Рµ РµС‰С‘ СЂР°Р· РёР»Рё РѕС‚РєСЂРѕР№С‚Рµ СЃС‚СЂР°РЅРёС†Сѓ РІ РѕР±С‹С‡РЅРѕРј Р±СЂР°СѓР·РµСЂРµ.";
+      $("#formError").hidden = false;
+    } finally {
+      saving = false;
+      saveBtn.disabled = false;
+      saveBtn.textContent = label;
+    }
+  }
+
+  /* ---------- РћР±Р»РѕР¶РєР° ---------- */
+  function readCover(file){
+    return new Promise(function(resolve, reject){
+      if (!file || !file.type || file.type.indexOf("image/") !== 0){
+        reject(new Error("not image"));
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function(){
+        var img = new Image();
+        img.onload = function(){
+          var maxW = 900, maxH = 675;
+          var w = img.width, h = img.height;
+          var scale = Math.min(1, maxW / w, maxH / h);
+          w = Math.round(w * scale);
+          h = Math.round(h * scale);
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          try {
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          } catch(e){
+            resolve(reader.result);
+          }
+        };
+        img.onerror = function(){ reject(new Error("bad image")); };
+        img.src = reader.result;
+      };
+      reader.onerror = function(){ reject(reader.error); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- Р­РєСЃРїРѕСЂС‚ Рё РїРµС‡Р°С‚СЊ ---------- */
+  function exportRegistry(){
+    var payload = {
+      registry: "Р РµРµСЃС‚СЂ РїСЂРѕРµРєС‚РѕРІ",
+      exportedAt: new Date().toISOString(),
+      count: state.projects.length,
+      projects: state.projects
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "СЂРµРµСЃС‚СЂ-РїСЂРѕРµРєС‚РѕРІ-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    toast("Р РµРµСЃС‚СЂ РІС‹РіСЂСѓР¶РµРЅ РІ С„Р°Р№Р» JSON.");
+  }
+
+  function printRegistry(){
+    window.print();
+  }
+
+  function printCase(){
+    document.body.classList.add("print-card");
+    var cleanup = function(){
+      document.body.classList.remove("print-card");
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    window.print();
+    window.setTimeout(cleanup, 1500);
+  }
+
+  /* ---------- РћС‚РєР»РёРє РєСЂСѓРіР° ---------- */
+  function pulseSeal(){
+    var seal = $("#heroSeal");
+    if (!seal) return;
+    seal.classList.remove("pulse");
+    void seal.offsetWidth;
+    seal.classList.add("pulse");
+  }
+
+  /* ---------- РЈРІРµРґРѕРјР»РµРЅРёСЏ ---------- */
+  function toast(message){
+    var el = $("#toast");
+    el.textContent = message;
+    el.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ el.classList.remove("show"); }, 4200);
+  }
+
+  /* ---------- РЎРѕР±С‹С‚РёСЏ ---------- */
+  function bindEvents(){
+    $("#openCreate").addEventListener("click", function(){ openForm(null); });
+    $("#formClose").addEventListener("click", closeForm);
+    $("#cancelForm").addEventListener("click", closeForm);
+    $("#projectForm").addEventListener("submit", handleSubmit);
+
+    $("#searchInput").addEventListener("input", function(e){
+      ui.query = e.target.value;
+      render();
+    });
+    $("#sortSelect").addEventListener("change", function(e){
+      ui.sort = e.target.value;
+      render();
+    });
+    $("#statusTabs").addEventListener("click", function(e){
+      var btn = e.target.closest("[data-status]");
+      if (!btn) return;
+      ui.status = btn.getAttribute("data-status");
+      render();
+    });
+    $("#viewRegistry").addEventListener("click", function(){ setView("registry"); });
+    $("#viewCards").addEventListener("click", function(){ setView("cards"); });
+
+    $("#emptyAction").addEventListener("click", function(){
+      if (state.projects.length === 0){
+        openForm(null);
+      } else {
+        ui.query = "";
+        ui.status = "all";
+        render();
+      }
+    });
+
+    document.addEventListener("click", function(e){
+      var row = e.target.closest(".registry-row, .card");
+      if (row && (e.target.closest(".registry-section"))){
+        openCase(row.getAttribute("data-id"));
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      var row = e.target.closest ? e.target.closest(".registry-row, .card") : null;
+      if (row && (e.key === "Enter" || e.key === " ")){
+        e.preventDefault();
+        openCase(row.getAttribute("data-id"));
+      }
+      if (e.key === "Escape"){
+        if (!$("#codeModal").hidden) closeCodeModal();
+        else if (!$("#adminModal").hidden) closeAdmin();
+        else if (!$("#formModal").hidden) closeForm();
+        else if (!$("#caseModal").hidden) { closeModal("#caseModal"); activeCaseId = null; }
+      }
+    });
+
+    $("#caseClose").addEventListener("click", function(){
+      closeModal("#caseModal");
+      activeCaseId = null;
+    });
+    $("#caseBody").addEventListener("click", function(e){
+      var fileBtn = e.target.closest("[data-file-id]");
+      if (fileBtn){
+        downloadFile(fileBtn.getAttribute("data-file-id"), fileBtn.getAttribute("data-file-name"));
+        return;
+      }
+      if (e.target.closest("#caseEdit")){
+        var p = state.projects.find(function(x){ return x.id === activeCaseId; });
+        if (p){
+          closeModal("#caseModal");
+          openForm(p);
+        }
+        return;
+      }
+      if (e.target.closest("#casePrint")){ printCase(); return; }
+      if (e.target.closest("#caseDelete")){
+        $("#confirmBar").hidden = false;
+        return;
+      }
+      if (e.target.closest("#cancelDelete")){
+        $("#confirmBar").hidden = true;
+        return;
+      }
+      if (e.target.closest("#confirmDelete")){ deleteActiveCase(); return; }
+    });
+
+    $("#coverInput").addEventListener("change", function(e){
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      readCover(file).then(function(data){
+        coverData = data;
+        renderCover();
+      }).catch(function(){
+        toast("РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ РёР·РѕР±СЂР°Р¶РµРЅРёРµ. Р’С‹Р±РµСЂРёС‚Рµ JPG РёР»Рё PNG.");
+      });
+      e.target.value = "";
+    });
+    $("#removeCover").addEventListener("click", function(){
+      coverData = null;
+      renderCover();
+    });
+    var coverLabel = document.querySelector('label[for="coverInput"]');
+    if (coverLabel){
+      coverLabel.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          $("#coverInput").click();
+        }
+      });
+    }
+
+    $("#dropzone").addEventListener("click", function(){ $("#filesInput").click(); });
+    $("#dropzone").addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        $("#filesInput").click();
+      }
+    });
+    ["dragenter","dragover"].forEach(function(type){
+      $("#dropzone").addEventListener(type, function(e){
+        e.preventDefault();
+        $("#dropzone").classList.add("dragover");
+      });
+    });
+    ["dragleave","drop"].forEach(function(type){
+      $("#dropzone").addEventListener(type, function(e){
+        e.preventDefault();
+        $("#dropzone").classList.remove("dragover");
+      });
+    });
+    $("#dropzone").addEventListener("drop", function(e){
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
+    $("#filesInput").addEventListener("change", function(e){
+      addFiles(e.target.files);
+      e.target.value = "";
+    });
+    $("#pendingList").addEventListener("click", function(e){
+      var existingBtn = e.target.closest("[data-remove-existing]");
+      if (existingBtn){
+        var id = existingBtn.getAttribute("data-remove-existing");
+        existingFiles = existingFiles.filter(function(f){ return f.id !== id; });
+        removedFileIds.push(id);
+        renderPending();
+        return;
+      }
+      var pendingBtn = e.target.closest("[data-remove-pending]");
+      if (pendingBtn){
+        var index = parseInt(pendingBtn.getAttribute("data-remove-pending"), 10);
+        pendingFiles.splice(index, 1);
+        renderPending();
+      }
+    });
+
+    $("#printRegistry").addEventListener("click", printRegistry);
+    $("#exportRegistry").addEventListener("click", exportRegistry);
+
+    ["#caseModal","#formModal"].forEach(function(sel){
+      $(sel).addEventListener("mousedown", function(e){
+        if (e.target !== e.currentTarget) return;
+        if (sel === "#formModal") closeForm();
+        else { closeModal("#caseModal"); activeCaseId = null; }
+      });
+    });
+
+    var masthead = $(".masthead");
+    var seal = $("#heroSeal");
+    if (masthead && seal && !reduceMotion && window.matchMedia && window.matchMedia("(hover: hover)").matches){
+      masthead.addEventListener("mousemove", function(e){
+        var rect = seal.getBoundingClientRect();
+        if (!rect.width) return;
+        var dx = (e.clientX - (rect.left + rect.width / 2)) / rect.width;
+        var dy = (e.clientY - (rect.top + rect.height / 2)) / rect.height;
+        seal.style.setProperty("--tx", (dx * 7).toFixed(2) + "px");
+        seal.style.setProperty("--ty", (dy * 7).toFixed(2) + "px");
+      });
+      masthead.addEventListener("mouseleave", function(){
+        seal.style.setProperty("--tx", "0px");
+        seal.style.setProperty("--ty", "0px");
+      });
+    }
+  }
+
+  function setView(view){
+    ui.view = view;
+    try { window.localStorage.setItem(viewKey(), view); } catch(e){}
+    render();
+  }
+
+  function setToday(){
+    var el = $("#todayLabel");
+    if (!el) return;
+    try {
+      el.textContent = new Intl.DateTimeFormat("ru-RU", { day:"numeric", month:"long", year:"numeric" }).format(new Date());
+    } catch(e){}
+  }
+
+  /* ---------- Р—Р°РїСѓСЃРє ---------- */
+  bindEvents();
+  bindAuthEvents();
+  bindAdminEvents();
+  setToday();
+  bootAuth();
+})();
+</script>
+</body>
+</html>
